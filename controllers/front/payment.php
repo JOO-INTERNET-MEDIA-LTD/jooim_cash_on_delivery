@@ -10,7 +10,7 @@ class Jooim_cash_on_deliveryPaymentModuleFrontController extends ModuleFrontCont
     private function signature(array $quote)
     {
         $cart = $this->context->cart;
-        return hash_hmac('sha256', json_encode(array($cart->id, $cart->id_customer, $cart->id_currency,
+        return hash_hmac('sha256', json_encode(array($cart->id, $cart->id_shop, $cart->id_customer, $cart->id_currency,
             $cart->id_address_delivery, $cart->id_address_invoice, $cart->id_carrier,
             $cart->getProducts(true), $quote)), _COOKIE_KEY_);
     }

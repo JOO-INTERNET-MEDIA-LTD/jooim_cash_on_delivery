@@ -36,13 +36,51 @@ near($select(30, array($inactive, $percent))['calculated_fee'], 0.75, 'Skip inac
 define('_PS_VERSION_', '8.2.0');
 define('_DB_NAME_', 'contract_database');
 define('_DB_PREFIX_', 'contract_');
-#[AllowDynamicProperties] class PaymentModule { public function l($text) { return $text; } }
+#[AllowDynamicProperties] class PaymentModule {
+    public function l($text, $specific = false, $locale = null) {
+        if ($locale === null) { return $text; }
+        $GLOBALS['_MODULES'] = array('temporary_locale' => $locale);
+        $GLOBALS['_MODULE'] = array('temporary_locale' => $locale);
+        $catalogue = json_decode(file_get_contents(__DIR__.'/../tools/translations.json'), true);
+        return $catalogue[$text][substr($locale, 0, 2)] ?? $text;
+    }
+    public function displayError($text) { return $text; }
+    public function displayConfirmation($text) { return $text; }
+}
 class Module { public static $payments = array(array('name' => 'jooim_cash_on_delivery')); public static function getPaymentModules() { return self::$payments; } }
 class ModuleFrontController {}
 class PrestaShopException extends Exception {}
+class Shop {
+    const CONTEXT_SHOP = 1;
+    const CONTEXT_GROUP = 2;
+    const CONTEXT_ALL = 4;
+    public static $scope = self::CONTEXT_SHOP;
+    public static $feature = true;
+    public static $data = array(1 => array('id_shop' => 1, 'id_shop_group' => 1, 'name' => 'Shop A'),
+        2 => array('id_shop' => 2, 'id_shop_group' => 1, 'name' => 'Shop B'),
+        3 => array('id_shop' => 3, 'id_shop_group' => 2, 'name' => 'Shop C'));
+    public $id; public $id_shop_group; public $name;
+    public function __construct($id) { $this->id = $id; $this->id_shop_group = self::$data[$id]['id_shop_group']; $this->name = self::$data[$id]['name']; }
+    public static function getShops($active = true, $group = null, $ids = false) { return $ids ? array_keys(self::$data) : self::$data; }
+    public static function getContext() { return self::$scope; }
+    public static function getContextListShopID() { return self::$scope === self::CONTEXT_GROUP ? array(1, 2) : array(1, 2, 3); }
+}
 class Configuration {
-    public static $values = array('PS_CURRENCY_DEFAULT' => 1, 'PS_TAX_ADDRESS_TYPE' => 'id_address_delivery');
-    public static function get($key) { return self::$values[$key] ?? false; }
+    public static $values = array('PS_CURRENCY_DEFAULT' => 1, 'PS_TAX_ADDRESS_TYPE' => 'id_address_delivery', 'PS_SHOP_DEFAULT' => 1);
+    public static $shops = array();
+    public static $groups = array();
+    public static function get($key, $lang = null, $group = null, $shop = null, $default = false) {
+        $shop = !Shop::$feature ? 0 : ($shop === null ? 1 : $shop);
+        $group = !Shop::$feature ? 0 : ($group === null ? 1 : $group);
+        return self::$shops[$shop][$key] ?? self::$groups[$group][$key] ?? self::$values[$key] ?? $default;
+    }
+    public static function getGlobalValue($key) { return self::get($key, null, 0, 0); }
+    public static function hasKey($key, $lang = null, $group = null, $shop = null) {
+        if ($shop) { return isset(self::$shops[$shop][$key]); }
+        if ($group) { return isset(self::$groups[$group][$key]); }
+        return isset(self::$values[$key]);
+    }
+    public static function updateGlobalValue($key, $value) { self::$values[$key] = $value; return true; }
 }
 class Validate { public static function isLoadedObject($object) { return !empty($object->id); } }
 class Order { public static $ordered = false; public static function getIdByCartId($id) { return self::$ordered ? 42 : 0; } }
@@ -54,9 +92,13 @@ class Customer {
 class Carrier {
     public $id; public $id_reference = 7; public $active = true; public $deleted = false;
     public function __construct($id) { $this->id = $id; }
+    public static $shops = array(1, 2, 3);
+    public function isAssociatedToShop($shop) { return in_array($shop, self::$shops, true); }
 }
 class Currency {
-    public $id; public $conversion_rate; public $precision = 2;
+    public $id; public $conversion_rate; public $precision = 2; public $active = true; public $deleted = false;
+    public static $shops = array(1, 2, 3);
+    public function isAssociatedToShop($shop) { return in_array($shop, self::$shops, true); }
     public function __construct($id) { $this->id = $id; $this->conversion_rate = $id === 3 ? 25 : 1; }
 }
 class Address { public $id; public function __construct($id) { $this->id = $id; } public static function getZoneById($id) { return 2; } }
@@ -64,9 +106,26 @@ class OrderState {
     public $id; public $paid; public $deleted = false; public static $forcePaid = false;
     public function __construct($id) { $this->id = $id; $this->paid = self::$forcePaid; }
 }
-class Product {
+#[AllowDynamicProperties] class Product {
     public $id; public $available_for_order = true; public $active = true; public $is_virtual = true; public $id_tax_rules_group = 5;
-    public function __construct($id) { $this->id = $id; }
+    public $id_shop_default; public $reference; public $name = array(); public $id_shop_list = array();
+    public static $owners = array(88 => 1, 188 => 2, 288 => 3);
+    public static $updates = array();
+    public function __construct($id, $full = false, $lang = null, $shop = null) {
+        $this->id = $id;
+        $this->id_shop_default = self::$owners[$id] ?? 1;
+        $this->reference = isset(self::$owners[$id]) ? 'JOOIM-COD-SERVICE' : 'ORDINARY';
+    }
+    public function isAssociatedToShop($shop) { return $this->id_shop_default === (int) $shop; }
+    public function update() { self::$updates[$this->id] = array($this->name, $this->id_shop_list); return true; }
+}
+class Language {
+    public static function getLanguages($active = true) {
+        return array(array('id_lang' => 1, 'iso_code' => 'en', 'locale' => 'en-US'), array('id_lang' => 2, 'iso_code' => 'sk', 'locale' => 'sk-SK'),
+            array('id_lang' => 3, 'iso_code' => 'cs', 'locale' => 'cs-CZ'), array('id_lang' => 4, 'iso_code' => 'de', 'locale' => 'de-DE'),
+            array('id_lang' => 5, 'iso_code' => 'fr', 'locale' => 'fr-FR'), array('id_lang' => 6, 'iso_code' => 'pl', 'locale' => 'pl-PL'),
+            array('id_lang' => 7, 'iso_code' => 'es', 'locale' => 'es-ES'));
+    }
 }
 class GroupReduction { public static function getValueForProduct($id, $group) { return false; } }
 class Group { public static $reduction = 0; public static function getReductionByIdGroup($id) { return self::$reduction; } }
@@ -77,11 +136,24 @@ class TaxManagerFactory {
     public function removeTaxes($amount) { return $amount / 1.23; }
     public function addTaxes($amount) { return $amount * 1.23; }
 }
-class Tools { public static function convertPriceFull($amount, $from, $to) { return $amount * $to->conversion_rate / $from->conversion_rate; } }
+class Tools {
+    public static $input = array();
+    public static function convertPriceFull($amount, $from, $to) { return $amount * $to->conversion_rate / $from->conversion_rate; }
+    public static function getValue($key, $default = false) { return self::$input[$key] ?? $default; }
+    public static function isSubmit($key) { return isset(self::$input[$key]); }
+    public static function getAdminTokenLite($name) { return hash('sha256', __FILE__.$name); }
+}
+class AdminController { public static $currentIndex = 'index.php?controller=AdminModules'; }
 class Db {
     public static $locked = true; public static $instance;
     public static function getInstance() { return self::$instance ?: (self::$instance = new self()); }
-    public function getValue($sql) { return self::$locked ? 1 : 0; }
+    public function getValue($sql) {
+        if (strpos($sql, 'configuration`') !== false) {
+            preg_match("/name='([^']+)' AND id_shop=(\d+)/", $sql, $match);
+            return Configuration::$shops[(int) $match[2]][$match[1]] ?? false;
+        }
+        return self::$locked ? 1 : 0;
+    }
 }
 function pSQL($value) { return $value; }
 #[AllowDynamicProperties] class SpecificPrice {
@@ -95,6 +167,11 @@ class Cart {
     public $id = 10; public $id_customer = 1; public $id_address_delivery = 2; public $id_address_invoice = 3;
     public $id_shop = 1; public $id_currency = 1; public $id_carrier = 11;
     public $discounts = array(); public $packages = 1; public $virtual = false; public $items = array(99 => 30);
+    public function getProducts($refresh = false) {
+        $result = array();
+        foreach ($this->items as $id => $value) { $result[] = array('id_product' => $id, 'reference' => isset(Product::$owners[$id]) ? 'JOOIM-COD-SERVICE' : 'ORDINARY'); }
+        return $result;
+    }
     public function getCartRules() { return $this->discounts; }
     public function isVirtualCart() { return $this->virtual; }
     public function getPackageList() { return array(array_fill(0, $this->packages, array())); }
@@ -109,9 +186,9 @@ require_once __DIR__.'/../jooim_cash_on_delivery.php';
 $module = (new ReflectionClass('Jooim_cash_on_delivery'))->newInstanceWithoutConstructor();
 $module->name = 'jooim_cash_on_delivery';
 $module->active = true;
-$module->context = (object) array('shop' => (object) array('id' => 1));
-Configuration::$values['JOOIM_COD_RULES'] = json_encode(array($rule));
-Configuration::$values['JOOIM_COD_PRODUCTS'] = json_encode(array(5 => 88));
+$module->context = (object) array('shop' => new Shop(1));
+JooimCodShopSettings::write('JOOIM_COD_RULES', array($rule), 1);
+JooimCodShopSettings::write('JOOIM_COD_PRODUCTS', array(5 => 88), 1);
 $cart = new Cart();
 $q = $module->quote($cart);
 near($q['fee_incl'], 4, 'Inclusive input uses native tax calculator');
@@ -136,7 +213,7 @@ $cart->items[99] = 750;
 $q = $module->quote($cart);
 near($q['fee_incl'], 100, 'Fixed fee converts to second currency');
 $exclusive = array_replace($rule, array('tax_included' => 0));
-Configuration::$values['JOOIM_COD_RULES'] = json_encode(array($exclusive));
+JooimCodShopSettings::write('JOOIM_COD_RULES', array($exclusive), 1);
 near($module->quote($cart)['fee_incl'], 123, 'Exclusive input adds taxes after currency conversion');
 Tax::$excluded = true;
 near($module->quote($cart)['fee_incl'], 100, 'Tax exemption');
@@ -163,4 +240,137 @@ try { $module->hookActionFrontControllerInitAfter(array()); }
 catch (PrestaShopException $e) { $blocked = true; }
 check($blocked, 'Other payment processing cannot continue while COD lock is busy');
 Db::$locked = true;
+
+// Shop isolation: different rules, base currencies and fee products in the same installation.
+Module::$payments = array(array('name' => $module->name));
+$cartA = new Cart();
+$cartB = new Cart(); $cartB->id = 20; $cartB->id_shop = 2;
+$cartC = new Cart(); $cartC->id = 30; $cartC->id_shop = 3;
+$ruleB = array_replace($rule, array('fee' => 225, 'minimum' => 0, 'maximum' => 0, 'free_from' => 0));
+JooimCodShopSettings::write($module::RULES, array($rule), 1);
+JooimCodShopSettings::write($module::RULES, array($ruleB), 2);
+JooimCodShopSettings::write($module::PRODUCTS, array(5 => 188), 2);
+Configuration::$shops[2]['PS_CURRENCY_DEFAULT'] = 3;
+Configuration::$values[$module::RULES] = json_encode(array($rule));
+Configuration::$groups[2][$module::RULES] = json_encode(array($ruleB));
+$module->context->shop = new Shop(1);
+$quoteA = $module->quote($cartA);
+near($quoteA['fee_incl'], 4, 'Shop A retains its independent fee');
+$module->prepareFee($cartA, $quoteA);
+$module->context->shop = new Shop(2);
+$quoteB = $module->quote($cartB);
+near($quoteB['fee_incl'], 9, 'Shop B uses its own rule and base currency');
+check($quoteB['id_shop'] === 2, 'Quote explicitly bound to its shop');
+$module->prepareFee($cartB, $quoteB);
+check(isset(SpecificPrice::$prices[20][188]) && !isset(SpecificPrice::$prices[20][88]), 'Shop B uses its own native fee product');
+$rejected = false;
+try { $module->prepareFee($cartB, $quoteA); } catch (RuntimeException $e) { $rejected = true; }
+check($rejected, 'Quote from another shop rejected');
+$module->context->shop = new Shop(1);
+check($module->quote($cartB) === null, 'Quote refuses cart from another context shop');
+$beforeB = $cartB->items;
+check($module->removePendingFee($cartB) === false && $cartB->items === $beforeB, 'Foreign cart cleanup rejected without changes');
+JooimCodShopSettings::write($module::PRODUCTS, array(5 => 188), 1);
+check($module->quote($cartA) === null, 'Foreign fee product cannot be reused by another shop');
+JooimCodShopSettings::write($module::PRODUCTS, array(5 => 88), 1);
+$module->context->shop = new Shop(2);
+$cartB->items[88] = 0;
+$module->removePendingFee($cartB);
+check(!isset($cartB->items[88]) && !isset($cartB->items[188]), 'Copied fee from another shop removed on reorder');
+check(isset($cartA->items[88]) && isset(SpecificPrice::$prices[10][88]), 'Shop B cleanup does not alter shop A cart or price');
+Carrier::$shops = array(1);
+check($module->quote($cartB) === null, 'Carrier must be associated with current shop');
+Carrier::$shops = array(1, 2, 3);
+Currency::$shops = array(1);
+check($module->quote($cartB) === null, 'Currency must be associated with current shop');
+Currency::$shops = array(1, 2, 3);
+$module->context->shop = new Shop(3);
+check($module->rules() === array() && $module->productMap() === array(), 'New shop does not inherit global or group rules/products');
+check($module->quote($cartC) === null, 'Unconfigured shop cannot offer a fee from a different shop');
+Shop::$feature = false;
+JooimCodShopSettings::write($module::RULES, array($ruleB), 3);
+check(JooimCodShopSettings::exists($module::RULES, 3), 'Shop key written with feature disabled is globally discoverable');
+Shop::$feature = true;
+check($module->rules(3) === array($ruleB) && $module->rules(1) === array($rule), 'Feature toggle retains independent shop keys');
+JooimCodShopSettings::write($module::RULES, array(), 3);
+$module->context->shop = new Shop(1);
+$module->context->cart = $cartB;
+$rejected = false;
+try { $module->hookActionFrontControllerInitAfter(array()); } catch (PrestaShopException $e) { $rejected = true; }
+check($rejected, 'Frontend rejects foreign cart before acquiring lock or cleanup');
+
+// Legacy upgrade: exact rows take precedence, globals belong only to default shop.
+Configuration::$values = array('PS_CURRENCY_DEFAULT' => 1, 'PS_SHOP_DEFAULT' => 1,
+    $module::RULES => json_encode(array($rule)), $module::PRODUCTS => json_encode(array(5 => 88, 0 => 188)));
+Configuration::$shops = array(2 => array($module::RULES => json_encode(array($ruleB)), $module::PRODUCTS => json_encode(array(5 => 188))));
+$_MODULES = array('admin_language' => 'en');
+$_MODULE = array('admin_language' => 'en');
+Shop::$feature = false;
+check($module->upgradeShopSettings(), 'Legacy upgrade succeeds while multishop is disabled');
+check($module->rules(1) === array($rule), 'Legacy globals copied only to default shop');
+check($_MODULES === array('admin_language' => 'en') && $_MODULE === array('admin_language' => 'en'), 'Per-language product names preserve active admin translation globals');
+check($module->rules(2) === array($ruleB), 'Exact legacy shop settings preserved with multishop disabled');
+Shop::$feature = true;
+check($module->rules(1) === array($rule) && $module->rules(2) === array($ruleB), 'Distinct upgraded settings retained after enabling multishop');
+check($module->rules(3) === array(), 'Group/global fallback not copied to unconfigured shop');
+check($module->productMap(1) === array(5 => 88), 'Legacy map excludes products belonging to another shop');
+check($module->productMap(2) === array(5 => 188), 'Own legacy product retained');
+check(Product::$updates[88][1] === array(1) && Product::$updates[188][1] === array(2), 'Product translation updates target only owner shop');
+check(Product::$updates[88][0][1] === 'Cash on delivery fee' && Product::$updates[88][0][2] === 'Poplatok za dobierku', 'Product names use each language instead of admin language');
+check(Product::$updates[88][0][7] === 'Cash on delivery fee', 'Unsupported product language falls back to English');
+$stored = Configuration::$values;
+check($module->upgradeShopSettings() && Configuration::$values === $stored, 'Repeated upgrade is idempotent');
+JooimCodShopSettings::write($module::RULES, array(), 1);
+check($module->rules(1) === array() && $module->rules(2) === array($ruleB), 'Empty shop rules do not fall back to another shop');
+$stored = Configuration::$values;
+check($module->upgradeShopSettings() && Configuration::$values === $stored, 'Upgrade does not restore intentionally empty rules');
+
+// Admin requests cannot write into the wrong shop after context switching.
+class JooimCodAdminContractModule extends Jooim_cash_on_delivery {
+    protected function renderJooboxSupportPanel() { return ''; }
+    protected function renderUpdateCheckPanel() { return ''; }
+}
+$admin = (new ReflectionClass('JooimCodAdminContractModule'))->newInstanceWithoutConstructor();
+$admin->name = $module->name;
+$admin->context = (object) array('shop' => new Shop(2), 'employee' => new class {
+    public function hasAuthOnShop($id) { return $id === 1; }
+});
+Tools::$input = array('saveJooimCod' => 1, 'settings_shop_id' => 1, 'token' => Tools::getAdminTokenLite('AdminModules'));
+$before = Configuration::$values;
+check($admin->getContent() === 'Invalid request.' && Configuration::$values === $before, 'Stale form rejected without cross-shop writes');
+Shop::$scope = Shop::CONTEXT_ALL;
+$overview = $admin->getContent();
+check(strpos($overview, 'Select a shop to edit its rules.') !== false && Configuration::$values === $before, 'All-shop POST refused without bulk mutations');
+check(strpos($overview, 'Shop A') !== false && strpos($overview, 'Shop B') === false && strpos($overview, 'Shop C') === false, 'Overview lists only employee-authorized shops');
+Shop::$scope = Shop::CONTEXT_GROUP;
+$overview = $admin->getContent();
+check(strpos($overview, 'setShopContext=s-1') !== false && strpos($overview, 'Shop C') === false, 'Group overview offers native authorized shop switch');
+Shop::$scope = Shop::CONTEXT_SHOP;
+Tools::$input = array();
+
+// Catalogue keys and template/PHP sources must match for all six languages.
+$contexts = array();
+foreach (array('jooim_cash_on_delivery.php', 'classes/JooboxMarketing.php') as $file) {
+    preg_match_all("/\\\$this->l\\('([^']*)'/", file_get_contents(__DIR__.'/../'.$file), $matches);
+    foreach ($matches[1] as $text) { $contexts[$text]['jooim_cash_on_delivery'] = true; }
+}
+foreach (array('views/templates/front/payment.tpl', 'views/templates/hook/footer_attribution.tpl') as $file) {
+    preg_match_all("/\{l s='([^']*)'/", file_get_contents(__DIR__.'/../'.$file), $matches);
+    foreach ($matches[1] as $text) { $contexts[$text][pathinfo($file, PATHINFO_FILENAME)] = true; }
+}
+$catalogue = json_decode(file_get_contents(__DIR__.'/../tools/translations.json'), true);
+foreach (array('en', 'sk', 'cs', 'de', 'fr', 'pl') as $iso) {
+    $_MODULE = array();
+    require __DIR__.'/../translations/'.$iso.'.php';
+    $expected = array();
+    foreach ($contexts as $text => $sources) {
+        foreach (array_keys($sources) as $source) {
+            $key = '<{jooim_cash_on_delivery}prestashop>'.$source.'_'.md5($text);
+            $expected[$key] = $catalogue[$text][$iso];
+        }
+    }
+    ksort($expected); ksort($_MODULE);
+    check($_MODULE === $expected, 'Complete native translation keys and values for '.$iso);
+}
+check(array_keys($catalogue) === array_keys(array_intersect_key($catalogue, $contexts)), 'Catalogue has no obsolete English sources');
 echo "PASS: $count checks (rule calculations and module contract doubles; no live PrestaShop).\n";
