@@ -1,0 +1,10 @@
+parameters:
+    level: 5
+    paths:
+        - ../jooim_cash_on_delivery.php
+        - ../classes
+        - ../controllers
+        - ../upgrade
+    scanFiles:
+        - prestashop-api.stub.php
+    tmpDir: ../.local/phpstan/cache

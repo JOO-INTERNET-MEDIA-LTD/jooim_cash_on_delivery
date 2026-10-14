@@ -1,6 +1,7 @@
 <?php
 if (!defined('_PS_VERSION_')) { exit; }
 
+/** @property Jooim_cash_on_delivery $module */
 class Jooim_cash_on_deliveryPaymentModuleFrontController extends ModuleFrontController
 {
     public $ssl = true;
@@ -12,7 +13,7 @@ class Jooim_cash_on_deliveryPaymentModuleFrontController extends ModuleFrontCont
         $cart = $this->context->cart;
         return hash_hmac('sha256', json_encode(array($cart->id, $cart->id_shop, $cart->id_customer, $cart->id_currency,
             $cart->id_address_delivery, $cart->id_address_invoice, $cart->id_carrier,
-            $cart->getProducts(true), $quote)), _COOKIE_KEY_);
+            JooimCodCheckoutSnapshot::lines($cart->getProducts(true)), $quote)), _COOKIE_KEY_);
     }
 
     public function postProcess()
@@ -24,8 +25,9 @@ class Jooim_cash_on_deliveryPaymentModuleFrontController extends ModuleFrontCont
             $this->fail();
         }
         if (Tools::isSubmit('confirm_cod')) {
+            $csrf = Tools::getValue('cod_token');
             if ($_SERVER['REQUEST_METHOD'] !== 'POST'
-                || !hash_equals(Tools::getToken(false), (string) Tools::getValue('cod_token'))) {
+                || !is_string($csrf) || !hash_equals(Tools::getToken(false), $csrf)) {
                 $this->fail();
             }
             $db = Db::getInstance();
@@ -40,8 +42,12 @@ class Jooim_cash_on_deliveryPaymentModuleFrontController extends ModuleFrontCont
                 }
                 $this->module->removePendingFee($cart, true);
                 $quote = $this->module->quote($cart);
-                if (!$quote || !hash_equals($this->signature($quote), (string) Tools::getValue('quote_signature'))) {
+                $signature = Tools::getValue('quote_signature');
+                if (!$quote || !is_string($signature) || !hash_equals($this->signature($quote), $signature)) {
                     throw new RuntimeException('Cart changed.');
+                }
+                if (!$cart->checkQuantities()) {
+                    throw new RuntimeException('Products unavailable.');
                 }
                 $this->module->prepareFee($cart, $quote);
                 $total = (float) $cart->getOrderTotal(true, Cart::BOTH);
