@@ -1,6 +1,6 @@
 {* Keep one Joobox attribution even when another module renders later or uses different markers. *}
 <div class="jooim-joobox-attribution jooim-cod-attribution" data-jooim-attribution="jooim_cash_on_delivery" style="font-size:12px;line-height:1.4;text-align:center;margin:10px 0;opacity:.75;">
-  <span>{l s='Prestashop modul od' mod='jooim_cash_on_delivery'}</span>
+  <span>{l s='PrestaShop module by' mod='jooim_cash_on_delivery'}</span>
   <a href="{$joobox_home_url|escape:'html':'UTF-8'}" target="_blank" rel="noopener" style="text-decoration:none;">joobox.eu</a>
 </div>
 <script>

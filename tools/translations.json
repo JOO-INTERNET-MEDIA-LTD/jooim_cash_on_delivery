@@ -1,0 +1,562 @@
+{
+  "A new module version is available.": {
+    "en": "A new module version is available.",
+    "sk": "Je dostupná nová verzia modulu.",
+    "cs": "Je dostupná nová verze modulu.",
+    "de": "Eine neue Modulversion ist verfügbar.",
+    "fr": "Une nouvelle version du module est disponible.",
+    "pl": "Dostępna jest nowa wersja modułu."
+  },
+  "Active": {
+    "en": "Active",
+    "sk": "Aktívne",
+    "cs": "Aktivní",
+    "de": "Aktiv",
+    "fr": "Actif",
+    "pl": "Aktywne"
+  },
+  "Add new rule": {
+    "en": "Add new rule",
+    "sk": "Pridať nové pravidlo",
+    "cs": "Přidat nové pravidlo",
+    "de": "Neue Regel hinzufügen",
+    "fr": "Ajouter une règle",
+    "pl": "Dodaj nową regułę"
+  },
+  "Allowed currencies": {
+    "en": "Allowed currencies",
+    "sk": "Povolené meny",
+    "cs": "Povolené měny",
+    "de": "Erlaubte Währungen",
+    "fr": "Devises autorisées",
+    "pl": "Dozwolone waluty"
+  },
+  "Back to checkout": {
+    "en": "Back to checkout",
+    "sk": "Späť do pokladne",
+    "cs": "Zpět do pokladny",
+    "de": "Zurück zur Kasse",
+    "fr": "Retour à la commande",
+    "pl": "Wróć do zamówienia"
+  },
+  "Carrier": {
+    "en": "Carrier",
+    "sk": "Dopravca",
+    "cs": "Dopravce",
+    "de": "Versanddienstleister",
+    "fr": "Transporteur",
+    "pl": "Przewoźnik"
+  },
+  "Carrier reference": {
+    "en": "Carrier reference",
+    "sk": "Referencia dopravcu",
+    "cs": "Reference dopravce",
+    "de": "Referenz des Versanddienstleisters",
+    "fr": "Référence du transporteur",
+    "pl": "Identyfikator referencyjny przewoźnika"
+  },
+  "Carrier zone": {
+    "en": "Carrier zone",
+    "sk": "Zóna dopravcu",
+    "cs": "Zóna dopravce",
+    "de": "Versandzone",
+    "fr": "Zone du transporteur",
+    "pl": "Strefa przewoźnika"
+  },
+  "Cash on delivery": {
+    "en": "Cash on delivery",
+    "sk": "Dobierka",
+    "cs": "Dobírka",
+    "de": "Nachnahme",
+    "fr": "Paiement à la livraison",
+    "pl": "Płatność za pobraniem"
+  },
+  "Cash on delivery fee": {
+    "en": "Cash on delivery fee",
+    "sk": "Poplatok za dobierku",
+    "cs": "Poplatek za dobírku",
+    "de": "Nachnahmegebühr",
+    "fr": "Frais de paiement à la livraison",
+    "pl": "Opłata za pobranie"
+  },
+  "Cash on delivery fee (including applicable tax):": {
+    "en": "Cash on delivery fee (including applicable tax):",
+    "sk": "Poplatok za dobierku (vrátane príslušnej dane):",
+    "cs": "Poplatek za dobírku (včetně příslušné daně):",
+    "de": "Nachnahmegebühr (einschließlich anfallender Steuern):",
+    "fr": "Frais de paiement à la livraison (taxes applicables comprises) :",
+    "pl": "Opłata za pobranie (z uwzględnieniem właściwego podatku):"
+  },
+  "Cash on delivery rules": {
+    "en": "Cash on delivery rules",
+    "sk": "Pravidlá dobierky",
+    "cs": "Pravidla dobírky",
+    "de": "Nachnahmeregeln",
+    "fr": "Règles du paiement à la livraison",
+    "pl": "Reguły płatności za pobraniem"
+  },
+  "Cash on delivery with a fee preserved during order edits.": {
+    "en": "Cash on delivery with a fee preserved during order edits.",
+    "sk": "Platba dobierkou s poplatkom zachovaným pri úpravách objednávky.",
+    "cs": "Platba dobírkou s poplatkem zachovaným při úpravách objednávky.",
+    "de": "Nachnahmezahlung mit einer Gebühr, die bei Bestelländerungen erhalten bleibt.",
+    "fr": "Paiement à la livraison avec des frais conservés lors des modifications de commande.",
+    "pl": "Płatność za pobraniem z opłatą zachowywaną podczas edycji zamówienia."
+  },
+  "Checkout is being updated. Please try again.": {
+    "en": "Checkout is being updated. Please try again.",
+    "sk": "Pokladňa sa aktualizuje. Skúste to znova.",
+    "cs": "Pokladna se aktualizuje. Zkuste to znovu.",
+    "de": "Die Kasse wird aktualisiert. Bitte versuchen Sie es erneut.",
+    "fr": "La commande est en cours de mise à jour. Veuillez réessayer.",
+    "pl": "Zamówienie jest aktualizowane. Spróbuj ponownie."
+  },
+  "Confirm my order with obligation to pay": {
+    "en": "Confirm my order with obligation to pay",
+    "sk": "Potvrdiť objednávku s povinnosťou platby",
+    "cs": "Potvrdit objednávku s povinností platby",
+    "de": "Zahlungspflichtig bestellen",
+    "fr": "Confirmer ma commande avec obligation de paiement",
+    "pl": "Potwierdź zamówienie z obowiązkiem zapłaty"
+  },
+  "Could not create fee product.": {
+    "en": "Could not create fee product.",
+    "sk": "Nepodarilo sa vytvoriť poplatkový produkt.",
+    "cs": "Nepodařilo se vytvořit produkt poplatku.",
+    "de": "Das Gebührenprodukt konnte nicht erstellt werden.",
+    "fr": "Impossible de créer le produit correspondant aux frais.",
+    "pl": "Nie udało się utworzyć produktu opłaty."
+  },
+  "Could not save fee product.": {
+    "en": "Could not save fee product.",
+    "sk": "Nepodarilo sa uložiť poplatkový produkt.",
+    "cs": "Nepodařilo se uložit produkt poplatku.",
+    "de": "Das Gebührenprodukt konnte nicht gespeichert werden.",
+    "fr": "Impossible d’enregistrer le produit correspondant aux frais.",
+    "pl": "Nie udało się zapisać produktu opłaty."
+  },
+  "Could not save rules.": {
+    "en": "Could not save rules.",
+    "sk": "Nepodarilo sa uložiť pravidlá.",
+    "cs": "Nepodařilo se uložit pravidla.",
+    "de": "Die Regeln konnten nicht gespeichert werden.",
+    "fr": "Impossible d’enregistrer les règles.",
+    "pl": "Nie udało się zapisać reguł."
+  },
+  "Could not update fee product translations.": {
+    "en": "Could not update fee product translations.",
+    "sk": "Nepodarilo sa aktualizovať preklady poplatkového produktu.",
+    "cs": "Nepodařilo se aktualizovat překlady produktu poplatku.",
+    "de": "Die Übersetzungen des Gebührenprodukts konnten nicht aktualisiert werden.",
+    "fr": "Impossible de mettre à jour les traductions du produit correspondant aux frais.",
+    "pl": "Nie udało się zaktualizować tłumaczeń produktu opłaty."
+  },
+  "Current module version": {
+    "en": "Current module version",
+    "sk": "Aktuálna verzia modulu",
+    "cs": "Aktuální verze modulu",
+    "de": "Aktuelle Modulversion",
+    "fr": "Version actuelle du module",
+    "pl": "Aktualna wersja modułu"
+  },
+  "Delete selected rule": {
+    "en": "Delete selected rule",
+    "sk": "Odstrániť vybrané pravidlo",
+    "cs": "Odstranit vybrané pravidlo",
+    "de": "Ausgewählte Regel löschen",
+    "fr": "Supprimer la règle sélectionnée",
+    "pl": "Usuń wybraną regułę"
+  },
+  "Each shop has independent rules and fee products. Select a shop to configure cash on delivery.": {
+    "en": "Each shop has independent rules and fee products. Select a shop to configure cash on delivery.",
+    "sk": "Každý obchod má samostatné pravidlá a poplatkové produkty. Vyberte obchod, v ktorom chcete nastaviť dobierku.",
+    "cs": "Každý obchod má samostatná pravidla a produkty poplatků. Vyberte obchod, ve kterém chcete nastavit dobírku.",
+    "de": "Jeder Shop hat eigene Regeln und Gebührenprodukte. Wählen Sie einen Shop aus, um Nachnahme einzurichten.",
+    "fr": "Chaque boutique possède ses propres règles et produits de frais. Sélectionnez une boutique pour configurer le paiement à la livraison.",
+    "pl": "Każdy sklep ma własne reguły i produkty opłat. Wybierz sklep, aby skonfigurować płatność za pobraniem."
+  },
+  "Edit": {
+    "en": "Edit",
+    "sk": "Upraviť",
+    "cs": "Upravit",
+    "de": "Bearbeiten",
+    "fr": "Modifier",
+    "pl": "Edytuj"
+  },
+  "Entered fee includes tax": {
+    "en": "Entered fee includes tax",
+    "sk": "Zadaný poplatok je s daňou",
+    "cs": "Zadaný poplatek zahrnuje daň",
+    "de": "Eingegebene Gebühr enthält Steuern",
+    "fr": "Les frais saisis incluent les taxes",
+    "pl": "Wprowadzona opłata zawiera podatek"
+  },
+  "Fee": {
+    "en": "Fee",
+    "sk": "Suma dobierky",
+    "cs": "Částka dobírky",
+    "de": "Gebühr",
+    "fr": "Montant des frais",
+    "pl": "Kwota opłaty"
+  },
+  "Fee tax rules group": {
+    "en": "Fee tax rules group",
+    "sk": "Daňová skupina poplatku",
+    "cs": "Daňová skupina poplatku",
+    "de": "Steuerregelgruppe der Gebühr",
+    "fr": "Groupe de règles fiscales des frais",
+    "pl": "Grupa reguł podatkowych opłaty"
+  },
+  "Fee type": {
+    "en": "Fee type",
+    "sk": "Typ príplatku",
+    "cs": "Typ příplatku",
+    "de": "Gebührentyp",
+    "fr": "Type de frais",
+    "pl": "Rodzaj opłaty"
+  },
+  "First matching rule wins. Amounts use the shop default currency; the base includes tax and shipping. Cart discounts and split shipments are not supported.": {
+    "en": "First matching rule wins. Amounts use the shop default currency; the base includes tax and shipping. Cart discounts and split shipments are not supported.",
+    "sk": "Použije sa prvé zodpovedajúce pravidlo. Sumy sú v predvolenej mene obchodu; základ zahŕňa daň a dopravu. Zľavové pravidlá a rozdelené zásielky nie sú podporované.",
+    "cs": "Použije se první odpovídající pravidlo. Částky jsou ve výchozí měně obchodu; základ zahrnuje daň a dopravu. Slevová pravidla a rozdělené zásilky nejsou podporovány.",
+    "de": "Die erste passende Regel gilt. Beträge werden in der Standardwährung des Shops angegeben; die Grundlage enthält Steuern und Versandkosten. Warenkorbrabatte und aufgeteilte Sendungen werden nicht unterstützt.",
+    "fr": "La première règle correspondante s’applique. Les montants sont exprimés dans la devise par défaut de la boutique ; la base inclut les taxes et la livraison. Les règles de réduction du panier et les envois fractionnés ne sont pas pris en charge.",
+    "pl": "Stosowana jest pierwsza pasująca reguła. Kwoty są podawane w domyślnej walucie sklepu; podstawa zawiera podatek i dostawę. Reguły rabatowe koszyka i podzielone przesyłki nie są obsługiwane."
+  },
+  "Fixed amount": {
+    "en": "Fixed amount",
+    "sk": "Pevná suma",
+    "cs": "Pevná částka",
+    "de": "Fester Betrag",
+    "fr": "Montant fixe",
+    "pl": "Stała kwota"
+  },
+  "For PrestaShop installation, do not use GitHub automatic \"Source code ZIP\". Use only the installation ZIP file from the release assets.": {
+    "en": "For PrestaShop installation, do not use GitHub automatic \"Source code ZIP\". Use only the installation ZIP file from the release assets.",
+    "sk": "Na inštaláciu do PrestaShopu použite inštalačný ZIP z príloh vydania, nie automatický GitHub ZIP so zdrojovým kódom.",
+    "cs": "Pro instalaci do PrestaShopu nepoužívejte automatický archiv GitHubu „Source code ZIP“. Použijte pouze instalační ZIP z příloh vydání.",
+    "de": "Verwenden Sie zur Installation in PrestaShop nicht das automatisch erzeugte GitHub-Archiv „Source code ZIP“, sondern nur die Installations-ZIP-Datei aus den Release-Anhängen.",
+    "fr": "Pour installer le module dans PrestaShop, utilisez uniquement le ZIP d’installation joint à la publication, et non l’archive automatique « Source code ZIP » de GitHub.",
+    "pl": "Do instalacji w PrestaShop używaj wyłącznie instalacyjnego pliku ZIP z załączników wydania, a nie automatycznego archiwum GitHub „Source code ZIP”."
+  },
+  "Free from (0 = disabled)": {
+    "en": "Free from (0 = disabled)",
+    "sk": "Dobierka zadarmo od sumy (0 = vypnuté)",
+    "cs": "Dobírka zdarma od částky (0 = vypnuto)",
+    "de": "Kostenlos ab (0 = deaktiviert)",
+    "fr": "Gratuit à partir de (0 = désactivé)",
+    "pl": "Pobranie bez opłat od kwoty (0 = wyłączone)"
+  },
+  "Get Joobox support": {
+    "en": "Get Joobox support",
+    "sk": "Získať Joobox podporu",
+    "cs": "Získat podporu Joobox",
+    "de": "Joobox-Support erhalten",
+    "fr": "Obtenir l’assistance Joobox",
+    "pl": "Uzyskaj pomoc Joobox"
+  },
+  "GitHub check failed: ": {
+    "en": "GitHub check failed: ",
+    "sk": "Kontrola GitHubu zlyhala: ",
+    "cs": "Kontrola GitHubu selhala: ",
+    "de": "GitHub-Prüfung fehlgeschlagen: ",
+    "fr": "Échec de la vérification GitHub : ",
+    "pl": "Sprawdzenie GitHub nie powiodło się: "
+  },
+  "Inactive": {
+    "en": "Inactive",
+    "sk": "Neaktívne",
+    "cs": "Neaktivní",
+    "de": "Inaktiv",
+    "fr": "Inactif",
+    "pl": "Nieaktywne"
+  },
+  "Initial unpaid order state": {
+    "en": "Initial unpaid order state",
+    "sk": "Počiatočný stav nezaplatenej objednávky",
+    "cs": "Počáteční stav nezaplacené objednávky",
+    "de": "Anfangsstatus der unbezahlten Bestellung",
+    "fr": "Statut initial de la commande non payée",
+    "pl": "Początkowy status nieopłaconego zamówienia"
+  },
+  "Invalid amount.": {
+    "en": "Invalid amount.",
+    "sk": "Neplatná suma.",
+    "cs": "Neplatná částka.",
+    "de": "Ungültiger Betrag.",
+    "fr": "Montant non valide.",
+    "pl": "Nieprawidłowa kwota."
+  },
+  "Invalid carrier, zone, unpaid order state or tax group.": {
+    "en": "Invalid carrier, zone, unpaid order state or tax group.",
+    "sk": "Neplatný dopravca, zóna, stav nezaplatenej objednávky alebo daňová skupina.",
+    "cs": "Neplatný dopravce, zóna, stav nezaplacené objednávky nebo daňová skupina.",
+    "de": "Ungültiger Versanddienstleister, ungültige Zone, ungültiger unbezahlter Bestellstatus oder ungültige Steuerregelgruppe.",
+    "fr": "Transporteur, zone, statut de commande non payée ou groupe de règles fiscales non valide.",
+    "pl": "Nieprawidłowy przewoźnik, strefa, status nieopłaconego zamówienia lub grupa reguł podatkowych."
+  },
+  "Invalid currency.": {
+    "en": "Invalid currency.",
+    "sk": "Neplatná mena.",
+    "cs": "Neplatná měna.",
+    "de": "Ungültige Währung.",
+    "fr": "Devise non valide.",
+    "pl": "Nieprawidłowa waluta."
+  },
+  "Invalid fee type or range.": {
+    "en": "Invalid fee type or range.",
+    "sk": "Neplatný typ príplatku alebo rozsah.",
+    "cs": "Neplatný typ příplatku nebo rozsah.",
+    "de": "Ungültiger Gebührentyp oder Bereich.",
+    "fr": "Type de frais ou plage non valide.",
+    "pl": "Nieprawidłowy rodzaj opłaty lub zakres."
+  },
+  "Invalid request.": {
+    "en": "Invalid request.",
+    "sk": "Neplatná požiadavka.",
+    "cs": "Neplatný požadavek.",
+    "de": "Ungültige Anfrage.",
+    "fr": "Requête non valide.",
+    "pl": "Nieprawidłowe żądanie."
+  },
+  "Invalid rule.": {
+    "en": "Invalid rule.",
+    "sk": "Neplatné pravidlo.",
+    "cs": "Neplatné pravidlo.",
+    "de": "Ungültige Regel.",
+    "fr": "Règle non valide.",
+    "pl": "Nieprawidłowa reguła."
+  },
+  "Joobox support for this module": {
+    "en": "Joobox support for this module",
+    "sk": "Joobox podpora pre tento modul",
+    "cs": "Podpora Joobox pro tento modul",
+    "de": "Joobox-Support für dieses Modul",
+    "fr": "Assistance Joobox pour ce module",
+    "pl": "Pomoc Joobox dla tego modułu"
+  },
+  "Last checked": {
+    "en": "Last checked",
+    "sk": "Posledná kontrola",
+    "cs": "Poslední kontrola",
+    "de": "Zuletzt geprüft",
+    "fr": "Dernière vérification",
+    "pl": "Ostatnie sprawdzenie"
+  },
+  "Latest version on GitHub": {
+    "en": "Latest version on GitHub",
+    "sk": "Najnovšia verzia na GitHube",
+    "cs": "Nejnovější verze na GitHubu",
+    "de": "Neueste Version auf GitHub",
+    "fr": "Dernière version sur GitHub",
+    "pl": "Najnowsza wersja na GitHub"
+  },
+  "Module is up to date.": {
+    "en": "Module is up to date.",
+    "sk": "Modul je aktuálny.",
+    "cs": "Modul je aktuální.",
+    "de": "Das Modul ist auf dem neuesten Stand.",
+    "fr": "Le module est à jour.",
+    "pl": "Moduł jest aktualny."
+  },
+  "Multishop settings": {
+    "en": "Multishop settings",
+    "sk": "Nastavenia multishopu",
+    "cs": "Nastavení multishopu",
+    "de": "Multishop-Einstellungen",
+    "fr": "Paramètres multiboutique",
+    "pl": "Ustawienia multisklepu"
+  },
+  "No": {
+    "en": "No",
+    "sk": "Nie",
+    "cs": "Ne",
+    "de": "Nein",
+    "fr": "Non",
+    "pl": "Nie"
+  },
+  "No tax": {
+    "en": "No tax",
+    "sk": "Bez dane",
+    "cs": "Bez daně",
+    "de": "Keine Steuer",
+    "fr": "Sans taxe",
+    "pl": "Bez podatku"
+  },
+  "Offer from": {
+    "en": "Offer from",
+    "sk": "Dobierku ponúkať od sumy",
+    "cs": "Dobírku nabízet od částky",
+    "de": "Anbieten ab",
+    "fr": "Proposer à partir de",
+    "pl": "Oferuj od kwoty"
+  },
+  "Offer up to (0 = unlimited)": {
+    "en": "Offer up to (0 = unlimited)",
+    "sk": "Dobierku ponúkať do sumy (0 = bez obmedzenia)",
+    "cs": "Dobírku nabízet do částky (0 = bez omezení)",
+    "de": "Anbieten bis (0 = unbegrenzt)",
+    "fr": "Proposer jusqu’à (0 = illimité)",
+    "pl": "Oferuj do kwoty (0 = bez limitu)"
+  },
+  "Open GitHub Releases": {
+    "en": "Open GitHub Releases",
+    "sk": "Otvoriť vydania na GitHube",
+    "cs": "Otevřít vydání na GitHubu",
+    "de": "GitHub-Releases öffnen",
+    "fr": "Ouvrir les publications GitHub",
+    "pl": "Otwórz wydania na GitHub"
+  },
+  "Pay the order total to the carrier on delivery.": {
+    "en": "Pay the order total to the carrier on delivery.",
+    "sk": "Celkovú sumu objednávky zaplaťte dopravcovi pri doručení.",
+    "cs": "Celkovou částku objednávky zaplaťte dopravci při doručení.",
+    "de": "Bezahlen Sie den Gesamtbetrag der Bestellung bei der Zustellung an den Versanddienstleister.",
+    "fr": "Réglez le montant total de la commande au transporteur lors de la livraison.",
+    "pl": "Zapłać przewoźnikowi pełną kwotę zamówienia przy odbiorze."
+  },
+  "Percentage": {
+    "en": "Percentage",
+    "sk": "Percento",
+    "cs": "Procento",
+    "de": "Prozentsatz",
+    "fr": "Pourcentage",
+    "pl": "Procent"
+  },
+  "PrestaShop module by": {
+    "en": "PrestaShop module by",
+    "sk": "PrestaShop modul od",
+    "cs": "PrestaShop modul od",
+    "de": "PrestaShop-Modul von",
+    "fr": "Module PrestaShop par",
+    "pl": "Moduł PrestaShop od"
+  },
+  "Refresh update status": {
+    "en": "Refresh update status",
+    "sk": "Obnoviť stav aktualizácie",
+    "cs": "Obnovit stav aktualizace",
+    "de": "Aktualisierungsstatus erneut prüfen",
+    "fr": "Actualiser le statut de mise à jour",
+    "pl": "Odśwież status aktualizacji"
+  },
+  "Rules": {
+    "en": "Rules",
+    "sk": "Pravidlá",
+    "cs": "Pravidla",
+    "de": "Regeln",
+    "fr": "Règles",
+    "pl": "Reguły"
+  },
+  "Save": {
+    "en": "Save",
+    "sk": "Uložiť",
+    "cs": "Uložit",
+    "de": "Speichern",
+    "fr": "Enregistrer",
+    "pl": "Zapisz"
+  },
+  "Select a rule.": {
+    "en": "Select a rule.",
+    "sk": "Vyberte pravidlo.",
+    "cs": "Vyberte pravidlo.",
+    "de": "Wählen Sie eine Regel aus.",
+    "fr": "Sélectionnez une règle.",
+    "pl": "Wybierz regułę."
+  },
+  "Select a shop to edit its rules.": {
+    "en": "Select a shop to edit its rules.",
+    "sk": "Vyberte obchod, ktorého pravidlá chcete upraviť.",
+    "cs": "Vyberte obchod, jehož pravidla chcete upravit.",
+    "de": "Wählen Sie einen Shop aus, um dessen Regeln zu bearbeiten.",
+    "fr": "Sélectionnez une boutique pour modifier ses règles.",
+    "pl": "Wybierz sklep, aby edytować jego reguły."
+  },
+  "Select at least one currency.": {
+    "en": "Select at least one currency.",
+    "sk": "Vyberte aspoň jednu menu.",
+    "cs": "Vyberte alespoň jednu měnu.",
+    "de": "Wählen Sie mindestens eine Währung aus.",
+    "fr": "Sélectionnez au moins une devise.",
+    "pl": "Wybierz co najmniej jedną walutę."
+  },
+  "Settings for this shop": {
+    "en": "Settings for this shop",
+    "sk": "Nastavenia pre tento obchod",
+    "cs": "Nastavení pro tento obchod",
+    "de": "Einstellungen für diesen Shop",
+    "fr": "Paramètres de cette boutique",
+    "pl": "Ustawienia tego sklepu"
+  },
+  "Settings updated.": {
+    "en": "Settings updated.",
+    "sk": "Nastavenia boli uložené.",
+    "cs": "Nastavení bylo uloženo.",
+    "de": "Die Einstellungen wurden gespeichert.",
+    "fr": "Les paramètres ont été enregistrés.",
+    "pl": "Ustawienia zostały zapisane."
+  },
+  "This free GitHub module is provided without individual technical support. Installation, configuration, production testing, updates and troubleshooting are available for customers using Joobox PrestaShop Cloud or another paid service explicitly agreed with JOO INTERNET MEDIA LTD.": {
+    "en": "This free GitHub module is provided without individual technical support. Installation, configuration, production testing, updates and troubleshooting are available for customers using Joobox PrestaShop Cloud or another paid service explicitly agreed with JOO INTERNET MEDIA LTD.",
+    "sk": "Tento bezplatný modul z GitHubu sa poskytuje bez individuálnej technickej podpory. Inštalácia, konfigurácia, testovanie v produkcii, aktualizácie a riešenie problémov sú dostupné zákazníkom Joobox PrestaShop Cloud alebo inej platenej služby výslovne dohodnutej s JOO INTERNET MEDIA LTD.",
+    "cs": "Tento bezplatný modul z GitHubu se poskytuje bez individuální technické podpory. Instalace, konfigurace, testování v produkci, aktualizace a řešení problémů jsou dostupné zákazníkům Joobox PrestaShop Cloud nebo jiné placené služby výslovně dohodnuté s JOO INTERNET MEDIA LTD.",
+    "de": "Dieses kostenlose GitHub-Modul wird ohne individuellen technischen Support bereitgestellt. Installation, Konfiguration, Tests im Produktivbetrieb, Aktualisierungen und Fehlerbehebung stehen Kunden von Joobox PrestaShop Cloud oder einer anderen ausdrücklich mit JOO INTERNET MEDIA LTD vereinbarten kostenpflichtigen Dienstleistung zur Verfügung.",
+    "fr": "Ce module gratuit disponible sur GitHub est fourni sans assistance technique individuelle. L’installation, la configuration, les tests en production, les mises à jour et le dépannage sont proposés aux clients de Joobox PrestaShop Cloud ou d’un autre service payant expressément convenu avec JOO INTERNET MEDIA LTD.",
+    "pl": "Ten bezpłatny moduł z GitHub jest udostępniany bez indywidualnego wsparcia technicznego. Instalacja, konfiguracja, testy produkcyjne, aktualizacje i rozwiązywanie problemów są dostępne dla klientów Joobox PrestaShop Cloud lub innej płatnej usługi wyraźnie uzgodnionej z JOO INTERNET MEDIA LTD."
+  },
+  "Total to pay:": {
+    "en": "Total to pay:",
+    "sk": "Celkom na úhradu:",
+    "cs": "Celkem k úhradě:",
+    "de": "Zu zahlender Gesamtbetrag:",
+    "fr": "Total à payer :",
+    "pl": "Razem do zapłaty:"
+  },
+  "Unable to verify the latest version from GitHub. Check releases manually.": {
+    "en": "Unable to verify the latest version from GitHub. Check releases manually.",
+    "sk": "Najnovšiu verziu na GitHube sa nepodarilo overiť. Skontrolujte vydania manuálne.",
+    "cs": "Nejnovější verzi na GitHubu se nepodařilo ověřit. Zkontrolujte vydání ručně.",
+    "de": "Die neueste Version auf GitHub konnte nicht geprüft werden. Prüfen Sie die Releases manuell.",
+    "fr": "Impossible de vérifier la dernière version sur GitHub. Consultez les publications manuellement.",
+    "pl": "Nie udało się sprawdzić najnowszej wersji na GitHub. Sprawdź wydania ręcznie."
+  },
+  "Unknown": {
+    "en": "Unknown",
+    "sk": "Neznáma",
+    "cs": "Neznámá",
+    "de": "Unbekannt",
+    "fr": "Inconnue",
+    "pl": "Nieznana"
+  },
+  "Update check": {
+    "en": "Update check",
+    "sk": "Kontrola aktualizácií",
+    "cs": "Kontrola aktualizací",
+    "de": "Aktualisierungsprüfung",
+    "fr": "Vérification des mises à jour",
+    "pl": "Sprawdzanie aktualizacji"
+  },
+  "Update status": {
+    "en": "Update status",
+    "sk": "Stav aktualizácie",
+    "cs": "Stav aktualizace",
+    "de": "Aktualisierungsstatus",
+    "fr": "Statut de mise à jour",
+    "pl": "Status aktualizacji"
+  },
+  "Yes": {
+    "en": "Yes",
+    "sk": "Áno",
+    "cs": "Ano",
+    "de": "Ja",
+    "fr": "Oui",
+    "pl": "Tak"
+  },
+  "Zone": {
+    "en": "Zone",
+    "sk": "Zóna",
+    "cs": "Zóna",
+    "de": "Zone",
+    "fr": "Zone",
+    "pl": "Strefa"
+  }
+}
