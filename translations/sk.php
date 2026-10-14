@@ -34,7 +34,7 @@ $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_9e1f6d20da9
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_03b5abfce94180e5b0ba10b2a4f89b43'] = 'Pevná suma';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_1d1840de10b4c570a590a590a07b508c'] = 'Na inštaláciu do PrestaShopu použite inštalačný ZIP z príloh vydania, nie automatický GitHub ZIP so zdrojovým kódom.';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_8fe1cfab54f9d5d285cb2fc4d4d5bac5'] = 'Dobierka zadarmo od sumy (0 = vypnuté)';
-$_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_189797bb7c7c6b6ffecb05ab1583781a'] = 'Získať Joobox podporu';
+$_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_189797bb7c7c6b6ffecb05ab1583781a'] = 'Získať joobox podporu';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_71e0aea296c265512a5bc54716b4381e'] = 'Kontrola GitHubu zlyhala: ';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_3cab03c00dbd11bc3569afa0748013f0'] = 'Neaktívne';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_430dc2a17720d1d63b26400728a52786'] = 'Počiatočný stav nezaplatenej objednávky';
@@ -50,7 +50,9 @@ $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_90725f7a92b
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_afdac9282c19d277f0eb8c3cb62fcefb'] = 'Modul je aktuálny.';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_809be8ca91cf63d7e969300ffc41f2af'] = 'Nastavenia multishopu';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_bafd7322c6e97d25b6299b5d6fe8920b'] = 'Nie';
+$_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_65009177afae0c55193667772e2f8f4a'] = 'Zatiaľ nie je dostupné verejné vydanie alebo repozitár nie je verejne prístupný.';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_6f3455d187a23443796efdcbe044096b'] = 'Bez dane';
+$_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_2d25c72c1b18e562f6654fff8e11711e'] = 'Nie je dostupná';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_6407f6a32600073b294385f47319bd57'] = 'Dobierku ponúkať od sumy';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_fec6911238308dcb26dbb4aa2b396601'] = 'Dobierku ponúkať do sumy (0 = bez obmedzenia)';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_8c912169e1c01fceba3bc0758f956fe5'] = 'Otvoriť vydania na GitHube';
@@ -66,7 +68,7 @@ $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_3b0b664dafb
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_cefae8897f4b373d961c3f1711f29f44'] = 'Vyberte aspoň jednu menu.';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_ce41834416e5b430769e63f9531b43b2'] = 'Nastavenia pre tento obchod';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_f38f5974cdc23279ffe6d203641a8bdf'] = 'Nastavenia boli uložené.';
-$_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_7c590d9272ad1786e0e73357bf415267'] = 'Tento bezplatný modul z GitHubu sa poskytuje bez individuálnej technickej podpory. Inštalácia, konfigurácia, testovanie v produkcii, aktualizácie a riešenie problémov sú dostupné zákazníkom Joobox PrestaShop Cloud alebo inej platenej služby výslovne dohodnutej s JOO INTERNET MEDIA LTD.';
+$_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_7c590d9272ad1786e0e73357bf415267'] = 'Tento bezplatný GitHub modul sa poskytuje bez individuálnej technickej podpory. Inštalácia, konfigurácia, testovanie v produkcii, aktualizácie a riešenie problémov sú dostupné pre zákazníkov služby Joobox PrestaShop Cloud alebo inej platenej služby výslovne dohodnutej so spoločnosťou JOO INTERNET MEDIA LTD.';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>payment_560ccb8a84bfc2cf70bd0ae4698b4d3e'] = 'Celkom na úhradu:';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_ddc725eae7cbd49e09089df5f6cd7f50'] = 'Najnovšiu verziu na GitHube sa nepodarilo overiť. Skontrolujte vydania manuálne.';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_88183b946cc5f0e8c96b2e66e1c74a7e'] = 'Neznáma';

@@ -50,7 +50,9 @@ $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_90725f7a92b
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_afdac9282c19d277f0eb8c3cb62fcefb'] = 'Moduł jest aktualny.';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_809be8ca91cf63d7e969300ffc41f2af'] = 'Ustawienia multisklepu';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_bafd7322c6e97d25b6299b5d6fe8920b'] = 'Nie';
+$_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_65009177afae0c55193667772e2f8f4a'] = 'Nie ma jeszcze publicznego wydania lub repozytorium nie jest publicznie dostępne.';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_6f3455d187a23443796efdcbe044096b'] = 'Bez podatku';
+$_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_2d25c72c1b18e562f6654fff8e11711e'] = 'Niedostępna';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_6407f6a32600073b294385f47319bd57'] = 'Oferuj od kwoty';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_fec6911238308dcb26dbb4aa2b396601'] = 'Oferuj do kwoty (0 = bez limitu)';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_8c912169e1c01fceba3bc0758f956fe5'] = 'Otwórz wydania na GitHub';

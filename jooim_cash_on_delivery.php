@@ -5,6 +5,8 @@ if (!defined('_PS_VERSION_')) {
 require_once __DIR__.'/classes/FeeCalculator.php';
 require_once __DIR__.'/classes/JooboxMarketing.php';
 require_once __DIR__.'/classes/ShopSettings.php';
+require_once __DIR__.'/classes/CheckoutSnapshot.php';
+require_once __DIR__.'/classes/LanguageCatalog.php';
 
 class Jooim_cash_on_delivery extends PaymentModule
 {
@@ -19,7 +21,7 @@ class Jooim_cash_on_delivery extends PaymentModule
     {
         $this->name = 'jooim_cash_on_delivery';
         $this->tab = 'payments_gateways';
-        $this->version = '1.1.0';
+        $this->version = '1.2.0';
         $this->author = 'JOO INTERNET MEDIA LTD';
         $this->bootstrap = true;
         $this->multistoreCompatibility = self::MULTISTORE_COMPATIBILITY_YES;
@@ -88,11 +90,24 @@ class Jooim_cash_on_delivery extends PaymentModule
 
     public function hookActionCartUpdateQuantityBefore($params)
     {
-        if (!$this->addingFee && !defined('_PS_ADMIN_DIR_') && isset($params['product'])
-            && $params['product']->reference === self::FEE_REFERENCE) {
+        if (isset($params['product']) && $params['product']->reference === self::FEE_REFERENCE) {
             // Core checks this object immediately after this hook, before inserting cart_product.
-            $params['product']->available_for_order = false;
+            $params['product']->available_for_order = $this->addingFee || defined('_PS_ADMIN_DIR_') || $this->isOwnedNativeReorder($params);
         }
+    }
+
+    private function isOwnedNativeReorder(array $params)
+    {
+        if (!($this->context->controller instanceof OrderController) || !Tools::isSubmit('submitReorder')
+            || !isset($params['cart']) || !($params['cart'] instanceof Cart)
+            || !Validate::isLoadedObject($this->context->customer)
+            || (int) $params['cart']->id_customer !== (int) $this->context->customer->id
+            || (int) $params['cart']->id_shop !== (int) $this->context->shop->id) {
+            return false;
+        }
+        $sourceCartId = (int) Order::getCartIdStatic((int) Tools::getValue('id_order'), (int) $this->context->customer->id);
+        return $sourceCartId > 0 && (int) $params['cart']->id !== $sourceCartId
+            && (int) $params['cart']->id !== (int) $this->context->cart->id;
     }
 
     public function lockName(Cart $cart)
@@ -208,9 +223,15 @@ class Jooim_cash_on_delivery extends PaymentModule
         }
         $addressId = Configuration::get('PS_TAX_ADDRESS_TYPE') === 'id_address_invoice'
             ? $cart->id_address_invoice : $cart->id_address_delivery;
-        $calculator = TaxManagerFactory::getManager(new Address((int) $addressId), (int) $rule['tax_group'])->getTaxCalculator();
+        $address = new Address((int) $addressId);
+        $calculator = TaxManagerFactory::getManager($address, (int) $rule['tax_group'])->getTaxCalculator();
         $input = Tools::convertPriceFull($rule['calculated_fee'], $baseCurrency, $currency);
         $taxEnabled = !Tax::excludeTaxeOption();
+        // Match native Product::getPriceStatic's configured cross-border VAT exemption.
+        if (!empty($address->vat_number) && $address->id_country != Configuration::get('VATNUMBER_COUNTRY')
+            && Configuration::get('VATNUMBER_MANAGEMENT')) {
+            $taxEnabled = false;
+        }
         $rule['fee_excl'] = $rule['tax_included'] && $taxEnabled ? $calculator->removeTaxes($input) : $input;
         $rule['fee_incl'] = $taxEnabled ? $calculator->addTaxes($rule['fee_excl']) : $rule['fee_excl'];
         $rule['total_before'] = $total;
@@ -301,7 +322,8 @@ class Jooim_cash_on_delivery extends PaymentModule
         $product->id_tax_rules_group = (int) $taxGroup;
         $product->active = 1;
         $product->visibility = 'none';
-        $product->available_for_order = 1;
+        // Remain non-purchasable even when the module's frontend hooks are disabled.
+        $product->available_for_order = 0;
         $product->show_price = 1;
         $product->is_virtual = 1;
         $product->reference = self::FEE_REFERENCE;
@@ -324,24 +346,13 @@ class Jooim_cash_on_delivery extends PaymentModule
 
     private function feeName(array $language)
     {
-        if (empty($language['locale']) || !in_array($language['iso_code'], array('en', 'sk', 'cs', 'de', 'fr', 'pl'), true)) {
-            return 'Cash on delivery fee';
-        }
-        // Legacy Translate merges each locale into global arrays; preserve the admin's locale.
-        global $_MODULES, $_MODULE;
-        $modules = $_MODULES;
-        $module = $_MODULE;
-        try {
-            return $this->l('Cash on delivery fee', false, $language['locale']);
-        } finally {
-            $_MODULES = $modules;
-            $_MODULE = $module;
-        }
+        return JooimCodLanguageCatalog::message('Cash on delivery fee', $language);
     }
 
     private function localizeFeeProduct(Product $product, $shopId)
     {
         $product->id_shop_list = array((int) $shopId);
+        $product->available_for_order = 0;
         foreach (Language::getLanguages(false) as $language) {
             $product->name[(int) $language['id_lang']] = $this->feeName($language);
         }
@@ -547,7 +558,7 @@ class Jooim_cash_on_delivery extends PaymentModule
 
     public function hookDisplayFooter($params)
     {
-        $this->context->smarty->assign('joobox_home_url', 'https://joobox.eu');
+        $this->context->smarty->assign('joobox_home_url', 'https://joobox.eu/');
         return $this->display(__FILE__, 'views/templates/hook/footer_attribution.tpl');
     }
 }

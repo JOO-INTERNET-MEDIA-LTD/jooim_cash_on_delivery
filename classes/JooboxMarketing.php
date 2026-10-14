@@ -70,13 +70,14 @@ trait JooimCodJooboxMarketing
 
     protected function getGithubReleasesUrl()
     {
-        return 'https://github.com/JOO-INTERNET-MEDIA-LTD/jooim_cash_on_delivery/releases/latest';
+        return 'https://github.com/JOO-INTERNET-MEDIA-LTD/jooim_cash_on_delivery/releases';
     }
 
     protected function renderUpdateCheckPanel()
     {
         $result = $this->getLatestGithubReleaseVersion((bool) Tools::getValue('jooim_refresh_update'));
-        $latest = $result['version'] ? $result['version'] : $this->l('Unknown');
+        $latest = $result['version'] ? $result['version']
+            : ($result['status'] === 'unavailable' ? $this->l('Not available') : $this->l('Unknown'));
         $statusClass = 'alert alert-info';
         $statusText = $this->l('Unable to verify the latest version from GitHub. Check releases manually.');
 
@@ -88,7 +89,9 @@ trait JooimCodJooboxMarketing
                 $statusClass = 'alert alert-success';
                 $statusText = $this->l('Module is up to date.');
             }
-        } elseif (!empty($result['error'])) {
+        } elseif ($result['status'] === 'unavailable') {
+            $statusText = $this->l('No public release is available yet, or the repository is not publicly accessible.');
+        } elseif (!empty($result['error']) && preg_match('/^HTTP \d{1,3}$/', $result['error'])) {
             $statusText = $this->l('GitHub check failed: ').$result['error'];
         }
 
@@ -115,39 +118,48 @@ trait JooimCodJooboxMarketing
         $cacheVersion = 'JOOIM_COD_GITHUB_LATEST_VERSION';
         $cacheChecked = 'JOOIM_COD_GITHUB_CHECKED_AT';
         $cacheError = 'JOOIM_COD_GITHUB_ERROR';
-        $ttl = 21600;
-        $checkedAt = Configuration::get($cacheChecked);
+        $cacheStatus = 'JOOIM_COD_GITHUB_STATUS';
+        $checkedAt = Configuration::getGlobalValue($cacheChecked);
+        $status = Configuration::getGlobalValue($cacheStatus);
+        $ttl = $status === 'ok' ? 21600 : 1800;
 
-        if (!$forceRefresh && $checkedAt && (time() - strtotime($checkedAt)) < $ttl) {
+        if (!$forceRefresh && in_array($status, array('ok', 'unavailable', 'error'), true)
+            && $checkedAt && (time() - strtotime($checkedAt)) >= 0 && (time() - strtotime($checkedAt)) < $ttl) {
             return array(
-                'version' => Configuration::get($cacheVersion),
+                'version' => Configuration::getGlobalValue($cacheVersion),
                 'checked_at' => $checkedAt,
-                'error' => Configuration::get($cacheError),
+                'error' => Configuration::getGlobalValue($cacheError),
+                'status' => $status,
             );
         }
 
         $response = $this->downloadGithubJson($this->getGithubApiUrl());
         $version = '';
         $error = '';
+        $status = 'error';
 
         if ($response['success']) {
             $data = json_decode($response['body'], true);
             if (is_array($data) && isset($data['tag_name']) && is_string($data['tag_name'])
                 && preg_match('/^v?\d+(?:\.\d+){1,3}(?:-[0-9A-Za-z.-]+)?$/i', $data['tag_name'])) {
                 $version = preg_replace('/^v/i', '', (string) $data['tag_name']);
+                $status = 'ok';
             } else {
                 $error = 'Invalid GitHub API response.';
             }
+        } elseif (isset($response['http_code']) && (int) $response['http_code'] === 404) {
+            $status = 'unavailable';
         } else {
             $error = $response['error'];
         }
 
         $now = date('Y-m-d H:i:s');
-        Configuration::updateValue($cacheVersion, $version);
-        Configuration::updateValue($cacheChecked, $now);
-        Configuration::updateValue($cacheError, $error);
+        Configuration::updateGlobalValue($cacheVersion, $version);
+        Configuration::updateGlobalValue($cacheChecked, $now);
+        Configuration::updateGlobalValue($cacheError, $error);
+        Configuration::updateGlobalValue($cacheStatus, $status);
 
-        return array('version' => $version, 'checked_at' => $now, 'error' => $error);
+        return array('version' => $version, 'checked_at' => $now, 'error' => $error, 'status' => $status);
     }
 
     protected function downloadGithubJson($url)
@@ -166,26 +178,33 @@ trait JooimCodJooboxMarketing
             curl_close($ch);
 
             if ($body !== false && $httpCode >= 200 && $httpCode < 300) {
-                return array('success' => true, 'body' => $body, 'error' => '');
+                return array('success' => true, 'body' => $body, 'error' => '', 'http_code' => $httpCode);
             }
 
-            return array('success' => false, 'body' => '', 'error' => $error ? $error : 'HTTP '.$httpCode);
+            return array('success' => false, 'body' => '', 'error' => 'HTTP '.$httpCode, 'http_code' => $httpCode);
         }
 
         $context = stream_context_create(array(
             'http' => array(
                 'method' => 'GET',
                 'timeout' => 6,
+                'follow_location' => 0,
+                'ignore_errors' => true,
                 'header' => "User-Agent: jooim-cod-update-checker\r\nAccept: application/vnd.github+json\r\n",
             ),
         ));
+        $http_response_header = array();
         $body = @file_get_contents($url, false, $context);
-
-        if ($body === false) {
-            return array('success' => false, 'body' => '', 'error' => 'Unable to download GitHub release information.');
+        $httpCode = 0;
+        foreach ($http_response_header as $header) {
+            if (preg_match('#^HTTP/\S+\s+(\d{3})#', $header, $match)) { $httpCode = (int) $match[1]; }
         }
 
-        return array('success' => true, 'body' => $body, 'error' => '');
+        if ($body === false || $httpCode < 200 || $httpCode >= 300) {
+            return array('success' => false, 'body' => '', 'error' => 'HTTP '.$httpCode, 'http_code' => $httpCode);
+        }
+
+        return array('success' => true, 'body' => $body, 'error' => '', 'http_code' => $httpCode);
     }
 
 

@@ -49,6 +49,8 @@ define('_DB_PREFIX_', 'contract_');
 }
 class Module { public static $payments = array(array('name' => 'jooim_cash_on_delivery')); public static function getPaymentModules() { return self::$payments; } }
 class ModuleFrontController {}
+class OrderController {}
+class CartController {}
 class PrestaShopException extends Exception {}
 class Shop {
     const CONTEXT_SHOP = 1;
@@ -83,7 +85,11 @@ class Configuration {
     public static function updateGlobalValue($key, $value) { self::$values[$key] = $value; return true; }
 }
 class Validate { public static function isLoadedObject($object) { return !empty($object->id); } }
-class Order { public static $ordered = false; public static function getIdByCartId($id) { return self::$ordered ? 42 : 0; } }
+class Order {
+    public static $ordered = false;
+    public static function getIdByCartId($id) { return self::$ordered ? 42 : 0; }
+    public static function getCartIdStatic($order, $customer) { return $order === 42 && $customer === 1 ? 10 : 0; }
+}
 class Customer {
     public static $owns = true;
     public static function customerHasAddress($customer, $address) { return self::$owns; }
@@ -101,7 +107,12 @@ class Currency {
     public function isAssociatedToShop($shop) { return in_array($shop, self::$shops, true); }
     public function __construct($id) { $this->id = $id; $this->conversion_rate = $id === 3 ? 25 : 1; }
 }
-class Address { public $id; public function __construct($id) { $this->id = $id; } public static function getZoneById($id) { return 2; } }
+class Address {
+    public $id; public $vat_number; public $id_country;
+    public static $vat = ''; public static $country = 1;
+    public function __construct($id) { $this->id = $id; $this->vat_number = self::$vat; $this->id_country = self::$country; }
+    public static function getZoneById($id) { return 2; }
+}
 class OrderState {
     public $id; public $paid; public $deleted = false; public static $forcePaid = false;
     public function __construct($id) { $this->id = $id; $this->paid = self::$forcePaid; }
@@ -124,7 +135,7 @@ class Language {
         return array(array('id_lang' => 1, 'iso_code' => 'en', 'locale' => 'en-US'), array('id_lang' => 2, 'iso_code' => 'sk', 'locale' => 'sk-SK'),
             array('id_lang' => 3, 'iso_code' => 'cs', 'locale' => 'cs-CZ'), array('id_lang' => 4, 'iso_code' => 'de', 'locale' => 'de-DE'),
             array('id_lang' => 5, 'iso_code' => 'fr', 'locale' => 'fr-FR'), array('id_lang' => 6, 'iso_code' => 'pl', 'locale' => 'pl-PL'),
-            array('id_lang' => 7, 'iso_code' => 'es', 'locale' => 'es-ES'));
+            array('id_lang' => 7, 'iso_code' => 'ar', 'locale' => 'ar-SA'));
     }
 }
 class GroupReduction { public static function getValueForProduct($id, $group) { return false; } }
@@ -136,7 +147,11 @@ class TaxManagerFactory {
     public function removeTaxes($amount) { return $amount / 1.23; }
     public function addTaxes($amount) { return $amount * 1.23; }
 }
+class JooimCodTestRedirect extends RuntimeException {}
 class Tools {
+    public static function ps_round($amount, $precision) { return round($amount, $precision); }
+    public static function getToken($page = true) { return hash('sha256', __FILE__.'checkout-csrf'); }
+    public static function redirect($url) { throw new JooimCodTestRedirect($url); }
     public static $input = array();
     public static function convertPriceFull($amount, $from, $to) { return $amount * $to->conversion_rate / $from->conversion_rate; }
     public static function getValue($key, $default = false) { return self::$input[$key] ?? $default; }
@@ -186,7 +201,7 @@ require_once __DIR__.'/../jooim_cash_on_delivery.php';
 $module = (new ReflectionClass('Jooim_cash_on_delivery'))->newInstanceWithoutConstructor();
 $module->name = 'jooim_cash_on_delivery';
 $module->active = true;
-$module->context = (object) array('shop' => new Shop(1));
+$module->context = (object) array('shop' => new Shop(1), 'controller' => new stdClass());
 JooimCodShopSettings::write('JOOIM_COD_RULES', array($rule), 1);
 JooimCodShopSettings::write('JOOIM_COD_PRODUCTS', array(5 => 88), 1);
 $cart = new Cart();
@@ -218,6 +233,17 @@ near($module->quote($cart)['fee_incl'], 123, 'Exclusive input adds taxes after c
 Tax::$excluded = true;
 near($module->quote($cart)['fee_incl'], 100, 'Tax exemption');
 Tax::$excluded = false;
+Configuration::$values['VATNUMBER_MANAGEMENT'] = 1;
+Configuration::$values['VATNUMBER_COUNTRY'] = 1;
+Address::$vat = 'fixture-vat'; Address::$country = 2;
+near($module->quote($cart)['fee_incl'], 100, 'Cross-border VAT exemption follows native product pricing');
+Address::$country = 1;
+near($module->quote($cart)['fee_incl'], 123, 'Domestic VAT number does not suppress taxes');
+Address::$vat = ''; Address::$country = 2;
+near($module->quote($cart)['fee_incl'], 123, 'No VAT number does not suppress taxes');
+Address::$vat = 'fixture-vat'; Configuration::$values['VATNUMBER_MANAGEMENT'] = 0;
+near($module->quote($cart)['fee_incl'], 123, 'Disabled native VAT management does not suppress taxes');
+Address::$vat = ''; Address::$country = 1;
 $cart->discounts = array(array('id' => 1)); check($module->quote($cart) === null, 'Cart discounts fail safely'); $cart->discounts = array();
 $cart->packages = 2; check($module->quote($cart) === null, 'Split packages fail safely'); $cart->packages = 1;
 $cart->virtual = true; check($module->quote($cart) === null, 'Virtual-only carts rejected'); $cart->virtual = false;
@@ -348,10 +374,91 @@ check(strpos($overview, 'setShopContext=s-1') !== false && strpos($overview, 'Sh
 Shop::$scope = Shop::CONTEXT_SHOP;
 Tools::$input = array();
 
+// Native reorder is narrowly allowed; direct add and foreign contexts stay blocked.
+$module->context->shop = new Shop(1);
+$module->context->cart = new Cart();
+$module->context->controller = new OrderController();
+$module->context->customer = (object) array('id' => 1);
+$copy = new Cart(); $copy->id = 44;
+Tools::$input = array('submitReorder' => 1, 'id_order' => 42);
+$fee = new Product(88);
+$module->hookActionCartUpdateQuantityBefore(array('cart' => $copy, 'product' => $fee));
+check($fee->available_for_order, 'Owned native reorder may copy original service line');
+$copy->items[88] = 0;
+$module->removePendingFee($copy);
+check(!isset($copy->items[88]), 'Copied reorder fee removed before new checkout quote');
+$module->context->controller = new CartController();
+$fee = new Product(88);
+$module->hookActionCartUpdateQuantityBefore(array('cart' => $copy, 'product' => $fee));
+check(!$fee->available_for_order, 'Forged reorder parameters cannot authorize CartController direct add');
+$module->context->controller = new OrderController();
+Tools::$input['id_order'] = 99;
+$fee = new Product(88);
+$module->hookActionCartUpdateQuantityBefore(array('cart' => $copy, 'product' => $fee));
+check(!$fee->available_for_order, 'Order not owned by customer cannot authorize copying a fee');
+Tools::$input['id_order'] = 42;
+$copy->id_shop = 2;
+$fee = new Product(88);
+$module->hookActionCartUpdateQuantityBefore(array('cart' => $copy, 'product' => $fee));
+check(!$fee->available_for_order, 'Native reorder cannot copy into another shop');
+$copy->id_shop = 1; $copy->id_customer = 2;
+$fee = new Product(88);
+$module->hookActionCartUpdateQuantityBefore(array('cart' => $copy, 'product' => $fee));
+check(!$fee->available_for_order, 'Native reorder cannot copy into another customer cart');
+Tools::$input = array();
+
+$line = array('id_product' => 99, 'id_product_attribute' => 1, 'id_customization' => 2,
+    'id_address_delivery' => 3, 'cart_quantity' => 2, 'price_with_reduction' => 12.3,
+    'price_with_reduction_without_tax' => 10, 'total' => 20, 'total_wt' => 24.6,
+    'name' => 'Original name', 'quantity_available' => 100);
+$changed = array_replace($line, array('name' => 'New name', 'quantity_available' => 99, 'description_short' => 'Updated'));
+check(JooimCodCheckoutSnapshot::lines(array($line)) === JooimCodCheckoutSnapshot::lines(array($changed)), 'Unrelated stock and description changes do not invalidate confirmation');
+$changed['cart_quantity'] = 3;
+check(JooimCodCheckoutSnapshot::lines(array($line)) !== JooimCodCheckoutSnapshot::lines(array($changed)), 'Quantity change invalidates confirmation');
+$changed = array_replace($line, array('price_with_reduction' => 13));
+check(JooimCodCheckoutSnapshot::lines(array($line)) !== JooimCodCheckoutSnapshot::lines(array($changed)), 'Unit price change invalidates confirmation');
+$second = array_replace($line, array('id_product' => 100));
+check(JooimCodCheckoutSnapshot::lines(array($line, $second)) === JooimCodCheckoutSnapshot::lines(array($second, $line)), 'Database row order does not invalidate confirmation');
+
+class JooimCodUpdateContractModule extends Jooim_cash_on_delivery {
+    public $response; public $calls = 0;
+    protected function downloadGithubJson($url) { ++$this->calls; return $this->response; }
+    public function checkUpdate($force = false) { return $this->getLatestGithubReleaseVersion($force); }
+    public function updatePanel() { return $this->renderUpdateCheckPanel(); }
+}
+$updates = (new ReflectionClass('JooimCodUpdateContractModule'))->newInstanceWithoutConstructor();
+$updates->name = $module->name; $updates->version = '1.2.0';
+$updates->response = array('success' => false, 'http_code' => 404, 'body' => '', 'error' => 'HTTP 404');
+$result = $updates->checkUpdate(true);
+check($result['status'] === 'unavailable' && $result['version'] === '', 'No public release or private repository represented explicitly');
+$panel = $updates->updatePanel();
+check(strpos($panel, 'No public release is available yet') !== false && strpos($panel, 'Module is up to date.') === false, '404 never displays false up-to-date status');
+check($updates->calls === 1, 'Negative update status is cached');
+check(strpos($panel, 'Last checked') !== false && strpos($panel, '/releases/latest') === false, 'Last-checked timestamp and releases overview shown without release');
+$updates->response = array('success' => false, 'http_code' => 403, 'body' => '', 'error' => 'HTTP 403');
+check($updates->checkUpdate(true)['status'] === 'error', 'API rate-limit or authorization failure stays an error');
+$updates->response = array('success' => false, 'http_code' => 0, 'body' => '', 'error' => 'HTTP 0');
+check($updates->checkUpdate(true)['status'] === 'error', 'Network failure is not a missing release');
+$updates->response = array('success' => true, 'http_code' => 200, 'body' => '{invalid', 'error' => '');
+check($updates->checkUpdate(true)['status'] === 'error', 'Invalid JSON is not a valid release');
+$updates->response['body'] = json_encode(array('tag_name' => array('invalid')));
+check($updates->checkUpdate(true)['status'] === 'error', 'Malformed tag type rejected without warnings');
+$updates->response['body'] = json_encode(array('tag_name' => 'v1.3.0'));
+$result = $updates->checkUpdate(true);
+check($result['version'] === '1.3.0' && $result['status'] === 'ok', 'Valid release version parsed');
+check(strpos($updates->updatePanel(), 'A new module version is available.') !== false, 'Newer published version has correct update status');
+$updates->response['body'] = json_encode(array('tag_name' => '1.2.0'));
+$updates->checkUpdate(true);
+check(strpos($updates->updatePanel(), 'Module is up to date.') !== false, 'Matching published version is up to date');
+Configuration::$values['JOOIM_COD_GITHUB_CHECKED_AT'] = date('Y-m-d H:i:s', time() - 21601);
+$before = $updates->calls;
+$updates->checkUpdate();
+check($updates->calls === $before + 1, 'Expired update cache refreshes');
+
 // Catalogue keys and template/PHP sources must match for all six languages.
 $contexts = array();
 foreach (array('jooim_cash_on_delivery.php', 'classes/JooboxMarketing.php') as $file) {
-    preg_match_all("/\\\$this->l\\('([^']*)'/", file_get_contents(__DIR__.'/../'.$file), $matches);
+    preg_match_all("/(?:\\\$this->l|JooimCodLanguageCatalog::message)\\('([^']*)'/", file_get_contents(__DIR__.'/../'.$file), $matches);
     foreach ($matches[1] as $text) { $contexts[$text]['jooim_cash_on_delivery'] = true; }
 }
 foreach (array('views/templates/front/payment.tpl', 'views/templates/hook/footer_attribution.tpl') as $file) {
@@ -359,7 +466,7 @@ foreach (array('views/templates/front/payment.tpl', 'views/templates/hook/footer
     foreach ($matches[1] as $text) { $contexts[$text][pathinfo($file, PATHINFO_FILENAME)] = true; }
 }
 $catalogue = json_decode(file_get_contents(__DIR__.'/../tools/translations.json'), true);
-foreach (array('en', 'sk', 'cs', 'de', 'fr', 'pl') as $iso) {
+foreach (array_keys(reset($catalogue)) as $iso) {
     $_MODULE = array();
     require __DIR__.'/../translations/'.$iso.'.php';
     $expected = array();
