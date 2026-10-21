@@ -1,21 +1,58 @@
-# JOOIM Cash on delivery
+# Cash on Delivery – COD Payment
 
-PrestaShop 8.x/9.x payment module by JOO INTERNET MEDIA LTD.
+Adds a cash-on-delivery payment option with carrier, zone and currency rules. A hidden virtual fee product enters the cart before native order validation, so order details and invoices retain the fee.
 
-Development version. Install the ZIP from `dist/` on staging first. The cash-on-delivery fee is a native, hidden virtual product inserted into the cart **before** order validation. PrestaShop creates its order detail, tax and invoice records. Editing other products in Back Office therefore preserves the original fee through normal order recalculation. There are no core overrides. Explicitly deleting or editing the fee line changes it like any other order line.
+| | |
+| --- | --- |
+| Module | `jooim_cash_on_delivery` |
+| Source version | `1.2.0` |
+| Target platforms | PrestaShop 8.x and 9.x; staging validation required |
+| Author | JOO INTERNET MEDIA LTD |
 
-Configuration is per shop: carrier (stable carrier reference), delivery zone, fixed amount or percentage, fee, inclusive minimum/maximum cart amount, free fee threshold, currencies, active flag, input with/without tax, tax rules group, and initial order state. First matching active rule wins. Zero maximum/free threshold disables that limit. Monetary settings use the shop default currency; amounts are converted to the cart currency. Thresholds and percentage base use the whole cart total including tax and shipping, before the fee. Tax is calculated by PrestaShop for the configured tax address. Without-tax input still attracts the selected tax group; group 0 means no tax.
+## Features and scope
 
-A separate final confirmation shows the fee and exact order total. If the cart changes, refresh that confirmation. Pending fee items are removed when leaving this confirmation; ordered cart fee prices are retained. Changing rules does not reprice existing orders.
+Carrier reference, delivery zone, cart currency and base-currency total select the first active matching rule. FeeCalculator computes a fixed amount or percentage and the free-fee threshold. Cart-specific prices and checkout snapshots feed native validateOrder. MySQL cart locks serialize updates; pending fee lines are removed when leaving this payment flow.
 
-Current conservative limits: one delivery package/carrier, no cart discount rules or group reductions on the fee product, and no virtual-only carts. This avoids silently discounting the fee or splitting it between orders. Removing these limits requires further integration work. If the fee changes a shipping price band or free-shipping threshold, checkout is refused rather than charging a total different from the confirmation. Frontend requests for a cart are serialized by a MySQL advisory lock; simultaneous requests may need retrying. External payment webhooks that bypass frontend controllers require additional concurrency testing. Test reorder, order edits, cancellation, refunds, tax exemptions, carrier version changes and invoices on your exact installation. Existing dm_cashondelivery orders and settings are not migrated.
+## Requirements and compatibility
 
-The configuration includes **Joobox support for this module**, **Update check** (GitHub releases, no automatic installation; an unpublished or inaccessible release is reported without a false up-to-date status), and a `joobox.eu` footer link which yields to an existing link from another module.
+Use a PHP version supported by your selected PrestaShop release. The full PHP/core version matrix has not been certified. No third-party credentials. Configure the native order state, carrier, zone, currencies and tax rule group.
 
-The module supports multishop with independent rules, base currencies and fee products for each shop. In the group/all-shops view, select an authorized shop from the overview to edit its rules. Shared rules and bulk group/all-shop writes are not applied. A form opened for one shop cannot save into another shop after switching context. Each cart and fee quote must match the current shop; shared-customer configurations do not transfer COD fees between shops. Fee products and cart-specific prices stay separate, including when stock is shared within a shop group.
+## Installation
 
-English is the source/fallback language. 32 complete language and regional catalogues (English plus all requested European languages, Belgian Dutch/French, Canadian English/French and Norwegian ISO aliases) cover configuration, checkout, validation messages, support/update panels and the footer. Fee products receive names for each installed language. Edit `tools/translations.json` and run `python3 tools/build-translations.py` to regenerate the catalogues.
+1. Back up shop files/database and use staging first.
+2. Download an approved installation ZIP and its SHA256 from the release assets.
+3. Verify the checksum and upload the ZIP through Module Manager.
+4. Install and select the intended shop before configuration.
+5. Test the module’s actual workflow and theme hooks before production.
 
-To upgrade from `1.0.0` or `1.1.0`, keep the module installed, upload the `1.2.0` installation ZIP and run the module upgrade in Module Manager. The upgrade preserves exact legacy shop settings; original global settings are assigned only to the default shop. Fee products belonging to another shop are not reused. Existing orders and their fee amounts are preserved. Fee products are stored as unavailable for ordinary orders even when the module is disabled; authorized COD insertion and native reorder use a temporary availability flag. Review every shop after upgrading, including any shop whose old product association was invalid.
+Do not install GitHub’s automatic **Source code ZIP**. The archive must contain one `jooim_cash_on_delivery/` root with its module entry point.
 
-Run `php tests/run.php`, `php tests/checkout.php`, and `python3 tools/build-release.py`. `php tests/upstream.php` exercises selected native code from official PrestaShop 8.0.0/8.2.0/9.0.0/9.1.5/9.2.0 sources after `python3 tools/fetch-upstream-test-sources.py`. These tests use infrastructure doubles and do not replace a complete shop/database test. PHPStan level 5 configuration is in `tools/phpstan.neon` (install PHPStan separately as a development tool). Local project documents in `.local/` are ignored by Git and excluded from release archives. No production deployment is included.
+## Configuration and usage
+
+JOOIM_COD_RULES_SHOP_<id> and JOOIM_COD_PRODUCTS_SHOP_<id> are JSON stored globally under explicitly shop-specific names. Rule fields: carrier reference, zone, currencies, active, fixed/percent type, fee, minimum, maximum, free_from, tax_group, tax_included and state. Amounts must be finite, nonnegative and at most 100000000; percent fees cannot exceed 100; maximum cannot be below minimum. Zero maximum/free_from disables that bound. Carrier, zone, state and tax group must exist. Empty rules mean no offered COD method.
+
+## Languages
+
+English source uses the module’s existing PrestaShop translation mechanism. Bundled language coverage varies by module and installed shop languages. Belgian locales use French/Dutch/German variants; Canadian locales use English/French variants. New wording may use English fallback where a locale is incomplete. Native-speaker review is not claimed.
+
+## Troubleshooting and known limitations
+
+Real checkout concurrency, native order edits, rounding, shared customers and reorder behavior require PrestaShop/MySQL staging. COD is a native order payment integration; no online gateway transaction is performed.
+
+Check the selected shop, configured credentials/options, assigned hooks, PHP extensions and PrestaShop cache first. Redact access URLs, secrets and customer data before sharing diagnostic output.
+
+## Updates, uninstall and recovery
+
+Apply reviewed installation packages on staging, retain a backup and recheck hooks/translations afterward. Source versions and existing releases are independent for each module. No automatic release or remote installation is performed.
+
+Keeps fee products/cart prices referenced by historical orders; do not delete fee products or native order lines as part of rollback.
+
+For rollback, restore matching module files and the corresponding configuration/database backup when necessary.
+
+## License and support
+
+See [LICENSE](LICENSE) for the actual terms.
+
+This free GitHub module is provided without individual technical support. Installation, configuration, production testing, updates and troubleshooting are available to customers of Joobox PrestaShop Cloud or another paid service expressly agreed with JOO INTERNET MEDIA LTD.
+
+[Get Joobox support](https://support.joobox.eu) · [GitHub repository](https://github.com/JOO-INTERNET-MEDIA-LTD/jooim_cash_on_delivery)
