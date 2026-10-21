@@ -28,7 +28,7 @@ class Jooim_cash_on_delivery extends PaymentModule
         $this->controllers = array('payment');
         $this->ps_versions_compliancy = array('min' => '8.0.0', 'max' => '9.99.99');
         parent::__construct();
-        $this->displayName = $this->l('Cash on delivery');
+        $this->displayName = $this->l('Cash on Delivery – COD Payment');
         $this->description = $this->l('Cash on delivery with a fee preserved during order edits.');
     }
 
@@ -404,10 +404,22 @@ class Jooim_cash_on_delivery extends PaymentModule
 
     public function getContent()
     {
+        require_once __DIR__.'/classes/PortfolioAdmin.php';
+        if (Shop::getContext() !== Shop::CONTEXT_SHOP) {
+            return JooimPortfolioAdmin::render($this, $this->portfolioContent(), $this->context, isset($this->_path) ? $this->_path : '/modules/'.$this->name.'/');
+        }
+        if (!JooimPortfolioAdmin::authorize($this, array('saveJooimCod','deleteJooimCod'), $this->context)) {
+            return $this->displayError($this->l('Invalid request.'));
+        }
+        return JooimPortfolioAdmin::render($this, $this->portfolioContent(), $this->context, isset($this->_path) ? $this->_path : '/modules/'.$this->name.'/');
+    }
+
+    private function portfolioContent()
+    {
         if (Shop::getContext() !== Shop::CONTEXT_SHOP) {
             $error = (Tools::isSubmit('saveJooimCod') || Tools::isSubmit('deleteJooimCod'))
                 ? $this->displayError($this->l('Select a shop to edit its rules.')) : '';
-            return $error.$this->renderShopOverview().$this->renderJooboxSupportPanel().$this->renderUpdateCheckPanel();
+            return $error.$this->renderJooboxSupportPanel().$this->renderUpdateCheckPanel().$this->renderShopOverview();
         }
         $output = '';
         if (Tools::isSubmit('saveJooimCod') || Tools::isSubmit('deleteJooimCod')) {
@@ -444,7 +456,7 @@ class Jooim_cash_on_delivery extends PaymentModule
                 $output .= $this->displayError(htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8'));
             }
         }
-        return $output.$this->renderRules().$this->renderJooboxSupportPanel().$this->renderUpdateCheckPanel();
+        return $output.$this->renderJooboxSupportPanel().$this->renderUpdateCheckPanel().$this->renderRules();
     }
 
     private function readRule()

@@ -10,6 +10,7 @@ $_MODULE['<{jooim_cash_on_delivery}prestashop>payment_412584f9e59662140382bf71d0
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_914419aa32f04011357d3b604a86d7eb'] = 'Trasportatur';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_148e73e5d98196c3f5ef609399ba54fe'] = 'Referenza tat-trasportatur';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_82c3285dd3e86b6ce1e16ee002bead26'] = 'Żona tat-trasportatur';
+$_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_f5cbb754124b1c162202b79f02f9a62e'] = 'Ħlas mal-kunsinna';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_22d2c7f90dc862df71ac7aff95183fb2'] = 'Ħlas mal-kunsinna';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>payment_22d2c7f90dc862df71ac7aff95183fb2'] = 'Ħlas mal-kunsinna';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_b6f0f1fc3358d7ab19a49021689bf2b8'] = 'Tariffa għall-ħlas mal-kunsinna';

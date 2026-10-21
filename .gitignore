@@ -3,3 +3,13 @@
 /vendor/
 /.env*
 .DS_Store
+
+/docs/
+/AGENTS.md
+/.tools/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.pem
+*.key
