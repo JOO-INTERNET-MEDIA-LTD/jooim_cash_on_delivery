@@ -50,7 +50,6 @@ $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_712bd563f4e
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_90725f7a92bc20cc7d26c20261af79da'] = 'Najnovšia verzia na GitHube';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_afdac9282c19d277f0eb8c3cb62fcefb'] = 'Modul je aktuálny.';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_809be8ca91cf63d7e969300ffc41f2af'] = 'Nastavenia multishopu';
-$_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_bafd7322c6e97d25b6299b5d6fe8920b'] = 'Nie';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_65009177afae0c55193667772e2f8f4a'] = 'Zatiaľ nie je dostupné verejné vydanie alebo repozitár nie je verejne prístupný.';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_6f3455d187a23443796efdcbe044096b'] = 'Bez dane';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_2d25c72c1b18e562f6654fff8e11711e'] = 'Nie je dostupná';
@@ -75,5 +74,4 @@ $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_ddc725eae7c
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_88183b946cc5f0e8c96b2e66e1c74a7e'] = 'Neznáma';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_e2b8575e1fd2467e8d1ee9749a57513c'] = 'Kontrola aktualizácií';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_f5359d1dd07def542aa9b0577fb27068'] = 'Stav aktualizácie';
-$_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_93cba07454f06a4a960172bbd6e2a435'] = 'Áno';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_b3ff996fe5c77610359114835baf9b38'] = 'Zóna';

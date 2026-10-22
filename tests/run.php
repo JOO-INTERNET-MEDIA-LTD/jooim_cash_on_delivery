@@ -358,6 +358,8 @@ class JooimCodAdminContractModule extends Jooim_cash_on_delivery {
 }
 $admin = (new ReflectionClass('JooimCodAdminContractModule'))->newInstanceWithoutConstructor();
 $admin->name = $module->name;
+$admin->displayName = 'Cash on Delivery – COD Payment';
+$admin->version = '1.2.0';
 $admin->context = (object) array('shop' => new Shop(2), 'employee' => new class {
     public function hasAuthOnShop($id) { return $id === 1; }
 });
