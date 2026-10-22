@@ -419,7 +419,7 @@ class Jooim_cash_on_delivery extends PaymentModule
         if (Shop::getContext() !== Shop::CONTEXT_SHOP) {
             $error = (Tools::isSubmit('saveJooimCod') || Tools::isSubmit('deleteJooimCod'))
                 ? $this->displayError($this->l('Select a shop to edit its rules.')) : '';
-            return $error.$this->renderJooboxSupportPanel().$this->renderUpdateCheckPanel().$this->renderShopOverview();
+            return $error.$this->renderJooboxSupportPanel().$this->renderUpdateCheckPanel().'<!--jooim-settings-->'.$this->renderShopOverview();
         }
         $output = '';
         if (Tools::isSubmit('saveJooimCod') || Tools::isSubmit('deleteJooimCod')) {
@@ -456,7 +456,7 @@ class Jooim_cash_on_delivery extends PaymentModule
                 $output .= $this->displayError(htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8'));
             }
         }
-        return $output.$this->renderJooboxSupportPanel().$this->renderUpdateCheckPanel().$this->renderRules();
+        return $output.$this->renderJooboxSupportPanel().$this->renderUpdateCheckPanel().'<!--jooim-settings-->'.$this->renderRules();
     }
 
     private function readRule()
@@ -507,12 +507,12 @@ class Jooim_cash_on_delivery extends PaymentModule
 
     private function selectInput($name, $label, array $options, $value, $multiple = false)
     {
-        $html = '<label>'.$label.'</label><select class="form-control" name="'.$name.($multiple ? '[]' : '').'"'.($multiple ? ' multiple' : '').'>';
+        $html = '<div class="form-group"><label for="jooim-rule-'.$name.'">'.$label.'</label><select class="form-control" id="jooim-rule-'.$name.'" name="'.$name.($multiple ? '[]' : '').'"'.($multiple ? ' multiple' : '').'>';
         foreach ($options as $id => $text) {
             $selected = $multiple ? in_array((int) $id, (array) $value, true) : (string) $id === (string) $value;
             $html .= '<option value="'.htmlspecialchars((string) $id, ENT_QUOTES, 'UTF-8').'"'.($selected ? ' selected' : '').'>'.htmlspecialchars($text, ENT_QUOTES, 'UTF-8').'</option>';
         }
-        return $html.'</select>';
+        return $html.'</select></div>';
     }
 
     private function renderRules()
@@ -551,14 +551,14 @@ class Jooim_cash_on_delivery extends PaymentModule
         $html .= $this->selectInput('zone', $this->l('Carrier zone'), $zones, $rule['zone']);
         $html .= $this->selectInput('type', $this->l('Fee type'), array('fixed' => $this->l('Fixed amount'), 'percent' => $this->l('Percentage')), $rule['type']);
         foreach (array('fee' => $this->l('Fee'), 'minimum' => $this->l('Offer from'), 'maximum' => $this->l('Offer up to (0 = unlimited)'), 'free_from' => $this->l('Free from (0 = disabled)')) as $name => $label) {
-            $html .= '<label>'.$label.'</label><input class="form-control" name="'.$name.'" type="number" min="0" step="0.000001" required value="'.htmlspecialchars((string) $rule[$name], ENT_QUOTES, 'UTF-8').'">';
+            $html .= '<div class="form-group"><label for="jooim-rule-'.$name.'">'.$label.'</label><input class="form-control" id="jooim-rule-'.$name.'" name="'.$name.'" type="number" min="0" step="0.000001" required value="'.htmlspecialchars((string) $rule[$name], ENT_QUOTES, 'UTF-8').'"></div>';
         }
         $html .= $this->selectInput('currencies', $this->l('Allowed currencies'), $currencies, $rule['currencies'], true);
-        $html .= $this->selectInput('active', $this->l('Active'), array(0 => $this->l('No'), 1 => $this->l('Yes')), $rule['active']);
-        $html .= $this->selectInput('tax_included', $this->l('Entered fee includes tax'), array(0 => $this->l('No'), 1 => $this->l('Yes')), $rule['tax_included']);
+        $html .= JooimPortfolioAdmin::toggle('active', $this->l('Active'), $rule['active']);
+        $html .= JooimPortfolioAdmin::toggle('tax_included', $this->l('Entered fee includes tax'), $rule['tax_included']);
         $html .= $this->selectInput('tax_group', $this->l('Fee tax rules group'), $taxGroups, $rule['tax_group']);
         $html .= $this->selectInput('state', $this->l('Initial unpaid order state'), $states, $rule['state']);
-        $html .= '<p><button class="btn btn-primary" name="saveJooimCod" value="1">'.$this->l('Save').'</button> <button class="btn btn-danger" name="deleteJooimCod" value="1">'.$this->l('Delete selected rule').'</button></p></form></div>';
+        $html .= '<div class="jooim-actions"><button class="btn btn-primary" name="saveJooimCod" value="1">'.$this->l('Save').'</button> <button class="btn btn-danger" name="deleteJooimCod" value="1">'.$this->l('Delete selected rule').'</button></div></form></div>';
         return $html;
     }
 
