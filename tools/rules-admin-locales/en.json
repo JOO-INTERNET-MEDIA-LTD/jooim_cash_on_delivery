@@ -1,0 +1,19 @@
+{
+  "labels": {
+    "Actions": "Actions",
+    "Back to rules": "Back to rules",
+    "Delete this rule?": "Delete this rule?",
+    "This action cannot be undone.": "This action cannot be undone.",
+    "Cancel": "Cancel",
+    "No rules have been created yet.": "No rules have been created yet.",
+    "Rules are being updated. Please try again.": "Rules are being updated. Please try again.",
+    "Rule settings changed. Reload the list and try again.": "Rule settings changed. Reload the list and try again."
+  },
+  "messages": {
+    "field:@add_rule": "Add new rule opens a separate empty rule form and hides the table. Configure the carrier, zone, currencies, fee, offer limits, tax and initial unpaid order state. No rule is created until Save succeeds. New rules are appended, so earlier matching rules keep their priority.",
+    "field:@edit_rule": "Use the pencil icon in a rule row to open its populated form without the table. Save updates that rule in its existing position; it does not create a copy. If another administrator changes the list, reload it before saving.",
+    "field:@back_rules": "Back to rules returns to the table without saving the open form. Unsaved changes are discarded.",
+    "field:deleteJooimCod": "Use the delete icon in the selected row to open a confirmation dialog. Confirming permanently removes only that rule from the selected shop; Cancel or Escape keeps it unchanged. The remaining rules retain their order. Reload the list if it changed in another browser tab.",
+    "save": "Save validates the open rule, stores it for the selected shop and returns to the table. Editing fields or switches alone does not save anything. Back to rules discards unsaved changes."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "labels": {
+    "Actions": "Toiminnot",
+    "Back to rules": "Takaisin sääntöihin",
+    "Delete this rule?": "Poistetaanko tämä sääntö?",
+    "This action cannot be undone.": "Tätä toimintoa ei voi kumota.",
+    "Cancel": "Peruuta",
+    "No rules have been created yet.": "Sääntöjä ei ole vielä luotu.",
+    "Rules are being updated. Please try again.": "Sääntöjä päivitetään. Yritä uudelleen.",
+    "Rule settings changed. Reload the list and try again.": "Sääntöjen asetukset ovat muuttuneet. Lataa luettelo uudelleen ja yritä uudelleen."
+  },
+  "messages": {
+    "field:@add_rule": "Lisää uusi sääntö avaa erillisen tyhjän sääntölomakkeen ja piilottaa taulukon. Määritä kuljetusliike, alue, valuutat, maksu, postiennakon tarjoamisen summarajat, vero ja maksamattoman tilauksen alkutila. Sääntö luodaan vasta, kun tallennus onnistuu. Uudet säännöt lisätään loppuun, joten aiemmat ehdot täyttävät säännöt säilyttävät etusijansa.",
+    "field:@edit_rule": "Avaa säännön täytetty lomake ilman taulukkoa napsauttamalla sääntörivin kynäkuvaketta. Tallenna päivittää säännön sen nykyisellä paikalla eikä luo kopiota. Jos toinen ylläpitäjä muuttaa luetteloa, lataa se uudelleen ennen tallentamista.",
+    "field:@back_rules": "Takaisin sääntöihin palauttaa taulukkoon tallentamatta avointa lomaketta. Tallentamattomat muutokset hylätään.",
+    "field:deleteJooimCod": "Avaa vahvistusikkuna napsauttamalla valitun rivin poistokuvaketta. Vahvistus poistaa pysyvästi vain kyseisen säännön valitusta kaupasta. Peruuta tai Escape jättää sen ennalleen. Jäljelle jäävien sääntöjen järjestys säilyy. Lataa luettelo uudelleen, jos sitä on muutettu toisessa selainvälilehdessä.",
+    "save": "Tallenna tarkistaa avoimen säännön, tallentaa sen valitulle kaupalle ja palauttaa taulukkoon. Pelkkä kenttien tai kytkinten muuttaminen ei tallenna mitään. Takaisin sääntöihin hylkää tallentamattomat muutokset."
+  }
+}

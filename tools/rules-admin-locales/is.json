@@ -1,0 +1,19 @@
+{
+  "labels": {
+    "Actions": "Aðgerðir",
+    "Back to rules": "Til baka í reglur",
+    "Delete this rule?": "Eyða þessari reglu?",
+    "This action cannot be undone.": "Ekki er hægt að afturkalla þessa aðgerð.",
+    "Cancel": "Hætta við",
+    "No rules have been created yet.": "Engar reglur hafa verið búnar til enn.",
+    "Rules are being updated. Please try again.": "Verið er að uppfæra reglurnar. Reyndu aftur.",
+    "Rule settings changed. Reload the list and try again.": "Stillingar reglnanna hafa breyst. Endurhladdu listann og reyndu aftur."
+  },
+  "messages": {
+    "field:@add_rule": "Bæta við nýrri reglu opnar sérstakt, autt reglueyðublað og felur töfluna. Veldu flutningsaðila, svæði, gjaldmiðla, gjald, upphæðarmörk fyrir að bjóða greiðslu við afhendingu, skatt og upphafsstöðu ógreiddrar pöntunar. Reglan er ekki búin til fyrr en vistun tekst. Nýjum reglum er bætt aftast svo eldri reglur sem passa halda forgangi sínum.",
+    "field:@edit_rule": "Notaðu blýantstáknið í reglulínu til að opna útfyllt eyðublað hennar án töflunnar. Vista uppfærir regluna á núverandi stað og býr ekki til afrit. Ef annar stjórnandi breytir listanum skaltu endurhlaða hann áður en þú vistar.",
+    "field:@back_rules": "Til baka í reglur sýnir töfluna aftur án þess að vista opna eyðublaðið. Óvistuðum breytingum er hent.",
+    "field:deleteJooimCod": "Notaðu eyðingartáknið í valinni línu til að opna staðfestingarglugga. Staðfesting eyðir aðeins þessari reglu varanlega úr valinni verslun. Hætta við eða Escape lætur hana haldast óbreytta. Reglurnar sem eftir eru halda röð sinni. Endurhladdu listann ef honum hefur verið breytt í öðrum vafraflipa.",
+    "save": "Vista sannreynir opnu regluna, vistar hana fyrir valda verslun og sýnir töfluna aftur. Breytingar á reitum eða rofum vistast ekki sjálfkrafa. Til baka í reglur hendir óvistuðum breytingum."
+  }
+}

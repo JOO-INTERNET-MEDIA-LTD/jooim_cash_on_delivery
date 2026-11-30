@@ -1,0 +1,19 @@
+{
+  "labels": {
+    "Actions": "Åtgärder",
+    "Back to rules": "Tillbaka till regler",
+    "Delete this rule?": "Ta bort den här regeln?",
+    "This action cannot be undone.": "Åtgärden kan inte ångras.",
+    "Cancel": "Avbryt",
+    "No rules have been created yet.": "Inga regler har skapats ännu.",
+    "Rules are being updated. Please try again.": "Reglerna uppdateras. Försök igen.",
+    "Rule settings changed. Reload the list and try again.": "Regelinställningarna har ändrats. Läs in listan igen och försök på nytt."
+  },
+  "messages": {
+    "field:@add_rule": "Lägg till ny regel öppnar ett separat, tomt regelformulär och döljer tabellen. Ange transportör, zon, valutor, avgift, beloppsgränser för att erbjuda postförskott, skatt och inledande status för en obetald order. Regeln skapas först när Spara lyckas. Nya regler läggs sist, så tidigare matchande regler behåller sin prioritet.",
+    "field:@edit_rule": "Använd pennikonen på en regelrad för att öppna det ifyllda formuläret utan tabellen. Spara uppdaterar regeln på dess nuvarande plats och skapar ingen kopia. Om en annan administratör ändrar listan ska du läsa in den igen innan du sparar.",
+    "field:@back_rules": "Tillbaka till regler visar tabellen igen utan att spara det öppna formuläret. Osparade ändringar kastas.",
+    "field:deleteJooimCod": "Använd borttagningsikonen på den valda raden för att öppna en bekräftelsedialog. En bekräftelse tar permanent bort endast denna regel från den valda butiken. Avbryt eller Escape lämnar regeln oförändrad. De återstående reglerna behåller sin ordning. Läs in listan igen om den har ändrats i en annan webbläsarflik.",
+    "save": "Spara validerar den öppna regeln, sparar den för den valda butiken och visar tabellen igen. Att ändra fält eller reglage sparar inget automatiskt. Tillbaka till regler kastar osparade ändringar."
+  }
+}

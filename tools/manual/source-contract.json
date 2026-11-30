@@ -1,0 +1,15 @@
+{
+  "files": [
+    "jooim_cash_on_delivery.php",
+    "classes/FeeCalculator.php",
+    "classes/CheckoutSnapshot.php",
+    "classes/OfferCart.php",
+    "controllers/front/payment.php",
+    "classes/FeeStock.php",
+    "classes/RulesAdmin.php",
+    "views/css/cod-rules.css",
+    "views/js/cod-rules.js",
+    "classes/CodOrderState.php"
+  ],
+  "sha256": "108e9cec76fd10aecad7066a468de5b385acf54b0b28bba1e3dab58caeb2e5f1"
+}

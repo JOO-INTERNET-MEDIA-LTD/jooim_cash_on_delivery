@@ -1,0 +1,19 @@
+{
+  "labels": {
+    "Actions": "Ações",
+    "Back to rules": "Voltar às regras",
+    "Delete this rule?": "Eliminar esta regra?",
+    "This action cannot be undone.": "Esta ação não pode ser anulada.",
+    "Cancel": "Cancelar",
+    "No rules have been created yet.": "Ainda não foram criadas regras.",
+    "Rules are being updated. Please try again.": "As regras estão a ser atualizadas. Tente novamente.",
+    "Rule settings changed. Reload the list and try again.": "As definições das regras foram alteradas. Atualize a lista e tente novamente."
+  },
+  "messages": {
+    "field:@add_rule": "Adicionar nova regra abre um formulário vazio separado e oculta a tabela. Configure a transportadora, a zona, as moedas, a taxa, os limites de disponibilidade do pagamento contra reembolso, o imposto e o estado inicial da encomenda não paga. A regra só é criada após ser guardada com êxito. As novas regras são acrescentadas no fim, pelo que as regras anteriores correspondentes mantêm a prioridade.",
+    "field:@edit_rule": "O ícone de lápis na linha de uma regra abre o respetivo formulário preenchido sem a tabela. Guardar atualiza essa regra na posição existente e não cria uma cópia. Se outro administrador alterar a lista, atualize-a antes de guardar.",
+    "field:@back_rules": "Voltar às regras mostra novamente a tabela sem guardar o formulário aberto. As alterações não guardadas são descartadas.",
+    "field:deleteJooimCod": "O ícone de eliminação na linha selecionada abre uma janela de confirmação. A confirmação elimina definitivamente apenas essa regra da loja selecionada; Cancelar ou a tecla Escape mantém-na inalterada. As restantes regras conservam a ordem. Atualize a lista se tiver sido alterada noutro separador do navegador.",
+    "save": "Guardar valida a regra aberta, guarda-a para a loja selecionada e mostra novamente a tabela. Alterar apenas campos ou interruptores não guarda nada. Voltar às regras descarta as alterações não guardadas."
+  }
+}

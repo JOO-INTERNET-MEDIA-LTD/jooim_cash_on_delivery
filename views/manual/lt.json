@@ -1,0 +1,239 @@
+{
+  "language": "lt",
+  "title": "Vadovas",
+  "settings": "Nustatymai",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Nustatymai",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "rules",
+        "title": "Apmokėjimo pristatymo metu taisyklės",
+        "fields": [
+          {
+            "name": "carrier",
+            "label": "Vežėjas",
+            "type": "select",
+            "default": null,
+            "meaning": "field:carrier",
+            "text": "Pasirinkite vežėją, kuriam taikoma taisyklė. Vežėjo nuorodos identifikatorius išlieka, kai PrestaShop sukuria naują jo versiją. Skirtingiems vežėjams kurkite atskiras taisykles.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "zone",
+            "label": "Vežėjo zona",
+            "type": "select",
+            "default": null,
+            "meaning": "field:zone",
+            "text": "Pasirinkite pristatymo adreso geografinę zoną. Turi atitikti ir vežėjas, ir zona; naudojama pirmoji aktyvi atitinkanti taisyklė.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "type",
+            "label": "Mokesčio tipas",
+            "type": "select",
+            "default": "fixed",
+            "meaning": "field:type",
+            "options": [
+              {
+                "value": "fixed",
+                "label": "Fiksuota suma",
+                "meaning": "option:type:fixed",
+                "text": "Pridėkite įvestą piniginį mokestį.",
+                "text_language": "lt"
+              },
+              {
+                "value": "percent",
+                "label": "Procentai",
+                "meaning": "option:type:percent",
+                "text": "Apskaičiuokite įvestą tinkamos krepšelio bazės procentą; 2 reiškia du procentus.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Pasirinkite fiksuotą mokestį arba procentą. Skaičiavimo pagrindas yra visa krepšelio suma po nuolaidų su mokesčiais, pristatymu ir dovanų pakavimu, be mokėjimo pristatymo metu mokesčio; jis skiriasi nuo prieinamumo ribų pagal prekių vertę. Nominalus mokestis rodomas šalia mokėjimo būdo PrestaShop atsiskaitymo puslapyje. Pagrindinis mygtukas siunčia pasirašytą prekių, taisyklių ir mokesčio būsenos momentinę kopiją; serveris prideda mokesčio paslaugos prekę ir patikrina, ar būsena nepasikeitė. Atskiro modulio patvirtinimo puslapio nėra. Kuponai gali sumažinti mokestį; galutinė suma negali viršyti pasirašytos krepšelio sumos po nuolaidų ir parodyto nominalaus mokesčio sumos. Atskiros siuntos ir grupių nuolaidos paslaugos prekei nepalaikomos.",
+            "text_language": "lt"
+          },
+          {
+            "name": "fee",
+            "label": "Mokestis",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:fee",
+            "text": "Fiksuotai sumai įveskite neneigiamą sumą, o Procentui – nuo 0 iki 100 procentų. Priimama iki šešių skaitmenų po kablelio.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "minimum",
+            "label": "Siūlyti nuo sumos",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:minimum",
+            "text": "Mažiausia prekių suma mokėjimui pristatymo metu siūlyti, su mokesčiais ir po pradinių prekių nuolaidų bei krepšelio kuponų. Pristatymas, dovanų pakavimas ir šio mokėjimo paslaugos prekės neįtraukiami. Įveskite sumą pasirinktos parduotuvės numatytąja valiuta. Tikslus minimumas leidžiamas; nulis išjungia teigiamą apatinę ribą. Pavyzdys: esant 15 EUR minimumui ir 10 EUR vertės prekėms po nuolaidų toks mokėjimas nesiūlomas, net jei pristatymas padidina bendrą užsakymo sumą.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "maximum",
+            "label": "Siūlyti iki sumos (0 = neribota)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:maximum",
+            "text": "Didžiausia prekių suma mokėjimui pristatymo metu siūlyti, tuo pačiu kaip minimumas tik prekių po nuolaidų su mokesčiais pagrindu. Tikslus maksimumas leidžiamas; didesnė suma paslepia šį mokėjimą. Įveskite sumą parduotuvės numatytąja valiuta. Nulis reiškia neribotai; teigiamas maksimumas negali būti mažesnis už minimumą. Ribos ir kuponai dar kartą tikrinami patvirtinant užsakymą.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "free_from",
+            "label": "Nemokamai nuo (0 = išjungta)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:free_from",
+            "text": "Pasiekus šią visą krepšelio sumą po nuolaidų su mokesčiais, pristatymu ir dovanų pakavimu, be mokėjimo pristatymo metu mokesčio, atitinkama taisyklė mokesčio netaiko. Nulis išjungia slenkstį, o ne taisyklę. Šis slenkstis atskiras nuo mažiausios ir didžiausios prekių vertės. Pirkėjas patvirtina pagrindiniu PrestaShop mygtuku be atskiro modulio puslapio. Serveris prideda mokestį ir patikrina pasirašytą prekių, taisyklių bei mokesčio momentinę kopiją; PrestaShop kuponus taiko savo standartiniu mechanizmu. Galutinė suma neviršija pasirašytos krepšelio sumos po nuolaidų ir parodyto nominalaus mokesčio sumos.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "currencies[]",
+            "label": "Leidžiamos valiutos",
+            "type": "multiselect",
+            "default": [],
+            "meaning": "field:currencies[]",
+            "text": "Pasirinkite aktyvias valiutas, kuriomis ši taisyklė gali būti siūloma. Būtina bent viena valiuta; tuščias pasirinkimas neatitinka jokios valiutos. Piniginės ribos vis tiek naudoja numatytąją parduotuvės valiutą.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "active",
+            "label": "Aktyvi",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:active",
+            "text": "Įjungta leidžia taikyti taisyklę. Išjungta ją išsaugo, bet neįtraukia į pasirinkimą atsiskaitant. Patikrinkite taisyklių tvarką, kai atitinka kelios.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "tax_included",
+            "label": "Įvesta suma apima mokesčius",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:tax_included",
+            "text": "Įjungta laiko įvestą mokestį suma su mokesčiais. Išjungta – suma be mokesčių. Pasirinkite atitinkamą mokesčių taisyklių grupę ir patikrinkite galutinę atsiskaitymo kainą.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "tax_group",
+            "label": "Mokesčio apmokestinimo taisyklių grupė",
+            "type": "select",
+            "default": 0,
+            "meaning": "field:tax_group",
+            "text": "Pasirinkite esamą PrestaShop mokesčių taisyklių grupę rinkliavai; Be mokesčių netaiko jokios grupės. Gautą rinkliavos mokestį nustato mokesčių taisyklės, ne šis vadovas.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "state",
+            "label": "Pradinė neapmokėto užsakymo būsena",
+            "type": "select",
+            "default": null,
+            "meaning": "field:state",
+            "text": "Modulis automatiškai naudoja būseną Užsakymas mokant pristatymo metu visiems tokiems užsakymams, įskaitant esamas taisykles. Užsakymas patvirtinamas, bet nepažymimas apmokėtu. Įjungiami el. pašto pranešimai klientui su sistemos šablonu order_conf. Kitos būsenos čia pasirinkti negalima. Parduotuvės dalijasi būsena; esami užsakymai nekeičiami.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "deleteJooimCod",
+            "label": "Ištrinti pasirinktą taisyklę",
+            "type": "action",
+            "default": null,
+            "meaning": "field:deleteJooimCod",
+            "text": "Pasirinktos eilutės trynimo piktograma atveria patvirtinimo dialogo langą. Patvirtinus visam laikui pašalinama tik ši taisyklė iš pasirinktos parduotuvės; „Atšaukti“ arba klavišas Escape palieka ją nepakeistą. Likusių taisyklių eilės tvarka išlieka. Įkelkite sąrašą iš naujo, jei jis pakeistas kitame naršyklės skirtuke.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "@add_rule",
+            "label": "Pridėti naują taisyklę",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@add_rule",
+            "text": "„Pridėti naują taisyklę“ atveria atskirą tuščią taisyklės formą ir paslepia lentelę. Nustatykite vežėją, zoną, valiutas, mokestį, mokėjimo pristatant siūlymo sumų ribas, apmokestinimą ir pradinę neapmokėto užsakymo būseną. Taisyklė sukuriama tik sėkmingai išsaugojus. Naujos taisyklės pridedamos sąrašo pabaigoje, todėl ankstesnės sąlygas atitinkančios taisyklės išlaiko savo prioritetą.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "@edit_rule",
+            "label": "Redaguoti",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@edit_rule",
+            "text": "Taisyklės eilutėje esančia pieštuko piktograma atverkite užpildytą jos formą be lentelės. Išsaugojus atnaujinama taisyklė esamoje vietoje, o ne sukuriama kopija. Jei kitas administratorius pakeičia sąrašą, prieš išsaugodami įkelkite jį iš naujo.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "@back_rules",
+            "label": "Grįžti į taisykles",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@back_rules",
+            "text": "„Grįžti į taisykles“ grąžina į lentelę neišsaugant atvertos formos. Neišsaugoti pakeitimai atmetami.",
+            "text_language": "lt",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operacijos",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Išsaugoti",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "„Išsaugoti“ patikrina atvertą taisyklę, išsaugo ją pasirinktai parduotuvei ir grąžina į lentelę. Vien laukų ar jungiklių redagavimas nieko neišsaugo. „Grįžti į taisykles“ atmeta neišsaugotus pakeitimus.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Naujinimų patikra",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Patikrinkite naujausios stabilios GitHub laidos metaduomenis. Kodas neatsisiunčiamas ir neįdiegiamas. Įdiegta versija, naujausia versija ir tikrinimo laikas UTC yra skirtingos reikšmės; nepasiekiama nereiškia atnaujinta. Diekite tik laidos diegimo ZIP su jo SHA256.",
+            "text_language": "lt",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Raskite tą patį skirtuką ir nustatymo pavadinimą kaip konfigūracijos formoje. Kiekvienas įrašas paaiškina poveikį, ką įvesti ir galimus pasirinkimus. Pakeiskite vienos parduotuvės nustatymus, tada naudokite tos skilties mygtuką Išsaugoti.",
+      "default": "Numatytoji reikšmė",
+      "expected": "Ką įvesti / pasirinkti",
+      "choices": "Galimos parinktys",
+      "on": "Įjungta",
+      "off": "Išjungta",
+      "empty": "Tuščia",
+      "action": "Veiksmas; reikšmė neišsaugoma",
+      "dynamic": "Priklauso nuo parduotuvės / pasirinktos kalbos"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

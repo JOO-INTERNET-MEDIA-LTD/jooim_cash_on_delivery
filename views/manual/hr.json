@@ -1,0 +1,239 @@
+{
+  "language": "hr",
+  "title": "Priručnik",
+  "settings": "Postavke",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Postavke",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "rules",
+        "title": "Pravila za plaćanje pouzećem",
+        "fields": [
+          {
+            "name": "carrier",
+            "label": "Dostavljač",
+            "type": "select",
+            "default": null,
+            "meaning": "field:carrier",
+            "text": "Odaberite dostavljača na kojeg se pravilo odnosi. Referenca dostavljača zadržava se kad PrestaShop stvori novu verziju dostavljača. Izradite zasebna pravila za različite dostavljače.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "zone",
+            "label": "Zona dostavljača",
+            "type": "select",
+            "default": null,
+            "meaning": "field:zone",
+            "text": "Odaberite geografsku zonu adrese dostave. Moraju odgovarati i dostavljač i zona; primjenjuje se prvo aktivno odgovarajuće pravilo.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "type",
+            "label": "Vrsta naknade",
+            "type": "select",
+            "default": "fixed",
+            "meaning": "field:type",
+            "options": [
+              {
+                "value": "fixed",
+                "label": "Fiksni iznos",
+                "meaning": "option:type:fixed",
+                "text": "Dodajte uneseni novčani iznos naknade.",
+                "text_language": "hr"
+              },
+              {
+                "value": "percent",
+                "label": "Postotak",
+                "meaning": "option:type:percent",
+                "text": "Izračunajte uneseni postotak prihvatljive osnovice košarice; 2 znači dva posto.",
+                "text_language": "hr"
+              }
+            ],
+            "text": "Odaberite fiksnu naknadu ili postotak. Osnova izračuna je ukupan iznos košarice nakon popusta, s porezom, dostavom i darovnim pakiranjem, bez naknade za pouzeće; razlikuje se od granica dostupnosti prema vrijednosti proizvoda. Nominalna naknada prikazuje se uz način plaćanja u PrestaShopovoj naplati. Glavni gumb šalje potpisani presjek proizvoda, pravila i naknade; poslužitelj dodaje uslužni proizvod naknade i provjerava da se presjek nije promijenio. Nema zasebne stranice potvrde modula. Kuponi mogu smanjiti naknadu; konačni iznos ne smije premašiti potpisani iznos košarice nakon popusta uvećan za prikazanu nominalnu naknadu. Podijeljene pošiljke i grupni popusti na uslužni proizvod nisu podržani.",
+            "text_language": "hr"
+          },
+          {
+            "name": "fee",
+            "label": "Naknada",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:fee",
+            "text": "Unesite nenegativan iznos za Fiksni iznos ili postotak od 0 do 100 za Postotak. Prihvaća se do šest decimalnih mjesta.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "minimum",
+            "label": "Ponudi od iznosa",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:minimum",
+            "text": "Najmanji ukupni iznos proizvoda za dostupnost pouzeća, s porezom i nakon izvornih popusta na proizvode i kupona košarice. Dostava, poklon-pakiranje i uslužni proizvodi pouzeća isključeni su. Unesite iznos u zadanoj valuti odabrane trgovine. Točan minimum je dopušten; nula isključuje pozitivnu donju granicu. Primjer: minimum 15 EUR i proizvodi nakon popusta vrijedni 10 EUR ne omogućuju pouzeće čak ni kad dostava povećava ukupni iznos narudžbe.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "maximum",
+            "label": "Ponudi do iznosa (0 = neograničeno)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:maximum",
+            "text": "Najveći ukupni iznos proizvoda za dostupnost pouzeća, na istoj osnovi proizvoda nakon popusta s porezom kao minimum. Točan maksimum je dopušten; viši iznos skriva pouzeće. Unesite iznos u zadanoj valuti trgovine. Nula znači neograničeno; pozitivan maksimum ne smije biti manji od minimuma. Ograničenja i kuponi ponovno se provjeravaju pri potvrdi narudžbe.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "free_from",
+            "label": "Besplatno od (0 = isključeno)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:free_from",
+            "text": "Pri ovom ukupnom iznosu košarice nakon popusta, s porezom, dostavom i darovnim pakiranjem, bez naknade za pouzeće, odgovarajuće pravilo ne naplaćuje naknadu. Nula isključuje prag, a ne pravilo. Taj je prag odvojen od minimalne i maksimalne vrijednosti proizvoda. Kupac potvrđuje glavnim gumbom PrestaShopa bez zasebne stranice modula. Poslužitelj dodaje naknadu i provjerava potpisani presjek proizvoda, pravila i naknade; PrestaShop izvorno primjenjuje kupone. Konačni iznos ne premašuje potpisani iznos košarice nakon popusta uvećan za prikazanu nominalnu naknadu.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "currencies[]",
+            "label": "Dopuštene valute",
+            "type": "multiselect",
+            "default": [],
+            "meaning": "field:currencies[]",
+            "text": "Odaberite aktivne valute u kojima se ovo pravilo može ponuditi. Mora biti odabrana barem jedna valuta; prazan odabir ne odgovara nijednoj. Novčani pragovi i dalje upotrebljavaju zadanu valutu trgovine.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "active",
+            "label": "Aktivno",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:active",
+            "text": "Uključeno čini pravilo prihvatljivim. Isključeno ga zadržava, ali isključuje iz odabira pri naplati. Provjerite redoslijed pravila kad ih odgovara više.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "tax_included",
+            "label": "Unesena naknada uključuje porez",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:tax_included",
+            "text": "Uključeno smatra da unesena naknada uključuje porez. Isključeno je smatra naknadom bez poreza. Odaberite odgovarajuću skupinu poreznih pravila i provjerite dobivenu cijenu pri naplati.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "tax_group",
+            "label": "Grupa poreznih pravila za naknadu",
+            "type": "select",
+            "default": 0,
+            "meaning": "field:tax_group",
+            "text": "Odaberite postojeću skupinu poreznih pravila PrestaShopa za naknadu; Bez poreza ne primjenjuje skupinu. Porezna pravila određuju konačni porez naknade, a ne ovaj priručnik.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "state",
+            "label": "Početni status neplaćene narudžbe",
+            "type": "select",
+            "default": null,
+            "meaning": "field:state",
+            "text": "Modul automatski koristi status Narudžba pouzećem za sve takve narudžbe, uključujući postojeća pravila. Potvrđuje narudžbu bez označavanja da je plaćena. Obavijesti kupcu uključene su uz sistemski predložak order_conf. Ovdje se ne može odabrati drugi status. Trgovine dijele isti status; postojeće narudžbe ostaju nepromijenjene.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "deleteJooimCod",
+            "label": "Izbriši odabrano pravilo",
+            "type": "action",
+            "default": null,
+            "meaning": "field:deleteJooimCod",
+            "text": "Ikonom za brisanje u odabranom retku otvorite dijaloški okvir za potvrdu. Potvrđivanje trajno uklanja samo to pravilo iz odabrane trgovine; „Odustani” ili tipka Escape ostavlja ga nepromijenjenim. Preostala pravila zadržavaju svoj redoslijed. Ponovno učitajte popis ako je promijenjen u drugoj kartici preglednika.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "@add_rule",
+            "label": "Dodaj novo pravilo",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@add_rule",
+            "text": "„Dodaj novo pravilo” otvara zaseban prazan obrazac pravila i skriva tablicu. Postavite prijevoznika, zonu, valute, naknadu, granice dostupnosti plaćanja pouzećem, porez i početni status neplaćene narudžbe. Pravilo se izrađuje tek nakon uspješnog spremanja. Nova pravila dodaju se na kraj pa prethodna pravila koja odgovaraju uvjetima zadržavaju svoj prioritet.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "@edit_rule",
+            "label": "Uredi",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@edit_rule",
+            "text": "Ikonom olovke u retku pravila otvorite njegov popunjeni obrazac bez tablice. Spremanje ažurira pravilo na postojećem mjestu i ne izrađuje kopiju. Ako drugi administrator promijeni popis, ponovno ga učitajte prije spremanja.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "@back_rules",
+            "label": "Natrag na pravila",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@back_rules",
+            "text": "„Natrag na pravila” vraća vas na tablicu bez spremanja otvorenog obrasca. Nespremljene promjene odbacuju se.",
+            "text_language": "hr",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operacije",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Spremi",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "„Spremi” provjerava otvoreno pravilo, sprema ga za odabranu trgovinu i vraća vas na tablicu. Samo uređivanje polja ili prekidača ne sprema ništa. „Natrag na pravila” odbacuje nespremljene promjene.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Provjera ažuriranja",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Provjerite metapodatke najnovijeg stabilnog izdanja na GitHubu. Ne preuzima niti instalira kod. Instalirana verzija, najnovija verzija i vrijeme provjere u UTC-u različite su vrijednosti; nedostupno nije isto što i ažurno. Instalirajte samo instalacijski ZIP izdanja s njegovim SHA256.",
+            "text_language": "hr",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Pronađite istu karticu i naziv postavke kao u konfiguracijskom obrascu. Svaka stavka objašnjava učinak, što unijeti i dostupne mogućnosti. Promijenite postavke za jednu trgovinu pa upotrijebite gumb Spremi u tom odjeljku.",
+      "default": "Zadana vrijednost",
+      "expected": "Što unijeti / odabrati",
+      "choices": "Dostupne mogućnosti",
+      "on": "Uključeno",
+      "off": "Isključeno",
+      "empty": "Prazno",
+      "action": "Radnja; bez spremljene vrijednosti",
+      "dynamic": "Ovisi o trgovini / odabranom jeziku"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "language": "fi",
+  "title": "Käyttöohje",
+  "settings": "Asetukset",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Asetukset",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "rules",
+        "title": "Postiennakkosäännöt",
+        "fields": [
+          {
+            "name": "carrier",
+            "label": "Kuljetusyhtiö",
+            "type": "select",
+            "default": null,
+            "meaning": "field:carrier",
+            "text": "Valitse kuljetusliike, johon sääntöä sovelletaan. Kuljetusliikkeen viite säilyy, kun PrestaShop luo uuden version kuljetusliikkeestä. Luo eri kuljetusliikkeille omat säännöt.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "zone",
+            "label": "Kuljetusyhtiön alue",
+            "type": "select",
+            "default": null,
+            "meaning": "field:zone",
+            "text": "Valitse toimitusosoitteen maantieteellinen vyöhyke. Sääntö voidaan valita vain kuljetusliikkeen ja vyöhykkeen vastatessa; ensimmäinen aktiivinen vastaava sääntö voittaa.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "type",
+            "label": "Maksun tyyppi",
+            "type": "select",
+            "default": "fixed",
+            "meaning": "field:type",
+            "options": [
+              {
+                "value": "fixed",
+                "label": "Kiinteä summa",
+                "meaning": "option:type:fixed",
+                "text": "Lisää annettu rahamääräinen maksu.",
+                "text_language": "fi"
+              },
+              {
+                "value": "percent",
+                "label": "Prosentti",
+                "meaning": "option:type:percent",
+                "text": "Laske annettu prosenttiosuus soveltuvasta ostoskorin perusteesta; 2 tarkoittaa kahta prosenttia.",
+                "text_language": "fi"
+              }
+            ],
+            "text": "Valitse kiinteä maksu tai prosenttiosuus. Laskentaperuste on koko ostoskorin alennettu summa veroineen, toimituksineen ja lahjapakkauksineen ennen postiennakkomaksua; tuotteiden rajat lasketaan erikseen. Nimellinen maksu näkyy maksutavan vieressä tavallisella kassalla. Yksi tilauspainikkeen napsautus lähettää allekirjoitetun tilannekuvan tuotteista, säännöistä ja maksusta. Palvelin lisää maksutuotteen ja tarkistaa tilannekuvan uudelleen. Erillistä vahvistussivua ei ole. PrestaShopin kupongit voivat alentaa myös maksua; lopullinen summa ei saa ylittää allekirjoitettua alennettua ostoskorisummaa lisättynä näytetyllä nimellisellä maksulla. Jaettuja toimituksia ja palvelutuotteen ryhmäalennuksia ei edelleenkään tueta.",
+            "text_language": "fi"
+          },
+          {
+            "name": "fee",
+            "label": "Maksu",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:fee",
+            "text": "Syötä ei-negatiivinen summa kiinteälle summalle tai prosentti 0–100 prosenttivaihtoehdolle. Enintään kuusi desimaalia hyväksytään.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "minimum",
+            "label": "Tarjoa alkaen",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:minimum",
+            "text": "Tuotteiden vähimmäissumma postiennakon tarjoamiseen veroineen ja PrestaShopin tuotealennusten ja ostoskorikuponkien jälkeen. Toimitus, lahjapakkaus ja postiennakkopalvelutuotteet eivät sisälly. Anna summa valitun kaupan oletusvaluutassa. Tarkka vähimmäissumma sallitaan; nolla poistaa positiivisen alarajan käytöstä. Esimerkki: vähimmäissumma 15 EUR ja alennettuja tuotteita 10 EUR arvosta eivät tarjoa postiennakkoa, vaikka toimitus nostaisi tilaussummaa.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "maximum",
+            "label": "Tarjoa enintään (0 = rajoittamaton)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:maximum",
+            "text": "Tuotteiden enimmäissumma postiennakon tarjoamiseen samalla alennettujen, verollisten tuotteiden perusteella kuin vähimmäissumma. Tarkka enimmäissumma sallitaan; suurempi summa piilottaa postiennakon. Anna summa kaupan oletusvaluutassa. Nolla tarkoittaa rajatonta; positiivinen enimmäissumma ei saa alittaa vähimmäissummaa. Rajat ja kupongit tarkistetaan uudelleen tilausta vahvistettaessa.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "free_from",
+            "label": "Ilmainen alkaen (0 = pois käytöstä)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:free_from",
+            "text": "Kun tämä koko ostoskorin alennettu summa veroineen, toimituksineen ja lahjapakkauksineen mutta ilman postiennakkomaksua saavutetaan, vastaava sääntö ei peri postiennakkomaksua. Nolla poistaa maksuttomuusrajan käytöstä, ei sääntöä. Raja on erillinen tuotteiden vähimmäis- ja enimmäissummasta. Tilaus vahvistetaan yhdellä napsautuksella tavallisella kassalla ilman moduulin lisäsivua. Palvelin soveltaa PrestaShopin kuponkeja ja tarkistaa tuotteiden, sääntöjen ja maksun allekirjoitetun tilannekuvan maksutuotteen lisäämisen jälkeen. Kupongit voivat alentaa maksua; lopullinen summa ei saa ylittää allekirjoitettua alennettua ostoskorisummaa lisättynä näytetyllä nimellisellä maksulla.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "currencies[]",
+            "label": "Sallitut valuutat",
+            "type": "multiselect",
+            "default": [],
+            "meaning": "field:currencies[]",
+            "text": "Valitse aktiiviset valuutat, joilla sääntö voidaan tarjota. Vähintään yksi valuutta on valittava; tyhjä valinta ei vastaa mitään valuuttaa. Rahamääräiset rajat käyttävät edelleen kaupan oletusvaluuttaa.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "active",
+            "label": "Aktiivinen",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:active",
+            "text": "Päällä tekee säännöstä soveltuvan. Pois säilyttää säännön mutta jättää sen pois kassalla tehtävästä hausta. Tarkista järjestys, jos usea sääntö vastaa.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "tax_included",
+            "label": "Syötetty maksu sisältää veron",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:tax_included",
+            "text": "Päällä tulkitsee maksun verolliseksi. Pois tulkitsee sen verottomaksi. Valitse vastaava verosääntöryhmä ja tarkista lopullinen kassahinta.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "tax_group",
+            "label": "Maksun verosääntöryhmä",
+            "type": "select",
+            "default": 0,
+            "meaning": "field:tax_group",
+            "text": "Valitse maksulle olemassa oleva PrestaShopin verosääntöryhmä; Ei veroa ei käytä ryhmää. Maksun veron määrittävät verosäännöt, ei tämä ohje.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "state",
+            "label": "Maksamattoman tilauksen alkutila",
+            "type": "select",
+            "default": null,
+            "meaning": "field:state",
+            "text": "Moduuli käyttää automaattisesti Postiennakkotilaus-tilaa kaikissa postiennakkotilauksissa, myös nykyisissä säännöissä. Tilaus vahvistetaan merkitsemättä sitä maksetuksi. Asiakkaan sähköposti-ilmoitukset otetaan käyttöön järjestelmän order_conf-mallilla. Muuta tilaa ei voi valita tässä. Kaupat jakavat saman tilan; nykyisiä tilauksia ei muuteta.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "deleteJooimCod",
+            "label": "Poista valittu sääntö",
+            "type": "action",
+            "default": null,
+            "meaning": "field:deleteJooimCod",
+            "text": "Avaa vahvistusikkuna napsauttamalla valitun rivin poistokuvaketta. Vahvistus poistaa pysyvästi vain kyseisen säännön valitusta kaupasta. Peruuta tai Escape jättää sen ennalleen. Jäljelle jäävien sääntöjen järjestys säilyy. Lataa luettelo uudelleen, jos sitä on muutettu toisessa selainvälilehdessä.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "@add_rule",
+            "label": "Lisää uusi sääntö",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@add_rule",
+            "text": "Lisää uusi sääntö avaa erillisen tyhjän sääntölomakkeen ja piilottaa taulukon. Määritä kuljetusliike, alue, valuutat, maksu, postiennakon tarjoamisen summarajat, vero ja maksamattoman tilauksen alkutila. Sääntö luodaan vasta, kun tallennus onnistuu. Uudet säännöt lisätään loppuun, joten aiemmat ehdot täyttävät säännöt säilyttävät etusijansa.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "@edit_rule",
+            "label": "Muokkaa",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@edit_rule",
+            "text": "Avaa säännön täytetty lomake ilman taulukkoa napsauttamalla sääntörivin kynäkuvaketta. Tallenna päivittää säännön sen nykyisellä paikalla eikä luo kopiota. Jos toinen ylläpitäjä muuttaa luetteloa, lataa se uudelleen ennen tallentamista.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "@back_rules",
+            "label": "Takaisin sääntöihin",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@back_rules",
+            "text": "Takaisin sääntöihin palauttaa taulukkoon tallentamatta avointa lomaketta. Tallentamattomat muutokset hylätään.",
+            "text_language": "fi",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Toiminnot",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Tallenna",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Tallenna tarkistaa avoimen säännön, tallentaa sen valitulle kaupalle ja palauttaa taulukkoon. Pelkkä kenttien tai kytkinten muuttaminen ei tallenna mitään. Takaisin sääntöihin hylkää tallentamattomat muutokset.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Päivitysten tarkistus",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Tarkista uusimman vakaan GitHub-julkaisun metatiedot. Tämä ei lataa eikä asenna koodia. Asennettu versio, uusin versio ja UTC-tarkistusaika ovat eri arvoja; tietojen puuttuminen ei tarkoita ajantasaisuutta. Asenna vain julkaisun asennus-ZIP ja sen SHA256.",
+            "text_language": "fi",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Etsi sama välilehti ja asetuksen nimi kuin määrityslomakkeessa. Kukin kohta selittää vaikutuksen, syötettävän arvon ja vaihtoehdot. Muuta yhden kaupan asetuksia ja paina sitten kyseisen osion Tallenna-painiketta.",
+      "default": "Oletusarvo",
+      "expected": "Mitä syöttää / valita",
+      "choices": "Käytettävissä olevat vaihtoehdot",
+      "on": "Käytössä",
+      "off": "Pois käytöstä",
+      "empty": "Tyhjä",
+      "action": "Toiminto; arvoa ei tallenneta",
+      "dynamic": "Riippuu kaupasta / valitusta kielestä"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

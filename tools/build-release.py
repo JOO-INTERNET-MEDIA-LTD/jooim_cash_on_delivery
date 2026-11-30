@@ -7,7 +7,7 @@ files = [root / 'jooim_cash_on_delivery.php', root / 'index.php', root / 'LICENS
 for directory in ('classes', 'controllers', 'views', 'translations', 'upgrade'):
     if (root / directory).exists():
         files += [p for p in (root / directory).rglob('*') if p.is_file()]
-output = root / 'dist' / 'jooim_cash_on_delivery-v1.2.0.zip'
+output = root / 'dist' / 'jooim_cash_on_delivery-v1.00.00.zip'
 output.parent.mkdir(exist_ok=True)
 with zipfile.ZipFile(output, 'w', zipfile.ZIP_DEFLATED) as archive:
     for path in sorted(files):

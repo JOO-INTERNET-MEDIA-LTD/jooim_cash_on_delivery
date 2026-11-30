@@ -1,0 +1,19 @@
+{
+  "labels": {
+    "Actions": "Aktionen",
+    "Back to rules": "Zurück zu den Regeln",
+    "Delete this rule?": "Diese Regel löschen?",
+    "This action cannot be undone.": "Diese Aktion kann nicht rückgängig gemacht werden.",
+    "Cancel": "Abbrechen",
+    "No rules have been created yet.": "Es wurden noch keine Regeln erstellt.",
+    "Rules are being updated. Please try again.": "Die Regeln werden gerade aktualisiert. Bitte versuchen Sie es erneut.",
+    "Rule settings changed. Reload the list and try again.": "Die Regeleinstellungen wurden geändert. Laden Sie die Liste neu und versuchen Sie es erneut."
+  },
+  "messages": {
+    "field:@add_rule": "Neue Regel hinzufügen öffnet ein separates leeres Formular und blendet die Tabelle aus. Legen Sie Versanddienstleister, Zone, Währungen, Gebühr, Betragsgrenzen für die Nachnahme, Steuer und anfänglichen Status der unbezahlten Bestellung fest. Die Regel wird erst nach erfolgreichem Speichern angelegt. Neue Regeln werden am Ende angefügt; frühere passende Regeln behalten daher ihren Vorrang.",
+    "field:@edit_rule": "Das Stiftsymbol in einer Regelzeile öffnet das vorausgefüllte Formular ohne Tabelle. Speichern aktualisiert diese Regel an ihrer bisherigen Position und erstellt keine Kopie. Wenn ein anderer Administrator die Liste ändert, laden Sie sie vor dem Speichern neu.",
+    "field:@back_rules": "Zurück zu den Regeln zeigt wieder die Tabelle, ohne das geöffnete Formular zu speichern. Nicht gespeicherte Änderungen werden verworfen.",
+    "field:deleteJooimCod": "Das Löschsymbol in der ausgewählten Zeile öffnet einen Bestätigungsdialog. Die Bestätigung entfernt nur diese Regel dauerhaft aus dem ausgewählten Shop; Abbrechen oder die Escape-Taste lässt sie unverändert. Die übrigen Regeln behalten ihre Reihenfolge. Laden Sie die Liste neu, falls sie in einem anderen Browser-Tab geändert wurde.",
+    "save": "Speichern prüft die geöffnete Regel, speichert sie für den ausgewählten Shop und zeigt wieder die Tabelle. Das Ändern von Feldern oder Schaltern allein speichert nichts. Zurück zu den Regeln verwirft nicht gespeicherte Änderungen."
+  }
+}

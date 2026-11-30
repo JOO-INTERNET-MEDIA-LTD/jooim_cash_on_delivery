@@ -1,0 +1,19 @@
+{
+  "labels": {
+    "Actions": "Radnje",
+    "Back to rules": "Natrag na pravila",
+    "Delete this rule?": "Izbrisati ovo pravilo?",
+    "This action cannot be undone.": "Ovu radnju nije moguće poništiti.",
+    "Cancel": "Odustani",
+    "No rules have been created yet.": "Još nema izrađenih pravila.",
+    "Rules are being updated. Please try again.": "Pravila se ažuriraju. Pokušajte ponovno.",
+    "Rule settings changed. Reload the list and try again.": "Postavke pravila promijenjene su. Ponovno učitajte popis i pokušajte ponovno."
+  },
+  "messages": {
+    "field:@add_rule": "„Dodaj novo pravilo” otvara zaseban prazan obrazac pravila i skriva tablicu. Postavite prijevoznika, zonu, valute, naknadu, granice dostupnosti plaćanja pouzećem, porez i početni status neplaćene narudžbe. Pravilo se izrađuje tek nakon uspješnog spremanja. Nova pravila dodaju se na kraj pa prethodna pravila koja odgovaraju uvjetima zadržavaju svoj prioritet.",
+    "field:@edit_rule": "Ikonom olovke u retku pravila otvorite njegov popunjeni obrazac bez tablice. Spremanje ažurira pravilo na postojećem mjestu i ne izrađuje kopiju. Ako drugi administrator promijeni popis, ponovno ga učitajte prije spremanja.",
+    "field:@back_rules": "„Natrag na pravila” vraća vas na tablicu bez spremanja otvorenog obrasca. Nespremljene promjene odbacuju se.",
+    "field:deleteJooimCod": "Ikonom za brisanje u odabranom retku otvorite dijaloški okvir za potvrdu. Potvrđivanje trajno uklanja samo to pravilo iz odabrane trgovine; „Odustani” ili tipka Escape ostavlja ga nepromijenjenim. Preostala pravila zadržavaju svoj redoslijed. Ponovno učitajte popis ako je promijenjen u drugoj kartici preglednika.",
+    "save": "„Spremi” provjerava otvoreno pravilo, sprema ga za odabranu trgovinu i vraća vas na tablicu. Samo uređivanje polja ili prekidača ne sprema ništa. „Natrag na pravila” odbacuje nespremljene promjene."
+  }
+}

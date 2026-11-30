@@ -1,0 +1,239 @@
+{
+  "language": "en",
+  "title": "Manual",
+  "settings": "Settings",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Settings",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "rules",
+        "title": "Cash on delivery rules",
+        "fields": [
+          {
+            "name": "carrier",
+            "label": "Carrier",
+            "type": "select",
+            "default": null,
+            "meaning": "field:carrier",
+            "text": "Choose the delivery carrier to which this rule applies. The carrier reference is retained when PrestaShop creates a new carrier version. Create separate rules for different carriers.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "zone",
+            "label": "Carrier zone",
+            "type": "select",
+            "default": null,
+            "meaning": "field:zone",
+            "text": "Choose the geographic zone of the delivery address. Only a matching carrier and zone can select this rule; the first active matching rule wins.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "type",
+            "label": "Fee type",
+            "type": "select",
+            "default": "fixed",
+            "meaning": "field:type",
+            "options": [
+              {
+                "value": "fixed",
+                "label": "Fixed amount",
+                "meaning": "option:type:fixed",
+                "text": "Add the entered monetary fee.",
+                "text_language": "en"
+              },
+              {
+                "value": "percent",
+                "label": "Percentage",
+                "meaning": "option:type:percent",
+                "text": "Calculate the entered percentage of the eligible cart base; 2 means two percent.",
+                "text_language": "en"
+              }
+            ],
+            "text": "Select a fixed fee or a percentage. Fee calculation uses the full discounted cart total including tax, shipping and gift wrapping before the COD fee; this is separate from products-only offer limits. The nominal fee is shown next to COD in checkout. The standard checkout button submits the order directly; there is no extra confirmation page. A signed goods, rule and fee snapshot is rechecked before and after native service insertion. Native coupons may discount the service; the final amount cannot exceed the signed discounted cart total plus the disclosed fee. Split shipments and group reductions on the service product remain unsupported.",
+            "text_language": "en"
+          },
+          {
+            "name": "fee",
+            "label": "Fee",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:fee",
+            "text": "Enter a non-negative amount for Fixed amount or a percentage from 0 to 100 for Percentage. Up to six decimal places are accepted.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "minimum",
+            "label": "Offer from",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:minimum",
+            "text": "Minimum products total for offering COD, including tax and after native product discounts and cart coupons. Shipping, gift wrapping and COD service products are excluded. Enter the amount in the selected shop default currency. The exact minimum is allowed; zero disables a positive lower limit. Example: minimum 15 EUR and discounted products worth 10 EUR do not offer COD even when shipping increases the order total.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "maximum",
+            "label": "Offer up to (0 = unlimited)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:maximum",
+            "text": "Maximum products total for offering COD, using the same discounted tax-inclusive products-only basis as the minimum. The exact maximum is allowed; a higher amount hides COD. Enter the amount in the shop default currency. Zero means unlimited; a positive maximum must not be below the minimum. Limits and coupons are checked again when the order is confirmed.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "free_from",
+            "label": "Free from (0 = disabled)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:free_from",
+            "text": "At this full discounted cart total including tax, shipping and gift wrapping, the matching rule charges no COD fee. Zero disables the free-fee threshold, not the rule. This is separate from minimum and maximum product totals. Native coupons are applied by PrestaShop. The standard checkout button creates the order directly using the native total with the service product inserted and the signed goods and fee authorization rechecked.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "currencies[]",
+            "label": "Allowed currencies",
+            "type": "multiselect",
+            "default": [],
+            "meaning": "field:currencies[]",
+            "text": "Select the active currencies in which this rule may be offered. At least one currency must be selected; an empty selection matches no currency. Monetary thresholds still use the shop default currency.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "active",
+            "label": "Active",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:active",
+            "text": "On makes this rule eligible. Off preserves the rule but excludes it from checkout matching. Check rule order when several rules match.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "tax_included",
+            "label": "Entered fee includes tax",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:tax_included",
+            "text": "On treats the entered fee as including tax. Off treats it as excluding tax. Choose the matching tax rules group and verify the resulting checkout price.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "tax_group",
+            "label": "Fee tax rules group",
+            "type": "select",
+            "default": 0,
+            "meaning": "field:tax_group",
+            "text": "Select the existing PrestaShop tax rules group for the fee; No tax applies no tax group. Tax rules determine the resulting fee tax, not this manual.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "state",
+            "label": "Initial unpaid order state",
+            "type": "select",
+            "default": null,
+            "meaning": "field:state",
+            "text": "The module automatically uses its Cash on delivery order status for every COD order, including existing rules. It confirms the order without marking it paid, enables customer email notifications and assigns the system order_conf template. No other status can be selected here. The same native status is shared by shops; existing orders are unchanged.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "deleteJooimCod",
+            "label": "Delete selected rule",
+            "type": "action",
+            "default": null,
+            "meaning": "field:deleteJooimCod",
+            "text": "Use the delete icon in the selected row to open a confirmation dialog. Confirming permanently removes only that rule from the selected shop; Cancel or Escape keeps it unchanged. The remaining rules retain their order. Reload the list if it changed in another browser tab.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "@add_rule",
+            "label": "Add new rule",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@add_rule",
+            "text": "Add new rule opens a separate empty rule form and hides the table. Configure the carrier, zone, currencies, fee, offer limits, tax and initial unpaid order state. No rule is created until Save succeeds. New rules are appended, so earlier matching rules keep their priority.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "@edit_rule",
+            "label": "Edit",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@edit_rule",
+            "text": "Use the pencil icon in a rule row to open its populated form without the table. Save updates that rule in its existing position; it does not create a copy. If another administrator changes the list, reload it before saving.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "@back_rules",
+            "label": "Back to rules",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@back_rules",
+            "text": "Back to rules returns to the table without saving the open form. Unsaved changes are discarded.",
+            "text_language": "en",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operations",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Save",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Save validates the open rule, stores it for the selected shop and returns to the table. Editing fields or switches alone does not save anything. Back to rules discards unsaved changes.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Update check",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Check the latest stable GitHub release metadata. It does not download or install code. The installed version, latest version and UTC check time are different values; unavailable is not the same as up to date. Install only the release installation ZIP with its SHA256.",
+            "text_language": "en",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Find the same tab and setting name as in the configuration form. Each entry explains its effect, what to enter and the available choices. Change settings for one shop, then use the Save button of that section.",
+      "default": "Default",
+      "expected": "What to enter / choose",
+      "choices": "Available choices",
+      "on": "On",
+      "off": "Off",
+      "empty": "Empty",
+      "action": "Action; no saved value",
+      "dynamic": "Depends on the shop / selected language"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

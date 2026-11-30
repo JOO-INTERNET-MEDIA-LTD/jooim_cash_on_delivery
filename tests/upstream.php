@@ -195,7 +195,7 @@ upstreamCheck(strpos($sourceOrderController, "!\$duplication['success']") !== fa
 require_once $cache.'classes/Translate.php';
 class Translate extends TranslateCore {}
 $messages = array();
-foreach (array('jooim_cash_on_delivery.php', 'classes/JooboxMarketing.php') as $file) {
+foreach (array('jooim_cash_on_delivery.php', 'classes/JooboxMarketing.php', 'classes/RulesAdmin.php') as $file) {
     preg_match_all("/\\\$this->l\\('([^']*)'/", file_get_contents($root.'/'.$file), $matches);
     foreach ($matches[1] as $message) { $messages['jooim_cash_on_delivery'][$message] = true; }
 }

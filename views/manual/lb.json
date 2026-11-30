@@ -1,0 +1,239 @@
+{
+  "language": "lb",
+  "title": "Handbuch",
+  "settings": "Astellungen",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Astellungen",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "rules",
+        "title": "Reegele fir d’Bezuelung per Nohuel",
+        "fields": [
+          {
+            "name": "carrier",
+            "label": "Transporteur",
+            "type": "select",
+            "default": null,
+            "meaning": "field:carrier",
+            "text": "Wielt den Transporteur, fir deen dës Reegel gëllt. D'Transporteurreferenz bleift erhalen, wann PrestaShop eng nei Versioun vum Transporteur erstellt. Erstellt separat Reegele fir verschidden Transporteuren.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "zone",
+            "label": "Zon vum Transporteur",
+            "type": "select",
+            "default": null,
+            "meaning": "field:zone",
+            "text": "Wielt déi geografesch Zon vun der Liwweradress. Nëmmen e passenden Transporteur an eng passend Zon kënnen dës Reegel auswielen; déi éischt aktiv passend Reegel gewënnt.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "type",
+            "label": "Typ vun der Gebühr",
+            "type": "select",
+            "default": "fixed",
+            "meaning": "field:type",
+            "options": [
+              {
+                "value": "fixed",
+                "label": "Feste Betrag",
+                "meaning": "option:type:fixed",
+                "text": "Füügt déi aginn monetär Frais dobäi.",
+                "text_language": "lb"
+              },
+              {
+                "value": "percent",
+                "label": "Prozentsaz",
+                "meaning": "option:type:percent",
+                "text": "Berechent den aginne Prozentsaz vun der berechtegter Wuerekuerfbasis; 2 heescht zwee Prozent.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Wielt eng fest Frais oder e Prozentsaz. D’Berechnung benotzt de ganze reduzéierte Wuerekuerftotal inklusiv Steier, Versand a Kaddosverpakung virun der Nohnamefrais; d’Produktgrenze ginn getrennt berechent. Déi nominell Frais gëtt nieft der Bezuelmethod an der normaler Keess gewisen. Ee Klick op de Bestellknäppchen schéckt eng ënnerschriwwe Momentopnam vun de Produkter, Reegelen a Fraisen. De Server setzt de Fraiseprodukt an a kontrolléiert d’Momentopnam nach eng Kéier. Et gëtt keng separat Confirmatiounssäit. PrestaShop-Bonge kënnen och d’Frais reduzéieren; de Schlussbetrag däerf de signéierte reduzéierte Wuerekuerftotal plus déi ugewisen nominell Frais net iwwerschreiden. Opgedeelt Liwwerungen a Gruppereduktiounen um Serviceprodukt ginn nach ëmmer net ënnerstëtzt.",
+            "text_language": "lb"
+          },
+          {
+            "name": "fee",
+            "label": "Gebühr",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:fee",
+            "text": "Gitt en net-negative Betrag fir Fest Betrag oder e Prozentsaz vun 0 bis 100 fir Prozentsaz an. Bis zu sechs Dezimalstelle ginn akzeptéiert.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "minimum",
+            "label": "Ubidde vun",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:minimum",
+            "text": "Mindestgesamtbetrag vun de Produite fir Nohuelung unzebidden, inklusiv Steier an no agebaute Produitrabatter a Weenchebongen. Liwwerung, Kaddosverpakung an Nohuelungsserviceproduite sinn ausgeschloss. Gitt de Betrag an der Standardwährung vum gewielte Buttek an. De geneeë Mindestbetrag ass erlaabt; null deaktivéiert eng positiv ënnescht Limitt. Beispill: Minimum 15 EUR a reduzéiert Produite fir 10 EUR bidden keng Nohuelung, och wann d'Liwwerung de Bestellungsgesamtbetrag erhéicht.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "maximum",
+            "label": "Ubidde bis (0 = onlimitéiert)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:maximum",
+            "text": "Maximalgesamtbetrag vun de Produite fir Nohuelung unzebidden, op där selwechter Basis vu just reduzéierte Produiten inklusiv Steier wéi de Minimum. De geneeë Maximum ass erlaabt; e méi héije Betrag verstoppt Nohuelung. Gitt de Betrag an der Standardwährung vum Buttek an. Null bedeit onlimitéiert; e positive Maximum däerf net ënner dem Minimum leien. Limitten a Bonge ginn nei gepréift wann d'Bestellung bestätegt gëtt.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "free_from",
+            "label": "Gratis ab (0 = desaktivéiert)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:free_from",
+            "text": "Wann dëse ganze reduzéierte Wuerekuerftotal inklusiv Steier, Versand a Kaddosverpakung, awer ouni Nohnamefrais, erreecht ass, verrechent déi passend Reegel keng Nohnamefrais. Null deaktivéiert d’Grenz fir d’Befreiung vun der Frais, net d’Reegel. Dës Grenz ass getrennt vum Mindest- an Héchsttotal vun de Produkter. D’Bestellung gëtt mat engem Klick an der normaler Keess confirméiert, ouni zousätzlech Modulsäit. De Server applizéiert d’PrestaShop-Bongen a kontrolléiert déi ënnerschriwwe Momentopnam vun de Produkter, Reegelen a Fraisen nodeems de Fraiseprodukt agesat gouf. Bonge kënnen d’Frais reduzéieren; de Schlussbetrag däerf de signéierte reduzéierte Wuerekuerftotal plus déi ugewisen nominell Frais net iwwerschreiden.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "currencies[]",
+            "label": "Erlaabte Wärungen",
+            "type": "multiselect",
+            "default": [],
+            "meaning": "field:currencies[]",
+            "text": "Wielt déi aktiv Währungen, an deenen dës Reegel ugebuede ka ginn. Mindestens eng Währung ass néideg; eng eidel Auswiel passt op keng Währung. Monetär Schwelle benotzen nach ëmmer d'Standardwährung vum Buttek.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "active",
+            "label": "Aktiv",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:active",
+            "text": "Un mécht d'Reegel uwendbar. Aus behält se, schléisst se awer vum Ofgläich an der Kees aus. Kontrolléiert d'Reiefolleg, wa méi Reegele passen.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "tax_included",
+            "label": "Déi aginn Gebühr enthält Steieren",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:tax_included",
+            "text": "Un behandelt déi aginne Frais als inklusiv Steier. Aus behandelt se als exklusiv Steier. Wielt déi passend Steierreegelgrupp a kontrolléiert de resultéierende Präis an der Kees.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "tax_group",
+            "label": "Steierreegelgrupp vun der Gebühr",
+            "type": "select",
+            "default": 0,
+            "meaning": "field:tax_group",
+            "text": "Wielt eng bestoend PrestaShop-Steierreegelgrupp fir d'Frais; Keng Steier applizéiert keng Grupp. D'Steierreegele bestëmmen déi resultéierend Fraissteier, net dëst Handbuch.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "state",
+            "label": "Ufanksstatus vun der onbezuelter Bestellung",
+            "type": "select",
+            "default": null,
+            "meaning": "field:state",
+            "text": "De Modul benotzt automatesch de Status Bestellung géint Noremboursement fir all esou Bestellung, och bei bestoende Reegelen. D’Bestellung gëtt bestätegt, awer net als bezuelt markéiert. E-Mail-Notifikatioune benotzen d’Systemvirlag order_conf. Hei ass keen anere Status auswielbar. Geschäfter deelen dëse Status; bestoend Bestellunge bleiwen onverännert.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "deleteJooimCod",
+            "label": "Ausgewielte Reegel läschen",
+            "type": "action",
+            "default": null,
+            "meaning": "field:deleteJooimCod",
+            "text": "Benotzt d’Läschsymbol an der gewielter Zeil, fir e Bestätegungsdialog opzemaachen. D’Bestätegung läscht nëmmen dës Reegel permanent aus dem gewielte Buttek. Ofbriechen oder Escape léisst se onverännert. Déi verbleiwend Reegele behalen hir Reiefolleg. Luet d’Lëscht nei, wann se an engem anere Browser-Tab geännert gouf.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "@add_rule",
+            "label": "Nei Reegel derbäisetzen",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@add_rule",
+            "text": "Nei Reegel derbäisetzen mécht e separat, eidelt Formulaire fir eng Reegel op a verstoppt d’Tabell. Leet den Transporteur, d’Zon, d’Währungen, d’Tax, d’Betragsgrenze fir Bezuelung bei der Liwwerung, d’Steier an den éischte Status vun enger onbezueltener Bestellung fest. D’Reegel gëtt eréischt ugeluecht, wann d’Späicheren erfollegräich ass. Nei Reegele ginn hannen derbäigesat, sou datt fréier passend Reegelen hir Prioritéit behalen.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "@edit_rule",
+            "label": "Änneren",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@edit_rule",
+            "text": "Benotzt d’Bläistëftsymbol an enger Reegelzeil, fir hiren ausgefëllte Formulaire ouni d’Tabell opzemaachen. Späicheren aktualiséiert d’Reegel op hirer aktueller Plaz a mécht keng Kopie. Wann en aneren Administrateur d’Lëscht ännert, luet se nei, ier Dir späichert.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "@back_rules",
+            "label": "Zréck bei d’Reegelen",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@back_rules",
+            "text": "Zréck bei d’Reegelen weist d’Tabell nees, ouni den oppene Formulaire ze späicheren. Net gespäichert Ännerunge gi verworf.",
+            "text_language": "lb",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operatiounen",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Späicheren",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Späicheren iwwerpréift déi oppe Reegel, späichert se fir de gewielte Buttek a weist d’Tabell nees. Eleng d’Felder oder Schalter z’änneren späichert näischt. Zréck bei d’Reegelen verwërft net gespäichert Ännerungen.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Kontroll vun Aktualiséierungen",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Kontrolléiert d'Metadate vun der neister stabiler GitHub-Verëffentlechung. Et gëtt kee Code erofgelueden oder installéiert. Installéiert Versioun, neist Versioun an UTC-Kontrollzäit si verschidde Wäerter; net verfügbar heescht net aktuell. Installéiert nëmmen den Installatiouns-ZIP vun der Verëffentlechung mat sengem SHA256.",
+            "text_language": "lb",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Sicht déi selwecht Tab an Astellungsbezeechnung wéi am Konfiguratiounsformular. All Entrée erkläert d'Wierkung, wat anzeginn ass an déi verfügbar Optiounen. Ännert d'Astellunge fir ee Buttek a benotzt duerno de Späicheren-Knäppche vun där Sektioun.",
+      "default": "Standardwäert",
+      "expected": "Wat aginn / auswielen",
+      "choices": "Disponibel Optiounen",
+      "on": "Ugeschalt",
+      "off": "Ausgeschalt",
+      "empty": "Eidel",
+      "action": "Aktioun; kee gespäicherte Wäert",
+      "dynamic": "Ofhängeg vum Buttek / vun der gewielter Sprooch"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "language": "da",
+  "title": "Vejledning",
+  "settings": "Indstillinger",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Indstillinger",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "rules",
+        "title": "Regler for efterkrav",
+        "fields": [
+          {
+            "name": "carrier",
+            "label": "Transportør",
+            "type": "select",
+            "default": null,
+            "meaning": "field:carrier",
+            "text": "Vælg den fragtfører, som reglen gælder for. Fragtførerreferencen bevares, når PrestaShop opretter en ny fragtførerversion. Opret separate regler for forskellige fragtførere.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "zone",
+            "label": "Transportørzone",
+            "type": "select",
+            "default": null,
+            "meaning": "field:zone",
+            "text": "Vælg leveringsadressens geografiske zone. Kun en matchende fragtfører og zone kan vælge reglen; den første aktive matchende regel gælder.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "type",
+            "label": "Gebyrtype",
+            "type": "select",
+            "default": "fixed",
+            "meaning": "field:type",
+            "options": [
+              {
+                "value": "fixed",
+                "label": "Fast beløb",
+                "meaning": "option:type:fixed",
+                "text": "Tilføj det indtastede gebyrbeløb.",
+                "text_language": "da"
+              },
+              {
+                "value": "percent",
+                "label": "Procent",
+                "meaning": "option:type:percent",
+                "text": "Beregn den indtastede procentdel af det kvalificerede kurvegrundlag; 2 betyder to procent.",
+                "text_language": "da"
+              }
+            ],
+            "text": "Vælg et fast gebyr eller en procentdel. Grundlaget er hele kurvens total efter rabat inklusive moms, fragt og gaveindpakning før efterkravsgebyret; produktgrænserne beregnes særskilt. Det nominelle gebyr vises ved betalingsmetoden i den almindelige kasse. Ét klik på bestillingsknappen sender en signeret oversigt over produkter, regler og gebyr. Serveren indsætter gebyrproduktet og kontrollerer oversigten igen. Der er ingen ekstra bekræftelsesside. PrestaShops kuponer kan også reducere gebyret; slutsummen må ikke overstige den signerede kurvtotal efter rabat plus det viste nominelle gebyr. Opdelte forsendelser og grupperabatter på serviceproduktet understøttes fortsat ikke.",
+            "text_language": "da"
+          },
+          {
+            "name": "fee",
+            "label": "Gebyr",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:fee",
+            "text": "Angiv et ikke-negativt beløb for Fast beløb eller en procentdel fra 0 til 100 for Procent. Op til seks decimaler accepteres.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "minimum",
+            "label": "Tilbyd fra",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:minimum",
+            "text": "Mindste produkttotal for at tilbyde efterkrav, inklusive moms og efter PrestaShops produktrabatter og kurvkuponer. Fragt, gaveindpakning og serviceprodukter til efterkrav medregnes ikke. Angiv beløbet i den valgte butiks standardvaluta. Præcis minimumsbeløbet accepteres; nul deaktiverer en positiv nedre grænse. Eksempel: minimum 15 EUR og produkter efter rabat til 10 EUR giver ikke mulighed for efterkrav, selv når fragt øger ordretotalen.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "maximum",
+            "label": "Tilbyd op til (0 = ubegrænset)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:maximum",
+            "text": "Største produkttotal for at tilbyde efterkrav, på samme grundlag med kun produkter efter rabat inklusive moms som minimumsgrænsen. Præcis maksimumsbeløbet accepteres; et højere beløb skjuler efterkrav. Angiv beløbet i butikkens standardvaluta. Nul betyder ubegrænset; et positivt maksimum må ikke være under minimum. Grænser og kuponer kontrolleres igen, når ordren bekræftes.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "free_from",
+            "label": "Gratis fra (0 = deaktiveret)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:free_from",
+            "text": "Ved denne fulde kurvtotal efter rabat inklusive moms, fragt og gaveindpakning, men uden efterkravsgebyret, opkræver den matchende regel intet efterkravsgebyr. Nul deaktiverer gebyrfrihedsgrænsen, ikke reglen. Grænsen er adskilt fra mindste og største produkttotal. Ordren bekræftes med ét klik i den almindelige kasse uden en ekstra modulside. Serveren anvender PrestaShops kuponer og kontrollerer den signerede produkt-, regel- og gebyroversigt efter indsættelse af gebyrproduktet. Kuponer kan reducere gebyret; slutsummen må ikke overstige den signerede kurvtotal efter rabat plus det viste nominelle gebyr.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "currencies[]",
+            "label": "Tilladte valutaer",
+            "type": "multiselect",
+            "default": [],
+            "meaning": "field:currencies[]",
+            "text": "Vælg de aktive valutaer, som reglen må tilbydes i. Mindst én valuta skal vælges; et tomt valg matcher ingen valuta. Beløbsgrænser bruger stadig butikkens standardvaluta.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "active",
+            "label": "Aktiv",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:active",
+            "text": "Til gør reglen anvendelig. Fra bevarer reglen, men udelukker den fra matchning ved kassen. Kontrollér rækkefølgen, når flere regler matcher.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "tax_included",
+            "label": "Det indtastede gebyr inkluderer afgifter",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:tax_included",
+            "text": "Til behandler det indtastede gebyr som inklusive moms. Fra behandler det som eksklusive moms. Vælg den tilsvarende afgiftsregelgruppe, og kontrollér den resulterende pris ved kassen.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "tax_group",
+            "label": "Afgiftsregelgruppe for gebyret",
+            "type": "select",
+            "default": 0,
+            "meaning": "field:tax_group",
+            "text": "Vælg en eksisterende PrestaShop-afgiftsregelgruppe til gebyret; Ingen afgift anvender ingen afgiftsgruppe. Afgiftsreglerne bestemmer gebyrets resulterende afgift, ikke denne vejledning.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "state",
+            "label": "Indledende status for ubetalte ordrer",
+            "type": "select",
+            "default": null,
+            "meaning": "field:state",
+            "text": "Modulet bruger automatisk status Ordre pr. efterkrav for alle efterkravsordrer, også med eksisterende regler. Ordren bekræftes uden at blive markeret som betalt. Kundemails aktiveres med systemskabelonen order_conf. En anden status kan ikke vælges her. Butikker deler denne status; eksisterende ordrer ændres ikke.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "deleteJooimCod",
+            "label": "Slet den valgte regel",
+            "type": "action",
+            "default": null,
+            "meaning": "field:deleteJooimCod",
+            "text": "Brug sletteikonet i den valgte række til at åbne en bekræftelsesdialog. En bekræftelse sletter kun denne regel permanent fra den valgte butik. Annuller eller Escape lader den være uændret. De øvrige regler bevarer deres rækkefølge. Genindlæs listen, hvis den er ændret i en anden browserfane.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "@add_rule",
+            "label": "Tilføj ny regel",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@add_rule",
+            "text": "Tilføj ny regel åbner en separat, tom regelformular og skjuler tabellen. Angiv transportør, zone, valutaer, gebyr, beløbsgrænser for at tilbyde efterkrav, moms og den første ordrestatus for en ubetalt ordre. Reglen oprettes først, når Gem gennemføres. Nye regler tilføjes nederst, så tidligere matchende regler bevarer deres prioritet.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "@edit_rule",
+            "label": "Rediger",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@edit_rule",
+            "text": "Brug blyantsikonet i en regelrække til at åbne den udfyldte formular uden tabellen. Gem opdaterer reglen på dens nuværende plads og opretter ikke en kopi. Hvis en anden administrator ændrer listen, skal du genindlæse den, før du gemmer.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "@back_rules",
+            "label": "Tilbage til regler",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@back_rules",
+            "text": "Tilbage til regler viser tabellen igen uden at gemme den åbne formular. Ikke-gemte ændringer kasseres.",
+            "text_language": "da",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Handlinger",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Gem",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Gem validerer den åbne regel, gemmer den for den valgte butik og viser tabellen igen. Ændringer af felter eller kontakter bliver ikke gemt automatisk. Tilbage til regler kasserer ikke-gemte ændringer.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Opdateringskontrol",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Kontrollér metadata for den seneste stabile GitHub-udgivelse. Der hentes eller installeres ingen kode. Installeret version, seneste version og UTC-kontroltid er forskellige værdier; utilgængelig betyder ikke opdateret. Installér kun udgivelsens installations-ZIP med dens SHA256.",
+            "text_language": "da",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Find samme fane og indstillingsnavn som i konfigurationsformularen. Hver post forklarer virkningen, hvad der skal indtastes, og de tilgængelige valg. Ret indstillinger for én butik, og brug derefter afsnittets Gem-knap.",
+      "default": "Standardværdi",
+      "expected": "Hvad du skal indtaste / vælge",
+      "choices": "Tilgængelige valg",
+      "on": "Til",
+      "off": "Fra",
+      "empty": "Tom",
+      "action": "Handling; ingen gemt værdi",
+      "dynamic": "Afhænger af butikken / det valgte sprog"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

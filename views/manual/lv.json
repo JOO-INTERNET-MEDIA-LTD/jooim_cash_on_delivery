@@ -1,0 +1,239 @@
+{
+  "language": "lv",
+  "title": "Rokasgrāmata",
+  "settings": "Iestatījumi",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Iestatījumi",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "rules",
+        "title": "Apmaksas saņemot noteikumi",
+        "fields": [
+          {
+            "name": "carrier",
+            "label": "Pārvadātājs",
+            "type": "select",
+            "default": null,
+            "meaning": "field:carrier",
+            "text": "Izvēlieties pārvadātāju, uz kuru attiecas šis noteikums. Pārvadātāja atsauce saglabājas, kad PrestaShop izveido jaunu pārvadātāja versiju. Dažādiem pārvadātājiem izveidojiet atsevišķus noteikumus.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "zone",
+            "label": "Pārvadātāja zona",
+            "type": "select",
+            "default": null,
+            "meaning": "field:zone",
+            "text": "Izvēlieties piegādes adreses ģeogrāfisko zonu. Šo noteikumu var atlasīt tikai atbilstošs pārvadātājs un zona; darbojas pirmais aktīvais atbilstošais noteikums.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "type",
+            "label": "Maksas veids",
+            "type": "select",
+            "default": "fixed",
+            "meaning": "field:type",
+            "options": [
+              {
+                "value": "fixed",
+                "label": "Fiksēta summa",
+                "meaning": "option:type:fixed",
+                "text": "Pievienojiet ievadīto naudas maksu.",
+                "text_language": "lv"
+              },
+              {
+                "value": "percent",
+                "label": "Procenti",
+                "meaning": "option:type:percent",
+                "text": "Aprēķiniet ievadīto procentuālo daļu no atbilstošās groza bāzes; 2 nozīmē divus procentus.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Izvēlieties fiksētu maksu vai procentus. Aprēķina pamats ir groza kopsumma pēc atlaidēm ar nodokļiem, piegādi un dāvanu iesaiņojumu, bez pēcapmaksas maksas; tas atšķiras no pieejamības ierobežojumiem pēc preču vērtības. Nominālā maksa tiek parādīta blakus maksājuma veidam PrestaShop pasūtījuma noformēšanā. Galvenā poga nosūta parakstītu preču, noteikumu un maksas stāvokļa momentuzņēmumu; serveris pievieno maksas pakalpojuma preci un pārbauda, vai stāvoklis nav mainījies. Modulim nav atsevišķas apstiprinājuma lapas. Kuponi var samazināt maksu; gala summa nedrīkst pārsniegt parakstīto groza summu pēc atlaidēm kopā ar parādīto nominālo maksu. Dalīti sūtījumi un grupu atlaides pakalpojuma precei netiek atbalstītas.",
+            "text_language": "lv"
+          },
+          {
+            "name": "fee",
+            "label": "Maksa",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:fee",
+            "text": "Fiksētai summai ievadiet nenegatīvu summu vai Procentiem vērtību no 0 līdz 100. Atļautas līdz sešām zīmēm aiz komata.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "minimum",
+            "label": "Piedāvāt no summas",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:minimum",
+            "text": "Minimālā preču kopsumma pēcapmaksas piedāvāšanai ar nodokli un pēc PrestaShop preču atlaidēm un groza kuponiem. Piegāde, dāvanu iesaiņošana un pēcapmaksas pakalpojuma preces nav iekļautas. Ievadiet summu atlasītā veikala noklusētajā valūtā. Precīzs minimums ir atļauts; nulle izslēdz pozitīvo apakšējo robežu. Piemērs: minimums 15 EUR un preces pēc atlaidēm 10 EUR vērtībā nepiedāvā pēcapmaksu, pat ja piegāde palielina pasūtījuma kopsummu.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "maximum",
+            "label": "Piedāvāt līdz summai (0 = neierobežoti)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:maximum",
+            "text": "Maksimālā preču kopsumma pēcapmaksas piedāvāšanai, tāpat kā minimums izmantojot tikai preces pēc atlaidēm ar nodokli. Precīzs maksimums ir atļauts; lielāka summa paslēpj pēcapmaksu. Ievadiet summu veikala noklusētajā valūtā. Nulle nozīmē neierobežotu; pozitīvs maksimums nedrīkst būt zem minimuma. Ierobežojumus un kuponus atkārtoti pārbauda pasūtījuma apstiprināšanā.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "free_from",
+            "label": "Bez maksas no (0 = atspējots)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:free_from",
+            "text": "Pie šīs groza kopsummas pēc atlaidēm ar nodokļiem, piegādi un dāvanu iesaiņojumu, bez pēcapmaksas maksas, atbilstošais noteikums maksu nepiemēro. Nulle atspējo slieksni, nevis noteikumu. Šis slieksnis ir atsevišķs no preču minimālās un maksimālās vērtības. Pircējs apstiprina ar PrestaShop galveno pogu bez atsevišķas moduļa lapas. Serveris pievieno maksu un pārbauda parakstīto preču, noteikumu un maksas momentuzņēmumu; PrestaShop kuponus piemēro ar savu iebūvēto mehānismu. Gala summa nepārsniedz parakstīto groza summu pēc atlaidēm kopā ar parādīto nominālo maksu.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "currencies[]",
+            "label": "Atļautās valūtas",
+            "type": "multiselect",
+            "default": [],
+            "meaning": "field:currencies[]",
+            "text": "Atlasiet aktīvās valūtas, kurās šo noteikumu drīkst piedāvāt. Jāatlasa vismaz viena valūta; tukša izvēle neatbilst nevienai valūtai. Naudas sliekšņi joprojām izmanto veikala noklusējuma valūtu.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "active",
+            "label": "Aktīvs",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:active",
+            "text": "Ieslēgts padara šo noteikumu piemērojamu. Izslēgts saglabā noteikumu, bet izslēdz to no atbilstības noteikšanas norēķinos. Pārbaudiet noteikumu secību, ja atbilst vairāki.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "tax_included",
+            "label": "Ievadītā maksa ietver nodokli",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:tax_included",
+            "text": "Ieslēgts ievadīto maksu uzskata par summu ar nodokli. Izslēgts to uzskata par summu bez nodokļa. Izvēlieties atbilstošu nodokļu noteikumu grupu un pārbaudiet iegūto norēķinu cenu.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "tax_group",
+            "label": "Maksas nodokļu noteikumu grupa",
+            "type": "select",
+            "default": 0,
+            "meaning": "field:tax_group",
+            "text": "Atlasiet maksai esošu PrestaShop nodokļu noteikumu grupu; Bez nodokļa nepiemēro nodokļu grupu. Iegūto maksas nodokli nosaka nodokļu noteikumi, nevis šī rokasgrāmata.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "state",
+            "label": "Neapmaksāta pasūtījuma sākotnējais statuss",
+            "type": "select",
+            "default": null,
+            "meaning": "field:state",
+            "text": "Modulis automātiski izmanto statusu Pasūtījums ar pēcapmaksu visiem šādiem pasūtījumiem, arī esošajiem noteikumiem. Pasūtījums tiek apstiprināts, bet netiek atzīmēts kā apmaksāts. Klienta e-pasta paziņojumi tiek ieslēgti ar sistēmas veidni order_conf. Citu statusu šeit nevar izvēlēties. Veikali izmanto kopīgu statusu; esošie pasūtījumi netiek mainīti.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "deleteJooimCod",
+            "label": "Dzēst atlasīto noteikumu",
+            "type": "action",
+            "default": null,
+            "meaning": "field:deleteJooimCod",
+            "text": "Izmantojiet dzēšanas ikonu izvēlētajā rindā, lai atvērtu apstiprinājuma dialogu. Apstiprināšana neatgriezeniski noņem tikai šo noteikumu no izvēlētā veikala; „Atcelt” vai taustiņš Escape atstāj to nemainītu. Pārējo noteikumu secība tiek saglabāta. Pārlādējiet sarakstu, ja tas ir mainīts citā pārlūka cilnē.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "@add_rule",
+            "label": "Pievienot jaunu noteikumu",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@add_rule",
+            "text": "„Pievienot jaunu noteikumu” atver atsevišķu tukšu noteikuma veidlapu un paslēpj tabulu. Iestatiet pārvadātāju, zonu, valūtas, maksu, pēcapmaksas piedāvāšanas summas ierobežojumus, nodokli un neapmaksāta pasūtījuma sākotnējo statusu. Noteikums tiek izveidots tikai pēc sekmīgas saglabāšanas. Jaunie noteikumi tiek pievienoti saraksta beigās, tāpēc iepriekšējie noteikumi, kas atbilst nosacījumiem, saglabā savu prioritāti.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "@edit_rule",
+            "label": "Rediģēt",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@edit_rule",
+            "text": "Izmantojiet zīmuļa ikonu noteikuma rindā, lai atvērtu tā aizpildīto veidlapu bez tabulas. Saglabāšana atjaunina noteikumu tā esošajā pozīcijā, nevis izveido kopiju. Ja cits administrators maina sarakstu, pārlādējiet to pirms saglabāšanas.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "@back_rules",
+            "label": "Atpakaļ uz noteikumiem",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@back_rules",
+            "text": "„Atpakaļ uz noteikumiem” atgriežas tabulā, nesaglabājot atvērto veidlapu. Nesaglabātās izmaiņas tiek atmestas.",
+            "text_language": "lv",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Darbības",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Saglabāt",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "„Saglabāt” pārbauda atvērto noteikumu, saglabā to izvēlētajam veikalam un atgriežas tabulā. Tikai lauku vai slēdžu rediģēšana neko nesaglabā. „Atpakaļ uz noteikumiem” atmet nesaglabātās izmaiņas.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Atjauninājumu pārbaude",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Pārbaudiet jaunākā stabilā GitHub laidiena metadatus. Kods netiek lejupielādēts vai instalēts. Instalētā versija, jaunākā versija un UTC pārbaudes laiks ir atšķirīgas vērtības; nav pieejams nenozīmē atjaunināts. Instalējiet tikai laidiena instalācijas ZIP ar tā SHA256.",
+            "text_language": "lv",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Atrodiet to pašu cilni un iestatījuma nosaukumu kā konfigurācijas veidlapā. Katrs ieraksts izskaidro ietekmi, ievadāmo vērtību un pieejamās izvēles. Mainiet viena veikala iestatījumus un pēc tam izmantojiet attiecīgās sadaļas pogu Saglabāt.",
+      "default": "Noklusējuma vērtība",
+      "expected": "Ko ievadīt / izvēlēties",
+      "choices": "Pieejamās iespējas",
+      "on": "Ieslēgts",
+      "off": "Izslēgts",
+      "empty": "Tukšs",
+      "action": "Darbība; vērtība netiek saglabāta",
+      "dynamic": "Atkarīgs no veikala / izvēlētās valodas"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

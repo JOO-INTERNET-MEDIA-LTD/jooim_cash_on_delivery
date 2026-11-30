@@ -1,0 +1,239 @@
+{
+  "language": "cs",
+  "title": "Manuál",
+  "settings": "Nastavení",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Nastavení",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "rules",
+        "title": "Pravidla dobírky",
+        "fields": [
+          {
+            "name": "carrier",
+            "label": "Dopravce",
+            "type": "select",
+            "default": null,
+            "meaning": "field:carrier",
+            "text": "Vyberte dopravce, na kterého se toto pravidlo vztahuje. Reference dopravce zůstane zachována, když PrestaShop vytvoří novou verzi dopravce. Pro různé dopravce vytvořte samostatná pravidla.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "zone",
+            "label": "Zóna dopravce",
+            "type": "select",
+            "default": null,
+            "meaning": "field:zone",
+            "text": "Vyberte zeměpisnou zónu doručovací adresy. Odpovídat musí dopravce i zóna; použije se první aktivní odpovídající pravidlo.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "type",
+            "label": "Typ příplatku",
+            "type": "select",
+            "default": "fixed",
+            "meaning": "field:type",
+            "options": [
+              {
+                "value": "fixed",
+                "label": "Pevná částka",
+                "meaning": "option:type:fixed",
+                "text": "Přičtěte zadanou peněžní částku poplatku.",
+                "text_language": "cs"
+              },
+              {
+                "value": "percent",
+                "label": "Procento",
+                "meaning": "option:type:percent",
+                "text": "Vypočtěte zadané procento způsobilého základu košíku; 2 znamená dvě procenta.",
+                "text_language": "cs"
+              }
+            ],
+            "text": "Vyberte pevný poplatek nebo procento. Základem je celková částka košíku po slevách včetně daně, dopravy a dárkového balení, bez poplatku za dobírku; limity nabídky se počítají samostatně pouze z produktů. Nominální poplatek se zobrazuje u platby dobírkou přímo v pokladně. Objednávku potvrdíte standardním tlačítkem pokladny bez další potvrzovací stránky modulu. Tlačítko odešle podepsaný stav produktů, pravidel a poplatku. Server vloží nativní položku poplatku a ověří, že se podepsaný stav nezměnil. PrestaShop může podle pravidel kupónu zlevnit i poplatek; konečná částka nesmí překročit podepsanou částku košíku po slevách zvýšenou o zobrazený nominální poplatek. Rozdělené zásilky a skupinové slevy na servisní položku nejsou podporovány.",
+            "text_language": "cs"
+          },
+          {
+            "name": "fee",
+            "label": "Částka dobírky",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:fee",
+            "text": "Pro Pevnou částku zadejte nezápornou částku, pro Procento hodnotu od 0 do 100. Přijímá se až šest desetinných míst.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "minimum",
+            "label": "Dobírku nabízet od částky",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:minimum",
+            "text": "Minimální celková cena produktů pro nabídnutí dobírky včetně daně a po původních produktových slevách a kupónech košíku. Doprava, dárkové balení a produkty služby dobírky se nezapočítávají. Zadejte částku ve výchozí měně vybraného obchodu. Přesná minimální částka je povolena; nula vypne kladnou dolní hranici. Příklad: při minimu 15 EUR a produktech po slevách v hodnotě 10 EUR se dobírka nenabídne, ani když doprava zvýší celkovou částku objednávky.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "maximum",
+            "label": "Dobírku nabízet do částky (0 = bez omezení)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:maximum",
+            "text": "Maximální celková cena produktů pro nabídnutí dobírky se stejným základem jako minimum: pouze produkty po slevách včetně daně. Přesná maximální částka je povolena; vyšší částka dobírku skryje. Zadejte částku ve výchozí měně obchodu. Nula znamená bez omezení; kladné maximum nesmí být nižší než minimum. Limity a kupóny se znovu kontrolují při potvrzení objednávky.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "free_from",
+            "label": "Dobírka zdarma od částky (0 = vypnuto)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:free_from",
+            "text": "Při této celkové částce košíku po slevách včetně daně, dopravy a dárkového balení, bez poplatku za dobírku, odpovídající pravidlo neúčtuje poplatek za dobírku. Nula vypne hranici osvobození od poplatku, nikoli pravidlo. Tato hranice je oddělena od minimální a maximální částky produktů. Objednávku odešlete jediným standardním tlačítkem pokladny; samostatná potvrzovací stránka modulu se nezobrazuje. Server před vytvořením objednávky vloží případný poplatek, uplatní nativní kupóny a znovu ověří podepsaný stav a povolenou výslednou částku.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "currencies[]",
+            "label": "Povolené měny",
+            "type": "multiselect",
+            "default": [],
+            "meaning": "field:currencies[]",
+            "text": "Vyberte aktivní měny, ve kterých lze toto pravidlo nabídnout. Musí být vybrána alespoň jedna měna; prázdný výběr neodpovídá žádné měně. Peněžní limity stále používají výchozí měnu obchodu.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "active",
+            "label": "Aktivní",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:active",
+            "text": "Zapnuto umožní použití pravidla. Vypnuto pravidlo zachová, ale vyloučí je z výběru při dokončování nákupu. Pokud odpovídá více pravidel, zkontrolujte jejich pořadí.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "tax_included",
+            "label": "Zadaný poplatek zahrnuje daň",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:tax_included",
+            "text": "Zapnuto považuje zadaný poplatek za částku včetně daně. Vypnuto za částku bez daně. Vyberte odpovídající skupinu daňových pravidel a ověřte výslednou cenu při dokončování nákupu.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "tax_group",
+            "label": "Daňová skupina poplatku",
+            "type": "select",
+            "default": 0,
+            "meaning": "field:tax_group",
+            "text": "Vyberte existující skupinu daňových pravidel PrestaShopu pro poplatek; Bez daně nepoužije žádnou skupinu. Výslednou daň poplatku určují daňová pravidla, nikoli tento návod.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "state",
+            "label": "Počáteční stav nezaplacené objednávky",
+            "type": "select",
+            "default": null,
+            "meaning": "field:state",
+            "text": "Modul automaticky používá stav Objednávka na dobírku pro každou dobírkovou objednávku včetně existujících pravidel. Objednávku potvrdí, ale neoznačí ji jako zaplacenou; zapne e-mailové oznámení zákazníkovi a přiřadí systémovou šablonu order_conf. Jiný stav zde nelze vybrat. Stav sdílejí obchody; existující objednávky se nemění.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "deleteJooimCod",
+            "label": "Odstranit vybrané pravidlo",
+            "type": "action",
+            "default": null,
+            "meaning": "field:deleteJooimCod",
+            "text": "Ikona smazání ve vybraném řádku otevře potvrzovací okno. Potvrzení trvale odstraní pouze toto pravidlo z vybraného obchodu; Zrušit nebo klávesa Escape jej ponechá beze změny. Ostatní pravidla si zachovají pořadí. Pokud se seznam změnil v jiné kartě prohlížeče, obnovte jej.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "@add_rule",
+            "label": "Přidat nové pravidlo",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@add_rule",
+            "text": "Přidat nové pravidlo otevře samostatný prázdný formulář a skryje tabulku. Nastavte dopravce, zónu, měny, poplatek, hranice nabídky dobírky, daň a počáteční stav nezaplacené objednávky. Pravidlo se vytvoří až po úspěšném uložení. Nová pravidla se přidávají na konec, takže dřívější vyhovující pravidla si zachovají přednost.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "@edit_rule",
+            "label": "Upravit",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@edit_rule",
+            "text": "Ikona tužky v řádku pravidla otevře jeho předvyplněný formulář bez tabulky. Uložení upraví toto pravidlo na původním místě; nevytvoří kopii. Pokud jiný správce změní seznam, před uložením jej obnovte.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "@back_rules",
+            "label": "Zpět na pravidla",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@back_rules",
+            "text": "Zpět na pravidla vrátí zobrazení tabulky bez uložení otevřeného formuláře. Neuložené změny budou zahozeny.",
+            "text_language": "cs",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operace",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Uložit",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Uložit ověří otevřené pravidlo, uloží jej pro vybraný obchod a vrátí zobrazení tabulky. Samotná úprava polí nebo přepínačů nic neuloží. Zpět na pravidla zahodí neuložené změny.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Kontrola aktualizací",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Zkontrolujte metadata nejnovějšího stabilního vydání na GitHubu. Kód se nestahuje ani neinstaluje. Nainstalovaná verze, nejnovější verze a čas kontroly UTC jsou různé hodnoty; nedostupné není totéž co aktuální. Instalujte pouze instalační ZIP vydání s jeho SHA256.",
+            "text_language": "cs",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Najděte stejnou záložku a název nastavení jako v konfiguračním formuláři. Každá položka vysvětluje její účinek, co zadat a dostupné možnosti. Změňte nastavení jednoho obchodu a pak použijte tlačítko Uložit v příslušné části.",
+      "default": "Výchozí hodnota",
+      "expected": "Co zadat / zvolit",
+      "choices": "Dostupné možnosti",
+      "on": "Zapnuto",
+      "off": "Vypnuto",
+      "empty": "Prázdné",
+      "action": "Akce; neukládá vlastní hodnotu",
+      "dynamic": "Podle obchodu / vybraného jazyka"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "labels": {
+    "Actions": "Actions",
+    "Back to rules": "Retour aux règles",
+    "Delete this rule?": "Supprimer cette règle ?",
+    "This action cannot be undone.": "Cette action est irréversible.",
+    "Cancel": "Annuler",
+    "No rules have been created yet.": "Aucune règle n’a encore été créée.",
+    "Rules are being updated. Please try again.": "Les règles sont en cours de mise à jour. Veuillez réessayer.",
+    "Rule settings changed. Reload the list and try again.": "Les paramètres des règles ont changé. Actualisez la liste et réessayez."
+  },
+  "messages": {
+    "field:@add_rule": "Ajouter une règle ouvre un formulaire vide distinct et masque le tableau. Configurez le transporteur, la zone, les devises, les frais, les limites de disponibilité du paiement à la livraison, la taxe et le statut initial de commande non payée. La règle n’est créée qu’après un enregistrement réussi. Les nouvelles règles sont ajoutées à la fin ; les règles correspondantes précédentes conservent donc leur priorité.",
+    "field:@edit_rule": "L’icône crayon dans la ligne d’une règle ouvre son formulaire prérempli sans le tableau. Enregistrer met cette règle à jour à sa position actuelle, sans créer de copie. Si un autre administrateur modifie la liste, actualisez-la avant d’enregistrer.",
+    "field:@back_rules": "Retour aux règles affiche à nouveau le tableau sans enregistrer le formulaire ouvert. Les modifications non enregistrées sont abandonnées.",
+    "field:deleteJooimCod": "L’icône de suppression de la ligne sélectionnée ouvre une boîte de confirmation. La confirmation supprime définitivement cette seule règle de la boutique sélectionnée ; Annuler ou la touche Échap la laisse inchangée. Les autres règles conservent leur ordre. Actualisez la liste si elle a changé dans un autre onglet du navigateur.",
+    "save": "Enregistrer vérifie la règle ouverte, l’enregistre pour la boutique sélectionnée et affiche à nouveau le tableau. Modifier uniquement des champs ou des interrupteurs n’enregistre rien. Retour aux règles abandonne les modifications non enregistrées."
+  }
+}

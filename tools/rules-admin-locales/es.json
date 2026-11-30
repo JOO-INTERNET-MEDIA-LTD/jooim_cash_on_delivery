@@ -1,0 +1,19 @@
+{
+  "labels": {
+    "Actions": "Acciones",
+    "Back to rules": "Volver a las reglas",
+    "Delete this rule?": "¿Eliminar esta regla?",
+    "This action cannot be undone.": "Esta acción no se puede deshacer.",
+    "Cancel": "Cancelar",
+    "No rules have been created yet.": "Todavía no se ha creado ninguna regla.",
+    "Rules are being updated. Please try again.": "Se están actualizando las reglas. Inténtelo de nuevo.",
+    "Rule settings changed. Reload the list and try again.": "La configuración de las reglas ha cambiado. Actualice la lista e inténtelo de nuevo."
+  },
+  "messages": {
+    "field:@add_rule": "Añadir nueva regla abre un formulario vacío independiente y oculta la tabla. Configure el transportista, la zona, las monedas, el recargo, los límites de disponibilidad del pago contra reembolso, el impuesto y el estado inicial del pedido no pagado. La regla solo se crea tras guardarla correctamente. Las reglas nuevas se añaden al final, por lo que las reglas anteriores que coincidan mantienen su prioridad.",
+    "field:@edit_rule": "El icono de lápiz de una fila abre el formulario rellenado de esa regla sin la tabla. Guardar actualiza la regla en su posición actual y no crea una copia. Si otro administrador cambia la lista, actualícela antes de guardar.",
+    "field:@back_rules": "Volver a las reglas muestra de nuevo la tabla sin guardar el formulario abierto. Se descartan los cambios no guardados.",
+    "field:deleteJooimCod": "El icono de eliminación de la fila seleccionada abre un cuadro de confirmación. Confirmar elimina permanentemente solo esa regla de la tienda seleccionada; Cancelar o la tecla Escape la mantiene sin cambios. Las demás reglas conservan su orden. Actualice la lista si ha cambiado en otra pestaña del navegador.",
+    "save": "Guardar valida la regla abierta, la guarda para la tienda seleccionada y muestra de nuevo la tabla. Cambiar campos o interruptores por sí solo no guarda nada. Volver a las reglas descarta los cambios no guardados."
+  }
+}

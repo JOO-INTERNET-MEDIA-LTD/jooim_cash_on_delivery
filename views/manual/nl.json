@@ -1,0 +1,239 @@
+{
+  "language": "nl",
+  "title": "Handleiding",
+  "settings": "Instellingen",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Instellingen",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "rules",
+        "title": "Remboursregels",
+        "fields": [
+          {
+            "name": "carrier",
+            "label": "Vervoerder",
+            "type": "select",
+            "default": null,
+            "meaning": "field:carrier",
+            "text": "Kies de vervoerder waarop deze regel van toepassing is. De vervoerdersreferentie blijft behouden wanneer PrestaShop een nieuwe vervoerdersversie maakt. Maak afzonderlijke regels voor verschillende vervoerders.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "zone",
+            "label": "Vervoerderszone",
+            "type": "select",
+            "default": null,
+            "meaning": "field:zone",
+            "text": "Kies de geografische zone van het afleveradres. Alleen een overeenkomende vervoerder en zone kunnen deze regel selecteren; de eerste actieve overeenkomende regel geldt.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "type",
+            "label": "Kostentype",
+            "type": "select",
+            "default": "fixed",
+            "meaning": "field:type",
+            "options": [
+              {
+                "value": "fixed",
+                "label": "Vast bedrag",
+                "meaning": "option:type:fixed",
+                "text": "Voeg de ingevoerde geldelijke toeslag toe.",
+                "text_language": "nl"
+              },
+              {
+                "value": "percent",
+                "label": "Percentage",
+                "meaning": "option:type:percent",
+                "text": "Bereken het ingevoerde percentage van de in aanmerking komende winkelwagengrondslag; 2 betekent twee procent.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Kies een vaste toeslag of een percentage. De grondslag is het volledige winkelwagentotaal na kortingen, inclusief belasting, verzending en cadeauverpakking, zonder rembourstoeslag; de beschikbaarheidsgrenzen gelden afzonderlijk alleen voor producten. De nominale toeslag staat direct bij de betaalmethode rembours in de checkout. Je bevestigt de bestelling met de gewone bestelknop, zonder extra bevestigingspagina van de module. De knop verstuurt de ondertekende stand van producten, regels en toeslag. De server voegt de native toeslagregel toe en controleert of de ondertekende stand ongewijzigd is. PrestaShop kan volgens de kortingsbonregels ook de toeslag verlagen; het eindtotaal mag het ondertekende winkelwagentotaal na kortingen plus de getoonde nominale toeslag niet overschrijden. Gesplitste zendingen en groepskortingen op de serviceregel worden niet ondersteund.",
+            "text_language": "nl"
+          },
+          {
+            "name": "fee",
+            "label": "Kosten",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:fee",
+            "text": "Voer voor Vast bedrag een niet-negatief bedrag in of voor Percentage een percentage van 0 tot 100. Maximaal zes decimalen worden geaccepteerd.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "minimum",
+            "label": "Aanbieden vanaf",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:minimum",
+            "text": "Minimaal producttotaal om rembours aan te bieden, inclusief belasting en na oorspronkelijke productkortingen en winkelwagencoupons. Verzending, cadeauverpakking en remboursserviceproducten zijn uitgesloten. Voer het bedrag in de standaardvaluta van de geselecteerde winkel in. Het exacte minimum is toegestaan; nul schakelt een positieve ondergrens uit. Voorbeeld: een minimum van 15 EUR en afgeprijsde producten ter waarde van 10 EUR bieden geen rembours, ook niet als verzending het besteltotaal verhoogt.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "maximum",
+            "label": "Aanbieden tot (0 = onbeperkt)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:maximum",
+            "text": "Maximaal producttotaal om rembours aan te bieden, op dezelfde basis van alleen afgeprijsde producten inclusief belasting als het minimum. Het exacte maximum is toegestaan; een hoger bedrag verbergt rembours. Voer het bedrag in de standaardvaluta van de winkel in. Nul betekent onbeperkt; een positief maximum mag niet lager zijn dan het minimum. Limieten en coupons worden bij de bestelbevestiging opnieuw gecontroleerd.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "free_from",
+            "label": "Gratis vanaf (0 = uitgeschakeld)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:free_from",
+            "text": "Bij dit volledige winkelwagentotaal na kortingen, inclusief belasting, verzending en cadeauverpakking, zonder rembourstoeslag, rekent de passende regel geen rembourstoeslag. Nul schakelt de grens voor vrijstelling van de toeslag uit, niet de regel. Deze grens staat los van de minimale en maximale producttotalen. Je verstuurt de bestelling met één gewone bestelknop; de module toont geen aparte bevestigingspagina. Voordat de bestelling wordt aangemaakt, voegt de server een eventuele toeslag toe, past native kortingsbonnen toe en controleert opnieuw de ondertekende stand en het toegestane eindtotaal.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "currencies[]",
+            "label": "Toegestane valuta’s",
+            "type": "multiselect",
+            "default": [],
+            "meaning": "field:currencies[]",
+            "text": "Selecteer de actieve valuta waarin deze regel mag worden aangeboden. Er moet minstens één valuta zijn geselecteerd; een lege selectie komt met geen enkele valuta overeen. Geldelijke drempels gebruiken nog steeds de standaardvaluta van de winkel.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "active",
+            "label": "Actief",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:active",
+            "text": "Aan maakt deze regel toepasbaar. Uit bewaart de regel maar sluit deze uit van selectie bij het afrekenen. Controleer de regelvolgorde wanneer meerdere regels overeenkomen.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "tax_included",
+            "label": "Ingevoerde kosten zijn inclusief belasting",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:tax_included",
+            "text": "Aan behandelt de ingevoerde toeslag als inclusief belasting. Uit behandelt deze als exclusief belasting. Kies de bijpassende belastingregelgroep en controleer de resulterende afrekenprijs.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "tax_group",
+            "label": "Belastingregelgroep voor de kosten",
+            "type": "select",
+            "default": 0,
+            "meaning": "field:tax_group",
+            "text": "Selecteer de bestaande PrestaShop-belastingregelgroep voor de toeslag; Geen belasting past geen belastinggroep toe. De belastingregels bepalen de resulterende belasting op de toeslag, niet deze handleiding.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "state",
+            "label": "Beginstatus van de onbetaalde bestelling",
+            "type": "select",
+            "default": null,
+            "meaning": "field:state",
+            "text": "De module gebruikt automatisch de status Bestelling onder rembours voor elke remboursbestelling, ook bij bestaande regels. De bestelling wordt bevestigd maar niet als betaald gemarkeerd. Klantmeldingen per e-mail zijn ingeschakeld met systeemsjabloon order_conf. Hier kunt u geen andere status kiezen. Winkels delen dezelfde status; bestaande bestellingen blijven ongewijzigd.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "deleteJooimCod",
+            "label": "Geselecteerde regel verwijderen",
+            "type": "action",
+            "default": null,
+            "meaning": "field:deleteJooimCod",
+            "text": "Het verwijderpictogram in de geselecteerde rij opent een bevestigingsvenster. Bevestigen verwijdert alleen deze regel definitief uit de geselecteerde winkel; Annuleren of de Escape-toets laat deze ongewijzigd. De overige regels behouden hun volgorde. Vernieuw de lijst als deze in een ander browsertabblad is gewijzigd.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "@add_rule",
+            "label": "Nieuwe regel toevoegen",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@add_rule",
+            "text": "Nieuwe regel toevoegen opent een apart leeg formulier en verbergt de tabel. Stel de vervoerder, zone, valuta, toeslag, bedraggrenzen voor rembours, belasting en beginstatus van de onbetaalde bestelling in. De regel wordt pas aangemaakt nadat het opslaan is gelukt. Nieuwe regels worden achteraan toegevoegd, zodat eerdere overeenkomende regels voorrang houden.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "@edit_rule",
+            "label": "Bewerken",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@edit_rule",
+            "text": "Het potloodpictogram in een regelrij opent het ingevulde formulier zonder de tabel. Opslaan werkt deze regel op de bestaande positie bij en maakt geen kopie. Als een andere beheerder de lijst wijzigt, vernieuw deze dan voordat u opslaat.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "@back_rules",
+            "label": "Terug naar regels",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@back_rules",
+            "text": "Terug naar regels toont de tabel weer zonder het geopende formulier op te slaan. Niet-opgeslagen wijzigingen worden verworpen.",
+            "text_language": "nl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Bewerkingen",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Opslaan",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Opslaan controleert de geopende regel, slaat deze op voor de geselecteerde winkel en toont de tabel weer. Alleen velden of schakelaars wijzigen slaat niets op. Terug naar regels verwerpt niet-opgeslagen wijzigingen.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Updatecontrole",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Controleer de metadata van de nieuwste stabiele GitHub-release. Er wordt geen code gedownload of geïnstalleerd. De geïnstalleerde versie, nieuwste versie en UTC-controleertijd zijn verschillende waarden; niet beschikbaar betekent niet hetzelfde als actueel. Installeer uitsluitend het installatie-ZIP van de release met zijn SHA256.",
+            "text_language": "nl",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Zoek hetzelfde tabblad en dezelfde instellingsnaam als in het configuratieformulier. Elke vermelding beschrijft het effect, wat u moet invoeren en de beschikbare keuzes. Wijzig instellingen voor één winkel en gebruik vervolgens de knop Opslaan van dat onderdeel.",
+      "default": "Standaardwaarde",
+      "expected": "Wat invoeren / kiezen",
+      "choices": "Beschikbare opties",
+      "on": "Aan",
+      "off": "Uit",
+      "empty": "Leeg",
+      "action": "Actie; geen opgeslagen waarde",
+      "dynamic": "Afhankelijk van de winkel / de gekozen taal"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

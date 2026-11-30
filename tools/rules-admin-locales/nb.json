@@ -1,0 +1,19 @@
+{
+  "labels": {
+    "Actions": "Handlinger",
+    "Back to rules": "Tilbake til regler",
+    "Delete this rule?": "Slette denne regelen?",
+    "This action cannot be undone.": "Denne handlingen kan ikke angres.",
+    "Cancel": "Avbryt",
+    "No rules have been created yet.": "Ingen regler er opprettet ennå.",
+    "Rules are being updated. Please try again.": "Reglene oppdateres. Prøv igjen.",
+    "Rule settings changed. Reload the list and try again.": "Regelinnstillingene er endret. Last inn listen på nytt og prøv igjen."
+  },
+  "messages": {
+    "field:@add_rule": "Legg til ny regel åpner et eget, tomt regelskjema og skjuler tabellen. Angi transportør, sone, valutaer, gebyr, beløpsgrenser for å tilby oppkrav, avgift og første status for en ubetalt ordre. Regelen opprettes først når Lagre lykkes. Nye regler legges til nederst, slik at tidligere samsvarende regler beholder prioriteten sin.",
+    "field:@edit_rule": "Bruk blyantikonet på en regelrad for å åpne det utfylte skjemaet uten tabellen. Lagre oppdaterer regelen på dens nåværende plass og oppretter ingen kopi. Hvis en annen administrator endrer listen, må du laste den inn på nytt før du lagrer.",
+    "field:@back_rules": "Tilbake til regler viser tabellen igjen uten å lagre det åpne skjemaet. Ulagrede endringer forkastes.",
+    "field:deleteJooimCod": "Bruk sletteikonet på den valgte raden for å åpne en bekreftelsesdialog. En bekreftelse fjerner bare denne regelen permanent fra den valgte butikken. Avbryt eller Escape lar den være uendret. De gjenværende reglene beholder rekkefølgen sin. Last inn listen på nytt hvis den er endret i en annen nettleserfane.",
+    "save": "Lagre validerer den åpne regelen, lagrer den for den valgte butikken og viser tabellen igjen. Endring av felt eller brytere lagrer ingenting automatisk. Tilbake til regler forkaster ulagrede endringer."
+  }
+}

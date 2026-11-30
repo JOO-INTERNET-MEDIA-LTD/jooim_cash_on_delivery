@@ -1,0 +1,239 @@
+{
+  "language": "et",
+  "title": "Juhend",
+  "settings": "Seaded",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Seaded",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "rules",
+        "title": "Lunamakse reeglid",
+        "fields": [
+          {
+            "name": "carrier",
+            "label": "Vedaja",
+            "type": "select",
+            "default": null,
+            "meaning": "field:carrier",
+            "text": "Valige vedaja, kellele reegel rakendub. Vedaja viide säilib, kui PrestaShop loob uue vedajaversiooni. Looge eri vedajatele eraldi reeglid.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "zone",
+            "label": "Vedaja tsoon",
+            "type": "select",
+            "default": null,
+            "meaning": "field:zone",
+            "text": "Valige tarneaadressi geograafiline tsoon. Selle reegli saavad valida ainult sobiv vedaja ja tsoon; rakendub esimene aktiivne sobiv reegel.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "type",
+            "label": "Tasu liik",
+            "type": "select",
+            "default": "fixed",
+            "meaning": "field:type",
+            "options": [
+              {
+                "value": "fixed",
+                "label": "Kindel summa",
+                "meaning": "option:type:fixed",
+                "text": "Lisage sisestatud rahaline tasu.",
+                "text_language": "et"
+              },
+              {
+                "value": "percent",
+                "label": "Protsent",
+                "meaning": "option:type:percent",
+                "text": "Arvutage sisestatud protsent sobivast ostukorvi alusest; 2 tähendab kahte protsenti.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Valige kindel tasu või protsent. Arvutuse aluseks on ostukorvi allahindluste järgne kogusumma koos maksude, tarne ja kinkepakendiga, ilma lunamaksuta; see erineb toodete väärtusel põhinevatest saadavuspiiridest. Nominaalne tasu kuvatakse PrestaShopi kassas makseviisi kõrval. Peamine nupp saadab toodete, reeglite ja tasu allkirjastatud olekutõmmise; server lisab tasu teenusetoote ning kontrollib, et olek ei muutunud. Moodulil puudub eraldi kinnitusleht. Kupongid võivad tasu vähendada; lõppsumma ei tohi ületada allkirjastatud allahindluste järgset ostukorvi summat koos kuvatud nominaalse tasuga. Jagatud saadetised ja teenusetoote grupiallahindlused ei ole toetatud.",
+            "text_language": "et"
+          },
+          {
+            "name": "fee",
+            "label": "Tasu",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:fee",
+            "text": "Sisestage Fikseeritud summa jaoks mittenegatiivne summa või Protsendi jaoks väärtus 0 kuni 100. Lubatud on kuni kuus komakohta.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "minimum",
+            "label": "Paku alates summast",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:minimum",
+            "text": "Toodete miinimumsumma lunamaksu pakkumiseks koos maksudega ning pärast PrestaShopi tootesoodustusi ja ostukorvikuponge. Tarne, kingipakend ja lunamaksu teenusetooted on välistatud. Sisestage summa valitud poe vaikevaluutas. Täpne miinimum on lubatud; null keelab positiivse alampiiri. Näide: 15 EUR miinimum ja 10 EUR soodustustega tooteid ei võimalda lunamaksu isegi siis, kui tarne suurendab tellimuse kogusummat.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "maximum",
+            "label": "Paku kuni summani (0 = piiramatu)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:maximum",
+            "text": "Toodete maksimumsumma lunamaksu pakkumiseks samal ainult soodustustega ja maksudega toodete alusel nagu miinimum. Täpne maksimum on lubatud; suurem summa peidab lunamaksu. Sisestage summa poe vaikevaluutas. Null tähendab piiranguta; positiivne maksimum ei tohi olla miinimumist väiksem. Piiranguid ja kuponge kontrollitakse tellimuse kinnitamisel uuesti.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "free_from",
+            "label": "Tasuta alates (0 = keelatud)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:free_from",
+            "text": "Selle ostukorvi allahindluste järgse kogusumma juures koos maksude, tarne ja kinkepakendiga, ilma lunamaksuta, sobiv reegel tasu ei rakenda. Null lülitab välja lävendi, mitte reegli. Lävend on toodete minimaalsest ja maksimaalsest väärtusest eraldi. Ostja kinnitab PrestaShopi peamise nupuga ilma mooduli eraldi leheta. Server lisab tasu ja kontrollib toodete, reeglite ning tasu allkirjastatud olekutõmmist; PrestaShop rakendab kuponge oma tavapärase mehhanismiga. Lõppsumma ei ületa allkirjastatud allahindluste järgset ostukorvi summat koos kuvatud nominaalse tasuga.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "currencies[]",
+            "label": "Lubatud valuutad",
+            "type": "multiselect",
+            "default": [],
+            "meaning": "field:currencies[]",
+            "text": "Valige aktiivsed valuutad, milles reeglit võib pakkuda. Vähemalt üks valuuta peab olema valitud; tühi valik ei sobi ühegi valuutaga. Rahalised piirmäärad kasutavad endiselt poe vaikevaluutat.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "active",
+            "label": "Aktiivne",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:active",
+            "text": "Sees muudab reegli rakendatavaks. Väljas säilitab reegli, kuid jätab selle kassas sobitamisest välja. Kontrollige reeglite järjestust, kui sobib mitu reeglit.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "tax_included",
+            "label": "Sisestatud tasu sisaldab maksu",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:tax_included",
+            "text": "Sees käsitleb sisestatud tasu koos maksudega. Väljas käsitleb seda ilma maksudeta. Valige vastav maksureeglite rühm ja kontrollige saadud kassahinda.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "tax_group",
+            "label": "Tasu maksureeglite rühm",
+            "type": "select",
+            "default": 0,
+            "meaning": "field:tax_group",
+            "text": "Valige tasule olemasolev PrestaShopi maksureeglite rühm; Maksuta ei rakenda maksugruppi. Tasu lõpliku maksu määravad maksureeglid, mitte see juhend.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "state",
+            "label": "Tasumata tellimuse esialgne olek",
+            "type": "select",
+            "default": null,
+            "meaning": "field:state",
+            "text": "Moodul kasutab automaatselt olekut Lunamaksuga tellimus kõigi selliste tellimuste puhul, ka olemasolevate reeglitega. Tellimus kinnitatakse, kuid seda ei märgita makstuks. Kliendi meiliteavitused lubatakse süsteemimalliga order_conf. Muud olekut siin valida ei saa. Poed jagavad sama olekut; olemasolevad tellimused ei muutu.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "deleteJooimCod",
+            "label": "Kustuta valitud reegel",
+            "type": "action",
+            "default": null,
+            "meaning": "field:deleteJooimCod",
+            "text": "Valitud rea kustutamisikoon avab kinnitusdialoogi. Kinnitamine eemaldab valitud poest jäädavalt ainult selle reegli; „Tühista” või Escape-klahv jätab selle muutmata. Ülejäänud reeglite järjestus säilib. Laadige loend uuesti, kui seda on teisel brauserivahekaardil muudetud.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "@add_rule",
+            "label": "Lisa uus reegel",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@add_rule",
+            "text": "„Lisa uus reegel” avab eraldi tühja reeglivormi ja peidab tabeli. Määrake vedaja, tsoon, valuutad, tasu, lunamakse pakkumise summapiirid, maks ja tasumata tellimuse esialgne olek. Reegel luuakse alles pärast edukat salvestamist. Uued reeglid lisatakse loendi lõppu, mistõttu varasemad tingimustele vastavad reeglid säilitavad oma prioriteedi.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "@edit_rule",
+            "label": "Muuda",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@edit_rule",
+            "text": "Reegli rea pliiatsiikoon avab selle eeltäidetud vormi ilma tabelita. Salvestamine uuendab reeglit olemasoleval kohal ega loo koopiat. Kui teine administraator muudab loendit, laadige see enne salvestamist uuesti.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "@back_rules",
+            "label": "Tagasi reeglite juurde",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@back_rules",
+            "text": "„Tagasi reeglite juurde” naaseb tabelisse avatud vormi salvestamata. Salvestamata muudatused jäetakse kõrvale.",
+            "text_language": "et",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Toimingud",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Salvesta",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "„Salvesta” kontrollib avatud reeglit, salvestab selle valitud poe jaoks ja naaseb tabelisse. Ainult väljade või lülitite muutmine ei salvesta midagi. „Tagasi reeglite juurde” jätab salvestamata muudatused kõrvale.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Uuenduste kontroll",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Kontrollige uusima stabiilse GitHubi väljalaske metaandmeid. Koodi ei laadita alla ega paigaldata. Paigaldatud versioon, uusim versioon ja UTC kontrolliaeg on erinevad väärtused; pole saadaval ei tähenda ajakohast. Paigaldage ainult väljalaske paigaldus-ZIP koos selle SHA256-ga.",
+            "text_language": "et",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Leidke sama vahekaart ja seadistuse nimi nagu seadistusvormil. Iga kirje selgitab mõju, sisestatavat väärtust ja valikuid. Muutke ühe poe seadistusi ning kasutage seejärel vastava jaotise nuppu Salvesta.",
+      "default": "Vaikeväärtus",
+      "expected": "Mida sisestada / valida",
+      "choices": "Saadaolevad valikud",
+      "on": "Sees",
+      "off": "Väljas",
+      "empty": "Tühi",
+      "action": "Toiming; väärtust ei salvestata",
+      "dynamic": "Sõltub poest / valitud keelest"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

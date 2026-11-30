@@ -1,0 +1,19 @@
+{
+  "labels": {
+    "Actions": "Akcie",
+    "Back to rules": "Späť na pravidlá",
+    "Delete this rule?": "Vymazať toto pravidlo?",
+    "This action cannot be undone.": "Túto akciu nemožno vrátiť späť.",
+    "Cancel": "Zrušiť",
+    "No rules have been created yet.": "Zatiaľ neboli vytvorené žiadne pravidlá.",
+    "Rules are being updated. Please try again.": "Pravidlá sa práve aktualizujú. Skúste to znova.",
+    "Rule settings changed. Reload the list and try again.": "Nastavenia pravidiel sa zmenili. Obnovte zoznam a skúste to znova."
+  },
+  "messages": {
+    "field:@add_rule": "Pridať nové pravidlo otvorí samostatný prázdny formulár a skryje tabuľku. Nastavte dopravcu, zónu, meny, poplatok, hranice ponúkania dobierky, daň a počiatočný stav nezaplatenej objednávky. Pravidlo sa vytvorí až po úspešnom uložení. Nové pravidlá sa pridávajú na koniec, takže skoršie vyhovujúce pravidlá si zachovajú prednosť.",
+    "field:@edit_rule": "Ikona ceruzky v riadku pravidla otvorí jeho predvyplnený formulár bez tabuľky. Uloženie upraví toto pravidlo na jeho pôvodnom mieste; nevytvorí kópiu. Ak iný správca zmení zoznam, pred uložením ho obnovte.",
+    "field:@back_rules": "Späť na pravidlá vráti zobrazenie tabuľky bez uloženia otvoreného formulára. Neuložené zmeny sa zahodia.",
+    "field:deleteJooimCod": "Ikona vymazania vo vybranom riadku otvorí potvrdzovacie okno. Potvrdenie natrvalo odstráni iba toto pravidlo z vybraného obchodu; Zrušiť alebo kláves Escape ho ponechá bez zmeny. Ostatné pravidlá si zachovajú poradie. Ak sa zoznam zmenil v inej karte prehliadača, obnovte ho.",
+    "save": "Uložiť overí otvorené pravidlo, uloží ho pre vybraný obchod a vráti zobrazenie tabuľky. Samotná úprava polí alebo prepínačov nič neuloží. Späť na pravidlá zahodí neuložené zmeny."
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "language": "es",
+  "title": "Manual",
+  "settings": "Ajustes",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Ajustes",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "rules",
+        "title": "Reglas de pago contra reembolso",
+        "fields": [
+          {
+            "name": "carrier",
+            "label": "Transportista",
+            "type": "select",
+            "default": null,
+            "meaning": "field:carrier",
+            "text": "Elija el transportista de entrega al que se aplica esta regla. La referencia del transportista se conserva cuando PrestaShop crea una nueva versión del transportista. Cree reglas separadas para distintos transportistas.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "zone",
+            "label": "Zona del transportista",
+            "type": "select",
+            "default": null,
+            "meaning": "field:zone",
+            "text": "Elija la zona geográfica de la dirección de entrega. Deben coincidir tanto el transportista como la zona; se utiliza la primera regla activa que coincida.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "type",
+            "label": "Tipo de recargo",
+            "type": "select",
+            "default": "fixed",
+            "meaning": "field:type",
+            "options": [
+              {
+                "value": "fixed",
+                "label": "Importe fijo",
+                "meaning": "option:type:fixed",
+                "text": "Añada el importe monetario introducido.",
+                "text_language": "es"
+              },
+              {
+                "value": "percent",
+                "label": "Porcentaje",
+                "meaning": "option:type:percent",
+                "text": "Calcule el porcentaje introducido de la base admisible del carrito; 2 significa dos por ciento.",
+                "text_language": "es"
+              }
+            ],
+            "text": "Elija un recargo fijo o un porcentaje. La base es el total del carrito después de descuentos, con impuestos, envío y envoltorio para regalo, sin el recargo por contra reembolso; los límites de disponibilidad se calculan por separado solo sobre los productos. El recargo nominal se muestra junto al método de pago contra reembolso en la página de compra. El pedido se confirma con el botón habitual de la tienda, sin otra página de confirmación del módulo. El botón envía el estado firmado de los productos, las reglas y el recargo. El servidor añade la línea nativa del recargo y comprueba que el estado firmado no haya cambiado. PrestaShop también puede descontar el recargo según las reglas del cupón; el total final no puede superar el total firmado del carrito después de descuentos más el recargo nominal mostrado. No se admiten envíos divididos ni descuentos de grupo sobre la línea del servicio.",
+            "text_language": "es"
+          },
+          {
+            "name": "fee",
+            "label": "Recargo",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:fee",
+            "text": "Introduzca un importe no negativo para Importe fijo o un porcentaje de 0 a 100 para Porcentaje. Se aceptan hasta seis decimales.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "minimum",
+            "label": "Ofrecer a partir de",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:minimum",
+            "text": "Total mínimo de productos para ofrecer contra reembolso, con impuestos y después de descuentos nativos de producto y cupones del carrito. Se excluyen envío, envoltorio de regalo y productos del servicio de contra reembolso. Introduzca el importe en la moneda predeterminada de la tienda seleccionada. Se permite el mínimo exacto; cero desactiva un límite inferior positivo. Ejemplo: un mínimo de 15 EUR y productos descontados por valor de 10 EUR no ofrecen contra reembolso aunque el envío aumente el total del pedido.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "maximum",
+            "label": "Ofrecer hasta (0 = sin límite)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:maximum",
+            "text": "Total máximo de productos para ofrecer contra reembolso, sobre la misma base exclusiva de productos con descuentos e impuestos que el mínimo. Se permite el máximo exacto; un importe superior oculta el contra reembolso. Introduzca el importe en la moneda predeterminada de la tienda. Cero significa ilimitado; un máximo positivo no puede ser inferior al mínimo. Los límites y cupones se vuelven a comprobar al confirmar el pedido.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "free_from",
+            "label": "Gratis a partir de (0 = desactivado)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:free_from",
+            "text": "Al alcanzar este total del carrito después de descuentos, con impuestos, envío y envoltorio para regalo, sin el recargo por contra reembolso, la regla coincidente no cobra dicho recargo. Cero desactiva el umbral de exención, no la regla. Este umbral es independiente de los importes mínimo y máximo de los productos. El pedido se envía con un único botón habitual de compra; no se muestra una página de confirmación adicional del módulo. Antes de crear el pedido, el servidor añade el posible recargo, aplica los cupones nativos y vuelve a comprobar el estado firmado y el total final autorizado.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "currencies[]",
+            "label": "Monedas permitidas",
+            "type": "multiselect",
+            "default": [],
+            "meaning": "field:currencies[]",
+            "text": "Seleccione las monedas activas en las que puede ofrecerse esta regla. Debe seleccionar al menos una; una selección vacía no coincide con ninguna moneda. Los umbrales monetarios siguen utilizando la moneda predeterminada de la tienda.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "active",
+            "label": "Activo",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:active",
+            "text": "Activado hace que esta regla sea admisible. Desactivado conserva la regla pero la excluye de la selección al finalizar la compra. Compruebe el orden de las reglas si coinciden varias.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "tax_included",
+            "label": "El recargo introducido incluye impuestos",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:tax_included",
+            "text": "Activado considera que la comisión introducida incluye impuestos. Desactivado la considera sin impuestos. Elija el grupo de reglas fiscales correspondiente y verifique el precio resultante al finalizar la compra.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "tax_group",
+            "label": "Grupo de reglas fiscales del recargo",
+            "type": "select",
+            "default": 0,
+            "meaning": "field:tax_group",
+            "text": "Seleccione el grupo de reglas fiscales existente de PrestaShop para la comisión; Sin impuestos no aplica ningún grupo. Las reglas fiscales determinan el impuesto resultante de la comisión, no este manual.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "state",
+            "label": "Estado inicial del pedido no pagado",
+            "type": "select",
+            "default": null,
+            "meaning": "field:state",
+            "text": "El módulo utiliza automáticamente el estado Pedido contra reembolso para todos los pedidos contra reembolso, incluidas las reglas existentes. Confirma el pedido sin marcarlo como pagado, activa las notificaciones al cliente y asigna la plantilla del sistema order_conf. Aquí no se puede elegir otro estado. Las tiendas comparten el mismo estado; los pedidos existentes no cambian.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "deleteJooimCod",
+            "label": "Eliminar la regla seleccionada",
+            "type": "action",
+            "default": null,
+            "meaning": "field:deleteJooimCod",
+            "text": "El icono de eliminación de la fila seleccionada abre un cuadro de confirmación. Confirmar elimina permanentemente solo esa regla de la tienda seleccionada; Cancelar o la tecla Escape la mantiene sin cambios. Las demás reglas conservan su orden. Actualice la lista si ha cambiado en otra pestaña del navegador.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "@add_rule",
+            "label": "Añadir nueva regla",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@add_rule",
+            "text": "Añadir nueva regla abre un formulario vacío independiente y oculta la tabla. Configure el transportista, la zona, las monedas, el recargo, los límites de disponibilidad del pago contra reembolso, el impuesto y el estado inicial del pedido no pagado. La regla solo se crea tras guardarla correctamente. Las reglas nuevas se añaden al final, por lo que las reglas anteriores que coincidan mantienen su prioridad.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "@edit_rule",
+            "label": "Editar",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@edit_rule",
+            "text": "El icono de lápiz de una fila abre el formulario rellenado de esa regla sin la tabla. Guardar actualiza la regla en su posición actual y no crea una copia. Si otro administrador cambia la lista, actualícela antes de guardar.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "@back_rules",
+            "label": "Volver a las reglas",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@back_rules",
+            "text": "Volver a las reglas muestra de nuevo la tabla sin guardar el formulario abierto. Se descartan los cambios no guardados.",
+            "text_language": "es",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operaciones",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Guardar",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Guardar valida la regla abierta, la guarda para la tienda seleccionada y muestra de nuevo la tabla. Cambiar campos o interruptores por sí solo no guarda nada. Volver a las reglas descarta los cambios no guardados.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Comprobación de actualizaciones",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Compruebe los metadatos de la última versión estable de GitHub. No descarga ni instala código. La versión instalada, la última versión y la hora de comprobación UTC son valores diferentes; no disponible no significa actualizado. Instale únicamente el ZIP de instalación de la versión con su SHA256.",
+            "text_language": "es",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Busque la misma pestaña y el mismo nombre de ajuste que en el formulario de configuración. Cada entrada explica su efecto, qué introducir y las opciones disponibles. Cambie los ajustes de una tienda y después use el botón Guardar de esa sección.",
+      "default": "Valor predeterminado",
+      "expected": "Qué introducir / elegir",
+      "choices": "Opciones disponibles",
+      "on": "Activado",
+      "off": "Desactivado",
+      "empty": "Vacío",
+      "action": "Acción; sin valor guardado",
+      "dynamic": "Depende de la tienda / del idioma seleccionado"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "language": "is",
+  "title": "Handbók",
+  "settings": "Stillingar",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Stillingar",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "rules",
+        "title": "Reglur um greiðslu við afhendingu",
+        "fields": [
+          {
+            "name": "carrier",
+            "label": "Flutningsaðili",
+            "type": "select",
+            "default": null,
+            "meaning": "field:carrier",
+            "text": "Veldu flutningsaðilann sem reglan gildir um. Tilvísun hans helst þegar PrestaShop býr til nýja útgáfu flutningsaðilans. Búðu til sérstakar reglur fyrir mismunandi flutningsaðila.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "zone",
+            "label": "Svæði flutningsaðila",
+            "type": "select",
+            "default": null,
+            "meaning": "field:zone",
+            "text": "Veldu landsvæði afhendingarheimilisins. Bæði flutningsaðili og svæði verða að passa; fyrsta virka samsvarandi reglan er notuð.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "type",
+            "label": "Tegund gjalds",
+            "type": "select",
+            "default": "fixed",
+            "meaning": "field:type",
+            "options": [
+              {
+                "value": "fixed",
+                "label": "Föst upphæð",
+                "meaning": "option:type:fixed",
+                "text": "Bættu innslættu gjaldi við.",
+                "text_language": "is"
+              },
+              {
+                "value": "percent",
+                "label": "Prósenta",
+                "meaning": "option:type:percent",
+                "text": "Reiknaðu innslátt hlutfall af gjaldgengum grunni körfunnar; 2 merkir tvö prósent.",
+                "text_language": "is"
+              }
+            ],
+            "text": "Veldu fast gjald eða prósentu. Grunnurinn er heildarupphæð körfunnar eftir afslætti, með skatti, sendingu og gjafapökkun en án póstkröfugjaldsins; vörumörkin reiknast sérstaklega. Nafnverð gjaldsins birtist við greiðslumátann í venjulegu greiðsluferli verslunarinnar. Einn smellur á pöntunarhnappinn sendir undirritaða stöðumynd af vörum, reglum og gjaldi. Þjónninn bætir gjaldavörunni við og yfirfer stöðumyndina aftur. Engin sérstök staðfestingarsíða birtist. Afsláttarmiðar PrestaShop geta einnig lækkað gjaldið; lokaupphæðin má ekki fara yfir undirritaða körfuupphæð eftir afslætti að viðbættu sýndu nafnverði gjaldsins. Skiptar sendingar og hópafslættir á þjónustuvöruna eru enn ekki studdir.",
+            "text_language": "is"
+          },
+          {
+            "name": "fee",
+            "label": "Gjald",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:fee",
+            "text": "Sláðu inn upphæð sem er ekki neikvæð fyrir Föst upphæð eða prósentu frá 0 til 100 fyrir Prósenta. Allt að sex aukastafir eru leyfðir.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "minimum",
+            "label": "Bjóða frá",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:minimum",
+            "text": "Lágmarksheild vara til að bjóða póstkröfu, með skatti og eftir innbyggða vöruafslætti og afsláttarmiða körfu. Sending, gjafapökkun og póstkröfuþjónustuvörur eru undanskilin. Sláðu inn upphæð í sjálfgefnum gjaldmiðli valinnar verslunar. Nákvæmt lágmark er leyft; núll slekkur á jákvæðum neðri mörkum. Dæmi: lágmark 15 EUR og afsláttarvörur að verðmæti 10 EUR bjóða ekki póstkröfu þótt sending hækki heildarpöntun.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "maximum",
+            "label": "Bjóða upp að (0 = ótakmarkað)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:maximum",
+            "text": "Hámarksheild vara til að bjóða póstkröfu á sama grunni og lágmarkið: aðeins afsláttarverð vara með skatti. Nákvæmt hámark er leyft; hærri upphæð felur póstkröfu. Sláðu inn upphæð í sjálfgefnum gjaldmiðli verslunar. Núll merkir ótakmarkað; jákvætt hámark má ekki vera undir lágmarki. Mörk og afsláttarmiðar eru athuguð aftur þegar pöntunin er staðfest.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "free_from",
+            "label": "Gjaldfrjálst frá (0 = óvirkt)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:free_from",
+            "text": "Þegar þessi heildarupphæð körfunnar eftir afslætti, með skatti, sendingu og gjafapökkun en án póstkröfugjaldsins, næst innheimtir samsvarandi regla ekkert póstkröfugjald. Núll gerir gjaldfríu mörkin óvirk, ekki regluna. Mörkin eru aðskilin frá lágmarks- og hámarksupphæð vara. Pöntunin er staðfest með einum smelli í venjulegu greiðsluferli verslunarinnar án aukasíðu einingarinnar. Þjónninn beitir afsláttarmiðum PrestaShop og yfirfer undirritaða stöðumynd af vörum, reglum og gjaldi eftir að gjaldavaran hefur verið sett í körfuna. Afsláttarmiðar geta lækkað gjaldið; lokaupphæðin má ekki fara yfir undirritaða körfuupphæð eftir afslætti að viðbættu sýndu nafnverði gjaldsins.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "currencies[]",
+            "label": "Leyfðir gjaldmiðlar",
+            "type": "multiselect",
+            "default": [],
+            "meaning": "field:currencies[]",
+            "text": "Veldu virka gjaldmiðla sem bjóða má regluna í. Velja verður að minnsta kosti einn; tómt val passar ekki við neinn gjaldmiðil. Fjárhæðarmörk nota áfram sjálfgefinn gjaldmiðil verslunarinnar.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "active",
+            "label": "Virkt",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:active",
+            "text": "Kveikt gerir regluna gjaldgenga. Slökkt varðveitir hana en útilokar úr vali við greiðslu. Athugaðu röð reglna þegar fleiri en ein passa.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "tax_included",
+            "label": "Innslátt gjald inniheldur skatt",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:tax_included",
+            "text": "Kveikt lítur á innslátt gjald sem skattinnifalið. Slökkt lítur á það sem gjald án skatts. Veldu samsvarandi skattaregluflokk og staðfestu endanlegt verð við greiðslu.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "tax_group",
+            "label": "Skattaregluflokkur gjalds",
+            "type": "select",
+            "default": 0,
+            "meaning": "field:tax_group",
+            "text": "Veldu fyrirliggjandi PrestaShop-skattaregluflokk fyrir gjaldið; Enginn skattur notar engan flokk. Skattareglurnar ákvarða skatt gjaldsins, ekki þessi handbók.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "state",
+            "label": "Upphafleg ógreidd pöntunarstaða",
+            "type": "select",
+            "default": null,
+            "meaning": "field:state",
+            "text": "Einingin notar sjálfkrafa stöðuna Póstkröfupöntun fyrir allar slíkar pantanir, einnig með gildandi reglum. Pöntunin er staðfest án þess að vera merkt greidd. Tölvupósttilkynningar eru virkjaðar með kerfissniðmátinu order_conf. Ekki er hægt að velja aðra stöðu hér. Verslanir deila stöðunni; eldri pantanir breytast ekki.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "deleteJooimCod",
+            "label": "Eyða valinni reglu",
+            "type": "action",
+            "default": null,
+            "meaning": "field:deleteJooimCod",
+            "text": "Notaðu eyðingartáknið í valinni línu til að opna staðfestingarglugga. Staðfesting eyðir aðeins þessari reglu varanlega úr valinni verslun. Hætta við eða Escape lætur hana haldast óbreytta. Reglurnar sem eftir eru halda röð sinni. Endurhladdu listann ef honum hefur verið breytt í öðrum vafraflipa.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "@add_rule",
+            "label": "Bæta við nýrri reglu",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@add_rule",
+            "text": "Bæta við nýrri reglu opnar sérstakt, autt reglueyðublað og felur töfluna. Veldu flutningsaðila, svæði, gjaldmiðla, gjald, upphæðarmörk fyrir að bjóða greiðslu við afhendingu, skatt og upphafsstöðu ógreiddrar pöntunar. Reglan er ekki búin til fyrr en vistun tekst. Nýjum reglum er bætt aftast svo eldri reglur sem passa halda forgangi sínum.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "@edit_rule",
+            "label": "Breyta",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@edit_rule",
+            "text": "Notaðu blýantstáknið í reglulínu til að opna útfyllt eyðublað hennar án töflunnar. Vista uppfærir regluna á núverandi stað og býr ekki til afrit. Ef annar stjórnandi breytir listanum skaltu endurhlaða hann áður en þú vistar.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "@back_rules",
+            "label": "Til baka í reglur",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@back_rules",
+            "text": "Til baka í reglur sýnir töfluna aftur án þess að vista opna eyðublaðið. Óvistuðum breytingum er hent.",
+            "text_language": "is",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Aðgerðir",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Vista",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Vista sannreynir opnu regluna, vistar hana fyrir valda verslun og sýnir töfluna aftur. Breytingar á reitum eða rofum vistast ekki sjálfkrafa. Til baka í reglur hendir óvistuðum breytingum.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Athuga uppfærslur",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Athugaðu lýsigögn nýjustu stöðugu GitHub-útgáfunnar. Þetta sækir ekki eða setur upp kóða. Uppsett útgáfa, nýjasta útgáfa og UTC-tími athugunar eru ólík gildi; ótiltækt merkir ekki uppfært. Settu aðeins upp uppsetningar-ZIP útgáfunnar með tilheyrandi SHA256.",
+            "text_language": "is",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Finndu sama flipa og heiti stillingar og í uppsetningareyðublaðinu. Hver færsla útskýrir áhrif, hvað skal slá inn og tiltæka valkosti. Breyttu stillingum einnar verslunar og notaðu síðan Vista-hnapp þess hluta.",
+      "default": "Sjálfgefið",
+      "expected": "Hvað á að slá inn / velja",
+      "choices": "Valkostir",
+      "on": "Kveikt",
+      "off": "Slökkt",
+      "empty": "Tómt",
+      "action": "Aðgerð; ekkert vistað gildi",
+      "dynamic": "Fer eftir verslun / völdu tungumáli"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

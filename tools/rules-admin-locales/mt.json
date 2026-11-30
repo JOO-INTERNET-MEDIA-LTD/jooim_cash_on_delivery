@@ -1,0 +1,19 @@
+{
+  "labels": {
+    "Actions": "Azzjonijiet",
+    "Back to rules": "Lura għar-regoli",
+    "Delete this rule?": "Tħassar din ir-regola?",
+    "This action cannot be undone.": "Din l-azzjoni ma tistax titreġġa’ lura.",
+    "Cancel": "Ikkanċella",
+    "No rules have been created yet.": "Għadhom ma nħolqu ebda regoli.",
+    "Rules are being updated. Please try again.": "Ir-regoli qed jiġu aġġornati. Erġa’ pprova.",
+    "Rule settings changed. Reload the list and try again.": "Is-settings tar-regoli nbidlu. Erġa’ tella’ l-lista u erġa’ pprova."
+  },
+  "messages": {
+    "field:@add_rule": "Żid regola ġdida tiftaħ formola separata u vojta għal regola u taħbi t-tabella. Ikkonfigura t-trasportatur, iż-żona, il-muniti, it-tariffa, il-limiti tal-ammont biex jiġi offrut ħlas mal-kunsinna, it-taxxa u l-istatus inizjali tal-ordni mhux imħallsa. Ir-regola tinħoloq biss meta Issejvja jirnexxi. Regoli ġodda jiżdiedu fl-aħħar, sabiex regoli preċedenti li jaqblu jżommu l-prijorità tagħhom.",
+    "field:@edit_rule": "Uża l-ikona tal-lapes fir-ringiela tar-regola biex tiftaħ il-formola tagħha mimlija mingħajr it-tabella. Issejvja jaġġorna r-regola fil-pożizzjoni attwali tagħha u ma joħloqx kopja. Jekk amministratur ieħor ibiddel il-lista, erġa’ tellagħha qabel ma tissejvja.",
+    "field:@back_rules": "Lura għar-regoli jerġa’ juri t-tabella mingħajr ma jsalva l-formola miftuħa. Bidliet mhux salvati jintremew.",
+    "field:deleteJooimCod": "Uża l-ikona tat-tħassir fir-ringiela magħżula biex tiftaħ djalogu ta’ konferma. Il-konferma tħassar b’mod permanenti dik ir-regola biss mill-ħanut magħżul. Ikkanċella jew Escape iħalliha kif inhi. Ir-regoli li jifdal iżommu l-ordni tagħhom. Erġa’ tella’ l-lista jekk inbidlet f’tab oħra tal-brawżer.",
+    "save": "Issejvja jivvalida r-regola miftuħa, isalvaha għall-ħanut magħżul u jerġa’ juri t-tabella. Il-bdil ta’ oqsma jew swiċċijiet waħdu ma jsalva xejn. Lura għar-regoli jarmi l-bidliet mhux salvati."
+  }
+}
