@@ -5,13 +5,15 @@ Adds a cash-on-delivery payment option with carrier, zone and currency rules. A 
 | | |
 | --- | --- |
 | Module | `jooim_cash_on_delivery` |
-| Source version | `1.2.0` |
+| Source version | `1.00.00` |
 | Target platforms | PrestaShop 8.x and 9.x; staging validation required |
 | Author | JOO INTERNET MEDIA LTD |
 
 ## Features and scope
 
 Carrier reference, delivery zone, cart currency and base-currency total select the first active matching rule. FeeCalculator computes a fixed amount or percentage and the free-fee threshold. Cart-specific prices and checkout snapshots feed native validateOrder. MySQL cart locks serialize updates; pending fee lines are removed when leaving this payment flow.
+
+Guest checkout is supported without forcing account login; cart ownership and signed payment confirmation are still validated.
 
 ## Requirements and compatibility
 
@@ -30,6 +32,14 @@ Do not install GitHub’s automatic **Source code ZIP**. The archive must contai
 ## Configuration and usage
 
 JOOIM_COD_RULES_SHOP_<id> and JOOIM_COD_PRODUCTS_SHOP_<id> are JSON stored globally under explicitly shop-specific names. Rule fields: carrier reference, zone, currencies, active, fixed/percent type, fee, minimum, maximum, free_from, tax_group, tax_included and state. Amounts must be finite, nonnegative and at most 100000000; percent fees cannot exceed 100; maximum cannot be below minimum. Zero maximum/free_from disables that bound. Carrier, zone, state and tax group must exist. Empty rules mean no offered COD method.
+
+### Minimum and maximum order amounts
+
+In **Settings → Cash on delivery rules**, use **Offer from** and **Offer up to (0 = unlimited)**. Both bounds use merchandise after product reductions and native cart coupons, including tax, excluding shipping, gift wrapping and COD service products. Enter amounts in the selected shop default currency; other allowed cart currencies are converted using PrestaShop rates. Both exact bounds are allowed. Zero maximum means unlimited.
+
+For example, a 15 EUR minimum hides COD for 10 EUR of discounted products even if shipping brings the order above 15 EUR. With a 100 EUR maximum, 100 EUR is allowed and 100.01 EUR is hidden. Rules remain isolated by shop.
+
+Percentage and amount coupons now use native PrestaShop calculations. Eligible coupons can also discount the COD service product. COD is submitted directly by the standard checkout order button, with no separate module confirmation page. The nominal fee is disclosed next to the payment method. The module signs the merchandise, rule, coupon and fee authorization, inserts the native service on POST and rechecks the signed state. The final native total cannot exceed the signed discounted cart total plus the disclosed fee; eligible coupons may reduce the fee. A changed or expired coupon requires refreshing checkout before ordering. The percentage fee and **Free from** retain their full discounted cart basis, including shipping and wrapping before COD; they are separate from the offer limits. Split shipments and group reductions on the service product remain unsupported.
 
 ## Languages
 
@@ -56,3 +66,13 @@ See [LICENSE](LICENSE) for the actual terms.
 This free GitHub module is provided without individual technical support. Installation, configuration, production testing, updates and troubleshooting are available to customers of Joobox PrestaShop Cloud or another paid service expressly agreed with JOO INTERNET MEDIA LTD.
 
 [Get Joobox support](https://support.joobox.eu) · [GitHub repository](https://github.com/JOO-INTERNET-MEDIA-LTD/jooim_cash_on_delivery)
+
+### COD rules and service stock
+
+Rules appear in a compact table with carrier, zone, fee, amount limits, currencies and status. Add and Edit open a separate form; Back returns without saving. Delete opens a confirmation dialog; Cancel or Escape leaves the rule unchanged. Rule ordering and current-shop isolation are preserved. Concurrent changes require reloading the list before saving. The Manual explains these actions in all 28 supported languages.
+
+The hidden virtual COD service product is checked before fee preparation. Zero or negative stock is restored to an internal reserve of 1,000,000,000 using native stock APIs in the current shop context; positive stock is retained. The product remains unavailable for public purchase. Version remains **1.00.00**.
+
+### Confirmed COD orders
+
+Installation creates the native Cash on delivery order status (Slovak: Objednávka s dobierkou). All new COD orders use this status, including orders matching existing rules. The status confirms the order (`logable=1`) without marking it paid (`paid=0`), enables customer emails (`send_email=1`) and assigns the system `order_conf` template in every installed language. Same-version file updates recover the status on the next settings/checkout use. Historical orders and other payment states are preserved.

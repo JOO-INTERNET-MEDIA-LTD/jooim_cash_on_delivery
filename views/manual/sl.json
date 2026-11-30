@@ -1,0 +1,239 @@
+{
+  "language": "sl",
+  "title": "Priročnik",
+  "settings": "Nastavitve",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Nastavitve",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "rules",
+        "title": "Pravila za plačilo po povzetju",
+        "fields": [
+          {
+            "name": "carrier",
+            "label": "Dostavljavec",
+            "type": "select",
+            "default": null,
+            "meaning": "field:carrier",
+            "text": "Izberite dostavljavca, za katerega velja pravilo. Njegova referenca se ohrani, ko PrestaShop ustvari novo različico dostavljavca. Ustvarite ločena pravila za različne dostavljavce.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "zone",
+            "label": "Območje dostavljavca",
+            "type": "select",
+            "default": null,
+            "meaning": "field:zone",
+            "text": "Izberite geografsko območje naslova dostave. Ujemati se morata dostavljavec in območje; uporabi se prvo aktivno ujemajoče pravilo.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "type",
+            "label": "Vrsta pristojbine",
+            "type": "select",
+            "default": "fixed",
+            "meaning": "field:type",
+            "options": [
+              {
+                "value": "fixed",
+                "label": "Fiksni znesek",
+                "meaning": "option:type:fixed",
+                "text": "Dodajte vneseno denarno pristojbino.",
+                "text_language": "sl"
+              },
+              {
+                "value": "percent",
+                "label": "Odstotek",
+                "meaning": "option:type:percent",
+                "text": "Izračunajte vneseni odstotek upravičene osnove košarice; 2 pomeni dva odstotka.",
+                "text_language": "sl"
+              }
+            ],
+            "text": "Izberite fiksno nadomestilo ali odstotek. Osnova izračuna je skupni znesek košarice po popustih, z davkom, dostavo in darilnim zavijanjem, brez nadomestila za plačilo po povzetju; razlikuje se od omejitev razpoložljivosti glede na vrednost izdelkov. Nominalno nadomestilo je prikazano ob načinu plačila v blagajni PrestaShop. Glavni gumb pošlje podpisan posnetek izdelkov, pravil in nadomestila; strežnik doda storitveni izdelek nadomestila in preveri, da posnetek ostane nespremenjen. Modul nima ločene potrditvene strani. Kuponi lahko znižajo nadomestilo; končni znesek ne sme preseči podpisanega zneska košarice po popustih in prikazanega nominalnega nadomestila. Razdeljene pošiljke in skupinski popusti za storitveni izdelek niso podprti.",
+            "text_language": "sl"
+          },
+          {
+            "name": "fee",
+            "label": "Pristojbina",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:fee",
+            "text": "Vnesite nenegativen znesek za Fiksni znesek ali odstotek od 0 do 100 za Odstotek. Dovoljenih je do šest decimalnih mest.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "minimum",
+            "label": "Ponudi od zneska",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:minimum",
+            "text": "Najnižji skupni znesek izdelkov za ponudbo povzetja, z davkom in po izvornih popustih na izdelke ter kuponih košarice. Dostava, darilno zavijanje in storitveni izdelki povzetja so izključeni. Vnesite znesek v privzeti valuti izbrane trgovine. Točni minimum je dovoljen; nič izklopi pozitivno spodnjo mejo. Primer: minimum 15 EUR in izdelki po popustih za 10 EUR ne omogočajo povzetja, tudi če dostava zviša skupni znesek naročila.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "maximum",
+            "label": "Ponudi do zneska (0 = neomejeno)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:maximum",
+            "text": "Najvišji skupni znesek izdelkov za ponudbo povzetja, na isti osnovi samo izdelkov po popustih z davkom kot minimum. Točni maksimum je dovoljen; višji znesek skrije povzetje. Vnesite znesek v privzeti valuti trgovine. Nič pomeni neomejeno; pozitivni maksimum ne sme biti pod minimumom. Meje in kuponi se ponovno preverijo ob potrditvi naročila.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "free_from",
+            "label": "Brezplačno od (0 = onemogočeno)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:free_from",
+            "text": "Pri tem skupnem znesku košarice po popustih, z davkom, dostavo in darilnim zavijanjem, brez nadomestila za plačilo po povzetju, ustrezno pravilo ne zaračuna nadomestila. Nič izklopi prag, ne pravila. Prag je ločen od najmanjše in največje vrednosti izdelkov. Kupec potrdi z glavnim gumbom PrestaShop brez ločene strani modula. Strežnik doda nadomestilo in preveri podpisan posnetek izdelkov, pravil in nadomestila; PrestaShop kupone uporabi z lastnim mehanizmom. Končni znesek ne preseže podpisanega zneska košarice po popustih in prikazanega nominalnega nadomestila.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "currencies[]",
+            "label": "Dovoljene valute",
+            "type": "multiselect",
+            "default": [],
+            "meaning": "field:currencies[]",
+            "text": "Izberite aktivne valute, v katerih je mogoče ponuditi pravilo. Izbrana mora biti vsaj ena; prazen izbor se ne ujema z nobeno valuto. Denarni pragovi še vedno uporabljajo privzeto valuto trgovine.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "active",
+            "label": "Aktivno",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:active",
+            "text": "Vključeno omogoči uporabo pravila. Izključeno ga ohrani, a izloči iz izbire pri zaključku nakupa. Preverite vrstni red, kadar se ujema več pravil.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "tax_included",
+            "label": "Vnesena pristojbina vključuje davek",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:tax_included",
+            "text": "Vključeno obravnava vneseno pristojbino kot znesek z davkom. Izključeno kot znesek brez davka. Izberite ustrezno skupino davčnih pravil in preverite končno ceno pri zaključku nakupa.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "tax_group",
+            "label": "Skupina davčnih pravil za pristojbino",
+            "type": "select",
+            "default": 0,
+            "meaning": "field:tax_group",
+            "text": "Izberite obstoječo skupino davčnih pravil PrestaShopa za pristojbino; Brez davka ne uporabi skupine. Davčna pravila določajo davek pristojbine, ne ta priročnik.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "state",
+            "label": "Začetno stanje neplačanega naročila",
+            "type": "select",
+            "default": null,
+            "meaning": "field:state",
+            "text": "Modul samodejno uporablja stanje Naročilo po povzetju za vsa takšna naročila, tudi pri obstoječih pravilih. Naročilo potrdi, ne da bi ga označil kot plačanega. Vključi e-poštna obvestila kupcu s sistemsko predlogo order_conf. Drugega stanja tukaj ni mogoče izbrati. Trgovine uporabljajo skupno stanje; obstoječa naročila se ne spreminjajo.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "deleteJooimCod",
+            "label": "Izbriši izbrano pravilo",
+            "type": "action",
+            "default": null,
+            "meaning": "field:deleteJooimCod",
+            "text": "Z ikono za brisanje v izbrani vrstici odprite potrditveno pogovorno okno. Potrditev trajno odstrani samo to pravilo iz izbrane trgovine; »Prekliči« ali tipka Escape ga pusti nespremenjenega. Preostala pravila ohranijo svoj vrstni red. Seznam znova naložite, če je bil spremenjen v drugem zavihku brskalnika.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "@add_rule",
+            "label": "Dodaj novo pravilo",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@add_rule",
+            "text": "»Dodaj novo pravilo« odpre ločen prazen obrazec pravila in skrije tabelo. Nastavite prevoznika, območje, valute, pristojbino, meje za ponudbo plačila po povzetju, davek in začetni status neplačanega naročila. Pravilo se ustvari šele po uspešnem shranjevanju. Nova pravila se dodajo na konec, zato predhodna pravila, ki ustrezajo pogojem, ohranijo prednost.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "@edit_rule",
+            "label": "Uredi",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@edit_rule",
+            "text": "Z ikono svinčnika v vrstici pravila odprite njegov izpolnjeni obrazec brez tabele. Shranjevanje posodobi pravilo na obstoječem mestu in ne ustvari kopije. Če drug skrbnik spremeni seznam, ga pred shranjevanjem znova naložite.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "@back_rules",
+            "label": "Nazaj na pravila",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@back_rules",
+            "text": "»Nazaj na pravila« vas vrne v tabelo brez shranjevanja odprtega obrazca. Neshranjene spremembe se zavržejo.",
+            "text_language": "sl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operacije",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Shrani",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "»Shrani« preveri odprto pravilo, ga shrani za izbrano trgovino in vas vrne v tabelo. Samo urejanje polj ali stikal ne shrani ničesar. »Nazaj na pravila« zavrže neshranjene spremembe.",
+            "text_language": "sl",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Preverjanje posodobitev",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Preverite metapodatke zadnje stabilne izdaje na GitHubu. Kode ne prenese ali namesti. Nameščena različica, zadnja različica in čas preverjanja UTC so različne vrednosti; nedostopno ne pomeni posodobljeno. Namestite samo namestitveni ZIP izdaje z njegovim SHA256.",
+            "text_language": "sl",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Poiščite isti zavihek in ime nastavitve kot v konfiguracijskem obrazcu. Vsak vnos razloži učinek, kaj vnesti in razpoložljive možnosti. Spremenite nastavitve ene trgovine, nato uporabite gumb Shrani v ustreznem razdelku.",
+      "default": "Privzeta vrednost",
+      "expected": "Kaj vnesti / izbrati",
+      "choices": "Razpoložljive možnosti",
+      "on": "Vklopljeno",
+      "off": "Izklopljeno",
+      "empty": "Prazno",
+      "action": "Dejanje; brez shranjene vrednosti",
+      "dynamic": "Odvisno od trgovine / izbranega jezika"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

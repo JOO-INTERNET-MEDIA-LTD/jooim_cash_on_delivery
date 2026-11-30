@@ -1,0 +1,239 @@
+{
+  "language": "sk",
+  "title": "Manuál",
+  "settings": "Nastavenia",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Nastavenia",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "rules",
+        "title": "Pravidlá dobierky",
+        "fields": [
+          {
+            "name": "carrier",
+            "label": "Dopravca",
+            "type": "select",
+            "default": null,
+            "meaning": "field:carrier",
+            "text": "Vyberte dopravcu, pre ktorého pravidlo platí. Ukladá sa referencia dopravcu, ktorá zostáva aj pri vytvorení novej verzie dopravcu v PrestaShop. Pre iných dopravcov vytvorte samostatné pravidlá.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "zone",
+            "label": "Zóna dopravcu",
+            "type": "select",
+            "default": null,
+            "meaning": "field:zone",
+            "text": "Vyberte geografickú zónu doručovacej adresy. Pravidlo sa vyberie iba pri zhode dopravcu a zóny; použije sa prvé aktívne vyhovujúce pravidlo.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "type",
+            "label": "Typ príplatku",
+            "type": "select",
+            "default": "fixed",
+            "meaning": "field:type",
+            "options": [
+              {
+                "value": "fixed",
+                "label": "Pevná suma",
+                "meaning": "option:type:fixed",
+                "text": "Pripočíta zadanú peňažnú sumu.",
+                "text_language": "sk"
+              },
+              {
+                "value": "percent",
+                "label": "Percento",
+                "meaning": "option:type:percent",
+                "text": "Vypočíta zadané percento zo základu košíka, ktorý spĺňa podmienky; 2 znamená dve percentá.",
+                "text_language": "sk"
+              }
+            ],
+            "text": "Vyberte pevný poplatok alebo percento. Základom je celková suma košíka po zľavách vrátane dane, dopravy a darčekového balenia, bez poplatku za dobierku; limity ponuky sa počítajú samostatne iba z produktov. Nominálny poplatok sa zobrazuje pri platbe dobierkou priamo v pokladni. Objednávku potvrdíte štandardným tlačidlom pokladne bez ďalšej potvrdzovacej stránky modulu. Tlačidlo odošle podpísaný stav produktov, pravidiel a poplatku. Server vloží natívnu položku poplatku a overí, že sa podpísaný stav nezmenil. PrestaShop môže podľa pravidiel kupónu zľavniť aj poplatok; konečná suma nesmie prekročiť podpísanú sumu košíka po zľavách zvýšenú o zobrazený nominálny poplatok. Rozdelené zásielky a skupinové zľavy na servisnú položku nie sú podporované.",
+            "text_language": "sk"
+          },
+          {
+            "name": "fee",
+            "label": "Suma dobierky",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:fee",
+            "text": "Pri pevnej sume zadajte nezápornú sumu, pri percentách hodnotu 0 až 100. Povolených je najviac šesť desatinných miest.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "minimum",
+            "label": "Dobierku ponúkať od sumy",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:minimum",
+            "text": "Minimálna celková cena produktov na ponúknutie dobierky vrátane dane a po pôvodných produktových zľavách a kupónoch košíka. Doprava, darčekové balenie a produkty služby dobierky sa nezapočítavajú. Zadajte sumu v predvolenej mene vybraného obchodu. Presná minimálna suma je povolená; nula vypne kladnú dolnú hranicu. Príklad: pri minime 15 EUR a produktoch po zľavách v hodnote 10 EUR sa dobierka neponúkne, ani keď doprava zvýši celkovú sumu objednávky.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "maximum",
+            "label": "Dobierku ponúkať do sumy (0 = bez obmedzenia)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:maximum",
+            "text": "Maximálna celková cena produktov na ponúknutie dobierky s rovnakým základom ako minimum: iba produkty po zľavách vrátane dane. Presná maximálna suma je povolená; vyššia suma dobierku skryje. Zadajte sumu v predvolenej mene obchodu. Nula znamená bez obmedzenia; kladné maximum nesmie byť nižšie ako minimum. Limity a kupóny sa znova kontrolujú pri potvrdení objednávky.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "free_from",
+            "label": "Dobierka zadarmo od sumy (0 = vypnuté)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:free_from",
+            "text": "Pri tejto celkovej sume košíka po zľavách vrátane dane, dopravy a darčekového balenia, bez poplatku za dobierku, vyhovujúce pravidlo neúčtuje poplatok za dobierku. Nula vypne hranicu oslobodenia od poplatku, nie pravidlo. Táto hranica je oddelená od minimálnej a maximálnej sumy produktov. Objednávku odošlete jediným štandardným tlačidlom pokladne; samostatná potvrdzovacia stránka modulu sa nezobrazuje. Server pred vytvorením objednávky vloží prípadný poplatok, uplatní natívne kupóny a znova overí podpísaný stav a povolenú výslednú sumu.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "currencies[]",
+            "label": "Povolené meny",
+            "type": "multiselect",
+            "default": [],
+            "meaning": "field:currencies[]",
+            "text": "Vyberte aktívne meny, v ktorých sa môže pravidlo ponúkať. Vyberte aspoň jednu menu; prázdny výber nevyhovuje žiadnej mene. Peňažné hranice sa naďalej vyhodnocujú v predvolenej mene obchodu.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "active",
+            "label": "Aktívne",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:active",
+            "text": "Zapnutie povolí použitie pravidla. Vypnutie ho ponechá uložené, ale vylúči z výberu pri objednávke. Ak vyhovuje viac pravidiel, skontrolujte ich poradie.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "tax_included",
+            "label": "Zadaný poplatok je s daňou",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:tax_included",
+            "text": "Zapnuté znamená poplatok zadaný s daňou, vypnuté bez dane. Vyberte príslušnú skupinu daňových pravidiel a overte výslednú cenu v objednávke.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "tax_group",
+            "label": "Daňová skupina poplatku",
+            "type": "select",
+            "default": 0,
+            "meaning": "field:tax_group",
+            "text": "Vyberte existujúcu skupinu daňových pravidiel PrestaShop pre poplatok; Bez dane nepriradí daňovú skupinu. Výslednú daň poplatku určujú daňové pravidlá, nie tento návod.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "state",
+            "label": "Počiatočný stav nezaplatenej objednávky",
+            "type": "select",
+            "default": null,
+            "meaning": "field:state",
+            "text": "Modul automaticky používa stav Objednávka s dobierkou pre každú objednávku na dobierku vrátane existujúcich pravidiel. Objednávku potvrdí, ale neoznačí ju za zaplatenú; zapne e-mailové upozornenie zákazníkovi a priradí systémovú šablónu order_conf. Tu nemožno vybrať iný stav. Rovnaký systémový stav používajú všetky obchody; existujúce objednávky sa nemenia.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "deleteJooimCod",
+            "label": "Odstrániť vybrané pravidlo",
+            "type": "action",
+            "default": null,
+            "meaning": "field:deleteJooimCod",
+            "text": "Ikona vymazania vo vybranom riadku otvorí potvrdzovacie okno. Potvrdenie natrvalo odstráni iba toto pravidlo z vybraného obchodu; Zrušiť alebo kláves Escape ho ponechá bez zmeny. Ostatné pravidlá si zachovajú poradie. Ak sa zoznam zmenil v inej karte prehliadača, obnovte ho.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "@add_rule",
+            "label": "Pridať nové pravidlo",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@add_rule",
+            "text": "Pridať nové pravidlo otvorí samostatný prázdny formulár a skryje tabuľku. Nastavte dopravcu, zónu, meny, poplatok, hranice ponúkania dobierky, daň a počiatočný stav nezaplatenej objednávky. Pravidlo sa vytvorí až po úspešnom uložení. Nové pravidlá sa pridávajú na koniec, takže skoršie vyhovujúce pravidlá si zachovajú prednosť.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "@edit_rule",
+            "label": "Upraviť",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@edit_rule",
+            "text": "Ikona ceruzky v riadku pravidla otvorí jeho predvyplnený formulár bez tabuľky. Uloženie upraví toto pravidlo na jeho pôvodnom mieste; nevytvorí kópiu. Ak iný správca zmení zoznam, pred uložením ho obnovte.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "@back_rules",
+            "label": "Späť na pravidlá",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@back_rules",
+            "text": "Späť na pravidlá vráti zobrazenie tabuľky bez uloženia otvoreného formulára. Neuložené zmeny sa zahodia.",
+            "text_language": "sk",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operácie",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Uložiť",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Uložiť overí otvorené pravidlo, uloží ho pre vybraný obchod a vráti zobrazenie tabuľky. Samotná úprava polí alebo prepínačov nič neuloží. Späť na pravidlá zahodí neuložené zmeny.",
+            "text_language": "sk",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Kontrola aktualizácií",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Skontroluje údaje najnovšieho stabilného vydania na GitHube. Kód nesťahuje ani neinštaluje. Nainštalovaná verzia, najnovšia verzia a čas kontroly UTC sú odlišné údaje; nedostupné neznamená aktuálne. Inštalujte iba inštalačný ZIP vydania s jeho SHA256.",
+            "text_language": "sk",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Nájdite rovnaký tab a názov voľby ako vo formulári nastavení. Pri každej voľbe je vysvetlený účinok, čo zadať a význam dostupných možností. Vyberte konkrétny obchod a zmeny potvrďte tlačidlom Uložiť v danej časti.",
+      "default": "Predvolené nastavenie",
+      "expected": "Čo zadať alebo zvoliť",
+      "choices": "Dostupné možnosti",
+      "on": "Zapnuté",
+      "off": "Vypnuté",
+      "empty": "Prázdne",
+      "action": "Akcia; neukladá vlastnú hodnotu",
+      "dynamic": "Podľa obchodu / vybraného jazyka"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "language": "pt",
+  "title": "Manual",
+  "settings": "Definições",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Definições",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "rules",
+        "title": "Regras de pagamento contra reembolso",
+        "fields": [
+          {
+            "name": "carrier",
+            "label": "Transportadora",
+            "type": "select",
+            "default": null,
+            "meaning": "field:carrier",
+            "text": "Escolha a transportadora à qual esta regra se aplica. A referência da transportadora é mantida quando o PrestaShop cria uma nova versão da transportadora. Crie regras separadas para transportadoras diferentes.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "zone",
+            "label": "Zona da transportadora",
+            "type": "select",
+            "default": null,
+            "meaning": "field:zone",
+            "text": "Escolha a zona geográfica da morada de entrega. Apenas uma transportadora e zona correspondentes podem selecionar esta regra; prevalece a primeira regra ativa correspondente.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "type",
+            "label": "Tipo de taxa",
+            "type": "select",
+            "default": "fixed",
+            "meaning": "field:type",
+            "options": [
+              {
+                "value": "fixed",
+                "label": "Montante fixo",
+                "meaning": "option:type:fixed",
+                "text": "Adicione a taxa monetária introduzida.",
+                "text_language": "pt"
+              },
+              {
+                "value": "percent",
+                "label": "Percentagem",
+                "meaning": "option:type:percent",
+                "text": "Calcule a percentagem introduzida da base elegível do carrinho; 2 significa dois por cento.",
+                "text_language": "pt"
+              }
+            ],
+            "text": "Escolha uma taxa fixa ou uma percentagem. A base é o total do carrinho após descontos, incluindo impostos, envio e embrulho para presente, sem a taxa de pagamento à cobrança; os limites de disponibilidade são calculados separadamente apenas sobre os produtos. A taxa nominal é apresentada junto ao método de pagamento à cobrança no checkout. A encomenda é confirmada com o botão habitual da loja, sem outra página de confirmação do módulo. O botão envia o estado assinado dos produtos, das regras e da taxa. O servidor insere a linha nativa da taxa e verifica se o estado assinado permanece inalterado. O PrestaShop pode também descontar a taxa de acordo com as regras do vale; o total final não pode ultrapassar o total assinado do carrinho após descontos acrescido da taxa nominal apresentada. Não são suportados envios divididos nem descontos de grupo sobre a linha de serviço.",
+            "text_language": "pt"
+          },
+          {
+            "name": "fee",
+            "label": "Taxa",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:fee",
+            "text": "Introduza um valor não negativo para Valor fixo ou uma percentagem de 0 a 100 para Percentagem. São aceites até seis casas decimais.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "minimum",
+            "label": "Disponibilizar a partir de",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:minimum",
+            "text": "Total mínimo de produtos para oferecer pagamento à cobrança, incluindo impostos e após descontos nativos de produto e cupões do carrinho. Envio, embrulho de presente e produtos do serviço de pagamento à cobrança são excluídos. Introduza o montante na moeda predefinida da loja selecionada. O mínimo exato é permitido; zero desativa um limite inferior positivo. Exemplo: um mínimo de 15 EUR e produtos descontados no valor de 10 EUR não disponibilizam pagamento à cobrança, mesmo que o envio aumente o total da encomenda.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "maximum",
+            "label": "Disponibilizar até (0 = sem limite)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:maximum",
+            "text": "Total máximo de produtos para oferecer pagamento à cobrança, com a mesma base do mínimo: apenas produtos com descontos e impostos. O máximo exato é permitido; um montante superior oculta o pagamento à cobrança. Introduza o montante na moeda predefinida da loja. Zero significa ilimitado; um máximo positivo não pode ser inferior ao mínimo. Os limites e cupões são novamente verificados na confirmação da encomenda.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "free_from",
+            "label": "Grátis a partir de (0 = desativado)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:free_from",
+            "text": "Ao atingir este total do carrinho após descontos, incluindo impostos, envio e embrulho para presente, sem a taxa de pagamento à cobrança, a regra correspondente não cobra essa taxa. Zero desativa o limite de isenção da taxa, não a regra. Este limite é independente dos valores mínimo e máximo dos produtos. A encomenda é enviada com um único botão habitual do checkout; não é apresentada uma página de confirmação separada do módulo. Antes de criar a encomenda, o servidor insere a eventual taxa, aplica os vales nativos e volta a verificar o estado assinado e o total final autorizado.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "currencies[]",
+            "label": "Moedas permitidas",
+            "type": "multiselect",
+            "default": [],
+            "meaning": "field:currencies[]",
+            "text": "Selecione as moedas ativas nas quais esta regra pode ser disponibilizada. Tem de selecionar pelo menos uma moeda; uma seleção vazia não corresponde a nenhuma moeda. Os limiares monetários continuam a utilizar a moeda predefinida da loja.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "active",
+            "label": "Ativo",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:active",
+            "text": "Ativado torna esta regra elegível. Desativado preserva a regra, mas exclui-a da correspondência na finalização da compra. Verifique a ordem das regras quando várias corresponderem.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "tax_included",
+            "label": "A taxa introduzida inclui impostos",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:tax_included",
+            "text": "Ativado considera a taxa introduzida com impostos incluídos. Desativado considera-a sem impostos. Escolha o grupo de regras fiscais correspondente e verifique o preço resultante na finalização da compra.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "tax_group",
+            "label": "Grupo de regras fiscais da taxa",
+            "type": "select",
+            "default": 0,
+            "meaning": "field:tax_group",
+            "text": "Selecione o grupo de regras fiscais existente no PrestaShop para a taxa; Sem imposto não aplica qualquer grupo fiscal. As regras fiscais determinam o imposto resultante da taxa, não este manual.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "state",
+            "label": "Estado inicial da encomenda não paga",
+            "type": "select",
+            "default": null,
+            "meaning": "field:state",
+            "text": "O módulo usa automaticamente o estado Encomenda à cobrança em todas as encomendas à cobrança, incluindo regras existentes. Confirma a encomenda sem a marcar como paga, ativa notificações ao cliente e atribui o modelo do sistema order_conf. Não é possível escolher outro estado aqui. As lojas partilham este estado; as encomendas existentes não mudam.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "deleteJooimCod",
+            "label": "Eliminar a regra selecionada",
+            "type": "action",
+            "default": null,
+            "meaning": "field:deleteJooimCod",
+            "text": "O ícone de eliminação na linha selecionada abre uma janela de confirmação. A confirmação elimina definitivamente apenas essa regra da loja selecionada; Cancelar ou a tecla Escape mantém-na inalterada. As restantes regras conservam a ordem. Atualize a lista se tiver sido alterada noutro separador do navegador.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "@add_rule",
+            "label": "Adicionar nova regra",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@add_rule",
+            "text": "Adicionar nova regra abre um formulário vazio separado e oculta a tabela. Configure a transportadora, a zona, as moedas, a taxa, os limites de disponibilidade do pagamento contra reembolso, o imposto e o estado inicial da encomenda não paga. A regra só é criada após ser guardada com êxito. As novas regras são acrescentadas no fim, pelo que as regras anteriores correspondentes mantêm a prioridade.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "@edit_rule",
+            "label": "Editar",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@edit_rule",
+            "text": "O ícone de lápis na linha de uma regra abre o respetivo formulário preenchido sem a tabela. Guardar atualiza essa regra na posição existente e não cria uma cópia. Se outro administrador alterar a lista, atualize-a antes de guardar.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "@back_rules",
+            "label": "Voltar às regras",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@back_rules",
+            "text": "Voltar às regras mostra novamente a tabela sem guardar o formulário aberto. As alterações não guardadas são descartadas.",
+            "text_language": "pt",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operações",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Guardar",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Guardar valida a regra aberta, guarda-a para a loja selecionada e mostra novamente a tabela. Alterar apenas campos ou interruptores não guarda nada. Voltar às regras descarta as alterações não guardadas.",
+            "text_language": "pt",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Verificação de atualizações",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Consulte os metadados da versão estável mais recente no GitHub. Não transfere nem instala código. A versão instalada, a versão mais recente e a hora UTC da verificação são valores distintos; indisponível não significa atualizado. Instale apenas o ZIP de instalação da versão com o respetivo SHA256.",
+            "text_language": "pt",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Procure o mesmo separador e nome de definição que aparecem no formulário de configuração. Cada entrada explica o efeito, o que introduzir e as opções disponíveis. Altere as definições de uma loja e utilize depois o botão Guardar dessa secção.",
+      "default": "Valor predefinido",
+      "expected": "O que introduzir / escolher",
+      "choices": "Opções disponíveis",
+      "on": "Ativado",
+      "off": "Desativado",
+      "empty": "Vazio",
+      "action": "Ação; sem valor guardado",
+      "dynamic": "Depende da loja / do idioma selecionado"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

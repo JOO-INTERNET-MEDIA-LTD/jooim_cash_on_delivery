@@ -7,7 +7,7 @@ import re
 root = Path(__file__).resolve().parent.parent
 catalogue = json.loads((root / 'tools/translations.json').read_text())
 contexts = {}
-for path in [root / 'jooim_cash_on_delivery.php', root / 'classes/JooboxMarketing.php']:
+for path in [root / 'jooim_cash_on_delivery.php', root / 'classes/JooboxMarketing.php', root / 'classes/RulesAdmin.php']:
     for text in re.findall(r"(?:\$this->l|JooimCodLanguageCatalog::message)\('([^']*)'", path.read_text()):
         contexts.setdefault(text, set()).add('jooim_cash_on_delivery')
 for path in (root / 'views').rglob('*.tpl'):

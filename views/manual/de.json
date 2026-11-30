@@ -1,0 +1,239 @@
+{
+  "language": "de",
+  "title": "Handbuch",
+  "settings": "Einstellungen",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Einstellungen",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "rules",
+        "title": "Nachnahmeregeln",
+        "fields": [
+          {
+            "name": "carrier",
+            "label": "Versanddienstleister",
+            "type": "select",
+            "default": null,
+            "meaning": "field:carrier",
+            "text": "Wählen Sie den Versanddienstleister, für den diese Regel gilt. Die Dienstleisterreferenz bleibt erhalten, wenn PrestaShop eine neue Dienstleisterversion erstellt. Legen Sie für unterschiedliche Dienstleister getrennte Regeln an.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "zone",
+            "label": "Versandzone",
+            "type": "select",
+            "default": null,
+            "meaning": "field:zone",
+            "text": "Wählen Sie die geografische Zone der Lieferadresse. Nur ein passender Dienstleister und eine passende Zone können diese Regel auswählen; die erste aktive passende Regel gilt.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "type",
+            "label": "Gebührentyp",
+            "type": "select",
+            "default": "fixed",
+            "meaning": "field:type",
+            "options": [
+              {
+                "value": "fixed",
+                "label": "Fester Betrag",
+                "meaning": "option:type:fixed",
+                "text": "Addieren Sie den eingegebenen Geldbetrag als Gebühr.",
+                "text_language": "de"
+              },
+              {
+                "value": "percent",
+                "label": "Prozentsatz",
+                "meaning": "option:type:percent",
+                "text": "Berechnen Sie den eingegebenen Prozentsatz der zulässigen Warenkorbgrundlage; 2 bedeutet zwei Prozent.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Wählen Sie eine feste Gebühr oder einen Prozentsatz. Grundlage ist der gesamte rabattierte Warenkorbbetrag einschließlich Steuern, Versand und Geschenkverpackung, ohne Nachnahmegebühr; die Angebotsgrenzen beziehen sich separat nur auf die Produkte. Die nominelle Gebühr wird direkt im Checkout bei der Zahlungsart Nachnahme angezeigt. Die Bestellung wird mit der regulären Checkout-Schaltfläche bestätigt, ohne zusätzliche Bestätigungsseite des Moduls. Dabei wird der signierte Stand von Produkten, Regeln und Gebühr übermittelt. Der Server fügt die native Gebührenposition ein und prüft, dass der signierte Stand unverändert ist. PrestaShop kann die Gebühr gemäß den Gutscheinregeln ebenfalls rabattieren; der Endbetrag darf den signierten rabattierten Warenkorbbetrag zuzüglich der angezeigten nominellen Gebühr nicht überschreiten. Geteilte Sendungen und Gruppenrabatte auf die Serviceposition werden nicht unterstützt.",
+            "text_language": "de"
+          },
+          {
+            "name": "fee",
+            "label": "Gebühr",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:fee",
+            "text": "Geben Sie für Festbetrag einen nicht negativen Betrag oder für Prozentsatz einen Wert von 0 bis 100 ein. Bis zu sechs Nachkommastellen sind zulässig.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "minimum",
+            "label": "Anbieten ab",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:minimum",
+            "text": "Mindestproduktwert für das Anbieten von Nachnahme, einschließlich Steuern und nach nativen Produktrabatten und Warenkorbgutscheinen. Versand, Geschenkverpackung und Nachnahme-Serviceprodukte sind ausgeschlossen. Geben Sie den Betrag in der Standardwährung des ausgewählten Shops ein. Der genaue Mindestbetrag ist zulässig; null deaktiviert eine positive Untergrenze. Beispiel: Bei mindestens 15 EUR und rabattierten Produkten im Wert von 10 EUR wird Nachnahme nicht angeboten, auch wenn Versand den Bestellwert erhöht.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "maximum",
+            "label": "Anbieten bis (0 = unbegrenzt)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:maximum",
+            "text": "Höchstproduktwert für das Anbieten von Nachnahme auf derselben rabattierten, steuerhaltigen Produktbasis wie das Minimum. Der genaue Höchstbetrag ist zulässig; ein höherer Betrag blendet Nachnahme aus. Geben Sie den Betrag in der Standardwährung des Shops ein. Null bedeutet unbegrenzt; ein positives Maximum darf nicht unter dem Minimum liegen. Grenzen und Gutscheine werden bei der Bestellbestätigung erneut geprüft.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "free_from",
+            "label": "Kostenlos ab (0 = deaktiviert)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:free_from",
+            "text": "Ab diesem gesamten rabattierten Warenkorbbetrag einschließlich Steuern, Versand und Geschenkverpackung, ohne Nachnahmegebühr, berechnet die passende Regel keine Nachnahmegebühr. Null deaktiviert die Gebührenfreigrenze, nicht die Regel. Diese Grenze ist von den Mindest- und Höchstbeträgen der Produkte getrennt. Die Bestellung wird mit einer einzigen regulären Checkout-Schaltfläche abgesendet; eine separate Bestätigungsseite des Moduls entfällt. Vor der Bestellerstellung fügt der Server gegebenenfalls die Gebühr ein, wendet native Gutscheine an und prüft erneut den signierten Stand und den zulässigen Endbetrag.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "currencies[]",
+            "label": "Erlaubte Währungen",
+            "type": "multiselect",
+            "default": [],
+            "meaning": "field:currencies[]",
+            "text": "Wählen Sie die aktiven Währungen, in denen diese Regel angeboten werden darf. Mindestens eine Währung muss ausgewählt sein; eine leere Auswahl passt zu keiner Währung. Geldbetragsgrenzen verwenden weiterhin die Standardwährung des Shops.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "active",
+            "label": "Aktiv",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:active",
+            "text": "Ein macht diese Regel anwendbar. Aus erhält die Regel, schließt sie aber von der Zuordnung im Bestellvorgang aus. Prüfen Sie die Reihenfolge, wenn mehrere Regeln passen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "tax_included",
+            "label": "Eingegebene Gebühr enthält Steuern",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:tax_included",
+            "text": "Ein behandelt die eingegebene Gebühr einschließlich Steuer. Aus behandelt sie ohne Steuer. Wählen Sie die passende Steuerregelgruppe und prüfen Sie den resultierenden Preis im Bestellvorgang.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "tax_group",
+            "label": "Steuerregelgruppe der Gebühr",
+            "type": "select",
+            "default": 0,
+            "meaning": "field:tax_group",
+            "text": "Wählen Sie die vorhandene PrestaShop-Steuerregelgruppe für die Gebühr; Keine Steuer wendet keine Steuergruppe an. Die Steuerregeln bestimmen die resultierende Gebührensteuer, nicht dieses Handbuch.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "state",
+            "label": "Anfangsstatus der unbezahlten Bestellung",
+            "type": "select",
+            "default": null,
+            "meaning": "field:state",
+            "text": "Das Modul verwendet für jede Nachnahmebestellung automatisch den Status Nachnahmebestellung, auch bei bestehenden Regeln. Die Bestellung wird bestätigt, bleibt aber unbezahlt. Kundenbenachrichtigungen per E-Mail sind aktiviert und verwenden die Systemvorlage order_conf. Hier ist kein anderer Status wählbar. Shops teilen denselben Status; bestehende Bestellungen bleiben unverändert.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "deleteJooimCod",
+            "label": "Ausgewählte Regel löschen",
+            "type": "action",
+            "default": null,
+            "meaning": "field:deleteJooimCod",
+            "text": "Das Löschsymbol in der ausgewählten Zeile öffnet einen Bestätigungsdialog. Die Bestätigung entfernt nur diese Regel dauerhaft aus dem ausgewählten Shop; Abbrechen oder die Escape-Taste lässt sie unverändert. Die übrigen Regeln behalten ihre Reihenfolge. Laden Sie die Liste neu, falls sie in einem anderen Browser-Tab geändert wurde.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "@add_rule",
+            "label": "Neue Regel hinzufügen",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@add_rule",
+            "text": "Neue Regel hinzufügen öffnet ein separates leeres Formular und blendet die Tabelle aus. Legen Sie Versanddienstleister, Zone, Währungen, Gebühr, Betragsgrenzen für die Nachnahme, Steuer und anfänglichen Status der unbezahlten Bestellung fest. Die Regel wird erst nach erfolgreichem Speichern angelegt. Neue Regeln werden am Ende angefügt; frühere passende Regeln behalten daher ihren Vorrang.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "@edit_rule",
+            "label": "Bearbeiten",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@edit_rule",
+            "text": "Das Stiftsymbol in einer Regelzeile öffnet das vorausgefüllte Formular ohne Tabelle. Speichern aktualisiert diese Regel an ihrer bisherigen Position und erstellt keine Kopie. Wenn ein anderer Administrator die Liste ändert, laden Sie sie vor dem Speichern neu.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "@back_rules",
+            "label": "Zurück zu den Regeln",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@back_rules",
+            "text": "Zurück zu den Regeln zeigt wieder die Tabelle, ohne das geöffnete Formular zu speichern. Nicht gespeicherte Änderungen werden verworfen.",
+            "text_language": "de",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operationen",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Speichern",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Speichern prüft die geöffnete Regel, speichert sie für den ausgewählten Shop und zeigt wieder die Tabelle. Das Ändern von Feldern oder Schaltern allein speichert nichts. Zurück zu den Regeln verwirft nicht gespeicherte Änderungen.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Aktualisierungsprüfung",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Prüfen Sie die Metadaten der neuesten stabilen GitHub-Veröffentlichung. Dabei wird kein Code heruntergeladen oder installiert. Installierte Version, neueste Version und UTC-Prüfzeit sind unterschiedliche Werte; nicht verfügbar bedeutet nicht aktuell. Installieren Sie nur das Installations-ZIP der Veröffentlichung mit seiner SHA256-Prüfsumme.",
+            "text_language": "de",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Suchen Sie dieselbe Registerkarte und denselben Einstellungsnamen wie im Konfigurationsformular. Jeder Eintrag erklärt die Wirkung, die Eingabe und die verfügbaren Optionen. Ändern Sie die Einstellungen für einen Shop und verwenden Sie anschließend die Schaltfläche Speichern des jeweiligen Abschnitts.",
+      "default": "Standardwert",
+      "expected": "Was eingeben / auswählen",
+      "choices": "Verfügbare Optionen",
+      "on": "Ein",
+      "off": "Aus",
+      "empty": "Leer",
+      "action": "Aktion; kein gespeicherter Wert",
+      "dynamic": "Abhängig vom Shop / der gewählten Sprache"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

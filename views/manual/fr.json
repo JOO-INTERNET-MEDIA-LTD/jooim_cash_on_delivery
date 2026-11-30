@@ -1,0 +1,239 @@
+{
+  "language": "fr",
+  "title": "Manuel",
+  "settings": "Paramètres",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Paramètres",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "rules",
+        "title": "Règles du paiement à la livraison",
+        "fields": [
+          {
+            "name": "carrier",
+            "label": "Transporteur",
+            "type": "select",
+            "default": null,
+            "meaning": "field:carrier",
+            "text": "Choisissez le transporteur auquel cette règle s’applique. Sa référence est conservée lorsque PrestaShop crée une nouvelle version du transporteur. Créez des règles distinctes pour les différents transporteurs.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "zone",
+            "label": "Zone du transporteur",
+            "type": "select",
+            "default": null,
+            "meaning": "field:zone",
+            "text": "Choisissez la zone géographique de l’adresse de livraison. Le transporteur et la zone doivent tous deux correspondre ; la première règle active correspondante est retenue.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "type",
+            "label": "Type de frais",
+            "type": "select",
+            "default": "fixed",
+            "meaning": "field:type",
+            "options": [
+              {
+                "value": "fixed",
+                "label": "Montant fixe",
+                "meaning": "option:type:fixed",
+                "text": "Ajoutez le montant des frais saisi.",
+                "text_language": "fr"
+              },
+              {
+                "value": "percent",
+                "label": "Pourcentage",
+                "meaning": "option:type:percent",
+                "text": "Calculez le pourcentage saisi de la base admissible du panier ; 2 signifie deux pour cent.",
+                "text_language": "fr"
+              }
+            ],
+            "text": "Choisissez des frais fixes ou un pourcentage. La base est le montant total du panier après remises, taxes, livraison et emballage cadeau compris, hors frais de contre-remboursement ; les seuils de disponibilité concernent séparément les produits seuls. Les frais nominaux sont affichés directement à côté du paiement contre remboursement dans la commande. La commande est confirmée avec le bouton habituel de la boutique, sans page de confirmation supplémentaire du module. Ce bouton transmet un état signé des produits, des règles et des frais. Le serveur ajoute la ligne native de frais et vérifie que cet état signé est inchangé. PrestaShop peut également réduire les frais selon les règles des bons de réduction ; le total final ne peut pas dépasser le montant signé du panier après remises augmenté des frais nominaux affichés. Les envois fractionnés et les remises de groupe sur la ligne de service ne sont pas pris en charge.",
+            "text_language": "fr"
+          },
+          {
+            "name": "fee",
+            "label": "Montant des frais",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:fee",
+            "text": "Saisissez un montant positif ou nul pour Montant fixe, ou un pourcentage de 0 à 100 pour Pourcentage. Jusqu’à six décimales sont acceptées.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "minimum",
+            "label": "Proposer à partir de",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:minimum",
+            "text": "Total minimal des produits pour proposer le contre remboursement, taxes comprises et après remises produit natives et coupons de panier. La livraison, l’emballage cadeau et les produits de service de contre remboursement sont exclus. Saisissez le montant dans la devise par défaut de la boutique sélectionnée. Le minimum exact est accepté ; zéro désactive une limite inférieure positive. Exemple : avec un minimum de 15 EUR et des produits remisés valant 10 EUR, le contre remboursement n’est pas proposé même si la livraison augmente le total de commande.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "maximum",
+            "label": "Proposer jusqu’à (0 = illimité)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:maximum",
+            "text": "Total maximal des produits pour proposer le contre remboursement, sur la même base de produits seuls remisés et taxes comprises que le minimum. Le maximum exact est accepté ; un montant supérieur masque le contre remboursement. Saisissez le montant dans la devise par défaut de la boutique. Zéro signifie illimité ; un maximum positif ne doit pas être inférieur au minimum. Les limites et coupons sont revérifiés à la confirmation de commande.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "free_from",
+            "label": "Gratuit à partir de (0 = désactivé)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:free_from",
+            "text": "À ce montant total du panier après remises, taxes, livraison et emballage cadeau compris, hors frais de contre-remboursement, la règle correspondante ne facture aucun frais de contre-remboursement. Zéro désactive le seuil de gratuité, pas la règle. Ce seuil est distinct des montants minimum et maximum des produits. La commande est envoyée avec le seul bouton habituel de validation ; aucune page de confirmation séparée du module ne s’affiche. Avant de créer la commande, le serveur ajoute les frais éventuels, applique les bons de réduction natifs et vérifie à nouveau l’état signé ainsi que le montant final autorisé.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "currencies[]",
+            "label": "Devises autorisées",
+            "type": "multiselect",
+            "default": [],
+            "meaning": "field:currencies[]",
+            "text": "Sélectionnez les devises actives dans lesquelles cette règle peut être proposée. Au moins une devise doit être sélectionnée ; une sélection vide ne correspond à aucune devise. Les seuils monétaires utilisent toujours la devise par défaut de la boutique.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "active",
+            "label": "Actif",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:active",
+            "text": "Activé rend cette règle admissible. Désactivé la conserve mais l’exclut de la sélection lors de la commande. Vérifiez l’ordre des règles lorsque plusieurs correspondent.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "tax_included",
+            "label": "Les frais saisis incluent les taxes",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:tax_included",
+            "text": "Activé considère les frais saisis comme TTC. Désactivé les considère comme HT. Choisissez le groupe de règles de taxes correspondant et vérifiez le prix obtenu lors de la commande.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "tax_group",
+            "label": "Groupe de règles fiscales des frais",
+            "type": "select",
+            "default": 0,
+            "meaning": "field:tax_group",
+            "text": "Sélectionnez le groupe de règles de taxes PrestaShop existant pour les frais ; Aucune taxe n’applique aucun groupe. Les règles fiscales déterminent la taxe résultante sur les frais, pas ce manuel.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "state",
+            "label": "Statut initial de la commande non payée",
+            "type": "select",
+            "default": null,
+            "meaning": "field:state",
+            "text": "Le module utilise automatiquement le statut Commande contre remboursement pour chaque commande concernée, y compris les règles existantes. La commande est confirmée sans être marquée payée. Les notifications au client sont activées avec le modèle système order_conf. Aucun autre statut ne peut être choisi ici. Ce statut est partagé entre boutiques ; les commandes existantes restent inchangées.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "deleteJooimCod",
+            "label": "Supprimer la règle sélectionnée",
+            "type": "action",
+            "default": null,
+            "meaning": "field:deleteJooimCod",
+            "text": "L’icône de suppression de la ligne sélectionnée ouvre une boîte de confirmation. La confirmation supprime définitivement cette seule règle de la boutique sélectionnée ; Annuler ou la touche Échap la laisse inchangée. Les autres règles conservent leur ordre. Actualisez la liste si elle a changé dans un autre onglet du navigateur.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "@add_rule",
+            "label": "Ajouter une règle",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@add_rule",
+            "text": "Ajouter une règle ouvre un formulaire vide distinct et masque le tableau. Configurez le transporteur, la zone, les devises, les frais, les limites de disponibilité du paiement à la livraison, la taxe et le statut initial de commande non payée. La règle n’est créée qu’après un enregistrement réussi. Les nouvelles règles sont ajoutées à la fin ; les règles correspondantes précédentes conservent donc leur priorité.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "@edit_rule",
+            "label": "Modifier",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@edit_rule",
+            "text": "L’icône crayon dans la ligne d’une règle ouvre son formulaire prérempli sans le tableau. Enregistrer met cette règle à jour à sa position actuelle, sans créer de copie. Si un autre administrateur modifie la liste, actualisez-la avant d’enregistrer.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "@back_rules",
+            "label": "Retour aux règles",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@back_rules",
+            "text": "Retour aux règles affiche à nouveau le tableau sans enregistrer le formulaire ouvert. Les modifications non enregistrées sont abandonnées.",
+            "text_language": "fr",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Opérations",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Enregistrer",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Enregistrer vérifie la règle ouverte, l’enregistre pour la boutique sélectionnée et affiche à nouveau le tableau. Modifier uniquement des champs ou des interrupteurs n’enregistre rien. Retour aux règles abandonne les modifications non enregistrées.",
+            "text_language": "fr",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Vérification des mises à jour",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Vérifiez les métadonnées de la dernière version stable sur GitHub. Aucun code n’est téléchargé ni installé. La version installée, la dernière version et l’heure de vérification UTC sont des valeurs différentes ; indisponible ne signifie pas à jour. Installez uniquement le ZIP d’installation de la version, accompagné de son SHA256.",
+            "text_language": "fr",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Retrouvez le même onglet et le même nom de réglage que dans le formulaire de configuration. Chaque entrée explique son effet, la valeur à saisir et les choix disponibles. Modifiez les réglages d’une boutique, puis utilisez le bouton Enregistrer de la section concernée.",
+      "default": "Valeur par défaut",
+      "expected": "Que saisir / choisir",
+      "choices": "Choix disponibles",
+      "on": "Activé",
+      "off": "Désactivé",
+      "empty": "Vide",
+      "action": "Action ; aucune valeur enregistrée",
+      "dynamic": "Selon la boutique / la langue sélectionnée"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

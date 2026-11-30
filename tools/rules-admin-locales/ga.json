@@ -1,0 +1,19 @@
+{
+  "labels": {
+    "Actions": "Gníomhartha",
+    "Back to rules": "Ar ais chuig na rialacha",
+    "Delete this rule?": "Scrios an riail seo?",
+    "This action cannot be undone.": "Ní féidir an gníomh seo a chealú.",
+    "Cancel": "Cealaigh",
+    "No rules have been created yet.": "Níor cruthaíodh aon rialacha fós.",
+    "Rules are being updated. Please try again.": "Tá na rialacha á nuashonrú. Bain triail eile as.",
+    "Rule settings changed. Reload the list and try again.": "Athraíodh socruithe na rialacha. Athlódáil an liosta agus bain triail eile as."
+  },
+  "messages": {
+    "field:@add_rule": "Osclaíonn Cuir riail nua leis foirm rialach ar leith atá folamh agus folaíonn sé an tábla. Socraigh an t-iompróir, an crios, na hairgeadraí, an táille, na teorainneacha suime chun íocaíocht ar sheachadadh a thairiscint, an cháin agus stádas tosaigh an ordaithe neamhíoctha. Ní chruthaítear riail go dtí go n-éiríonn le Sábháil. Cuirtear rialacha nua ag deireadh an liosta, mar sin coinníonn rialacha comhoiriúnacha níos luaithe a dtosaíocht.",
+    "field:@edit_rule": "Úsáid an deilbhín pinn luaidhe i ró rialach chun a foirm líonta a oscailt gan an tábla. Nuashonraíonn Sábháil an riail ina suíomh reatha; ní chruthaíonn sé cóip. Má athraíonn riarthóir eile an liosta, athlódáil é sula sábhálann tú.",
+    "field:@back_rules": "Tugann Ar ais chuig na rialacha ar ais chuig an tábla tú gan an fhoirm oscailte a shábháil. Caitear athruithe nár sábháladh i leataobh.",
+    "field:deleteJooimCod": "Úsáid an deilbhín scriosta sa ró roghnaithe chun dialóg deimhnithe a oscailt. Má dheimhníonn tú, scriostar an riail sin amháin go buan ón siopa roghnaithe. Fágann Cealaigh nó Escape í gan athrú. Coinníonn na rialacha eile a n-ord. Athlódáil an liosta má athraíodh é i gcluaisín brabhsálaí eile.",
+    "save": "Déanann Sábháil an riail oscailte a bhailíochtú, sábhálann sé í don siopa roghnaithe agus tugann sé ar ais chuig an tábla tú. Ní shábhálann eagarthóireacht réimsí nó lasca amháin rud ar bith. Caitheann Ar ais chuig na rialacha athruithe nár sábháladh i leataobh."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "labels": {
+    "Actions": "Azioni",
+    "Back to rules": "Torna alle regole",
+    "Delete this rule?": "Eliminare questa regola?",
+    "This action cannot be undone.": "Questa azione non può essere annullata.",
+    "Cancel": "Annulla",
+    "No rules have been created yet.": "Non è ancora stata creata alcuna regola.",
+    "Rules are being updated. Please try again.": "Le regole sono in fase di aggiornamento. Riprova.",
+    "Rule settings changed. Reload the list and try again.": "Le impostazioni delle regole sono cambiate. Ricarica l’elenco e riprova."
+  },
+  "messages": {
+    "field:@add_rule": "Aggiungi nuova regola apre un modulo vuoto separato e nasconde la tabella. Configura il corriere, la zona, le valute, il supplemento, i limiti di disponibilità del contrassegno, l’imposta e lo stato iniziale dell’ordine non pagato. La regola viene creata solo dopo un salvataggio riuscito. Le nuove regole vengono aggiunte in fondo, quindi quelle precedenti corrispondenti mantengono la priorità.",
+    "field:@edit_rule": "L’icona della matita nella riga di una regola apre il relativo modulo precompilato senza la tabella. Salva aggiorna la regola nella posizione esistente e non crea una copia. Se un altro amministratore modifica l’elenco, ricaricalo prima di salvare.",
+    "field:@back_rules": "Torna alle regole mostra nuovamente la tabella senza salvare il modulo aperto. Le modifiche non salvate vengono scartate.",
+    "field:deleteJooimCod": "L’icona di eliminazione nella riga selezionata apre una finestra di conferma. La conferma elimina definitivamente solo quella regola dal negozio selezionato; Annulla o il tasto Esc la lascia invariata. Le altre regole mantengono il loro ordine. Ricarica l’elenco se è cambiato in un’altra scheda del browser.",
+    "save": "Salva verifica la regola aperta, la memorizza per il negozio selezionato e mostra nuovamente la tabella. La sola modifica di campi o interruttori non salva nulla. Torna alle regole scarta le modifiche non salvate."
+  }
+}

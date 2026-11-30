@@ -1,0 +1,239 @@
+{
+  "language": "pl",
+  "title": "Instrukcja",
+  "settings": "Ustawienia",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Ustawienia",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "rules",
+        "title": "Reguły płatności za pobraniem",
+        "fields": [
+          {
+            "name": "carrier",
+            "label": "Przewoźnik",
+            "type": "select",
+            "default": null,
+            "meaning": "field:carrier",
+            "text": "Wybierz przewoźnika, którego dotyczy reguła. Referencja przewoźnika pozostaje zachowana, gdy PrestaShop tworzy nową wersję przewoźnika. Dla różnych przewoźników utwórz osobne reguły.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "zone",
+            "label": "Strefa przewoźnika",
+            "type": "select",
+            "default": null,
+            "meaning": "field:zone",
+            "text": "Wybierz strefę geograficzną adresu dostawy. Regułę można wybrać tylko przy zgodności przewoźnika i strefy; wygrywa pierwsza aktywna pasująca reguła.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "type",
+            "label": "Rodzaj opłaty",
+            "type": "select",
+            "default": "fixed",
+            "meaning": "field:type",
+            "options": [
+              {
+                "value": "fixed",
+                "label": "Stała kwota",
+                "meaning": "option:type:fixed",
+                "text": "Dodaj wprowadzoną opłatę pieniężną.",
+                "text_language": "pl"
+              },
+              {
+                "value": "percent",
+                "label": "Procent",
+                "meaning": "option:type:percent",
+                "text": "Oblicz podany procent kwalifikującej się podstawy koszyka; 2 oznacza dwa procent.",
+                "text_language": "pl"
+              }
+            ],
+            "text": "Wybierz opłatę stałą lub procentową. Podstawą jest pełna wartość koszyka po rabatach, z podatkiem, dostawą i pakowaniem na prezent, bez opłaty za pobranie; limity dostępności dotyczą osobno tylko produktów. Nominalna opłata jest widoczna przy metodzie płatności za pobraniem w kasie. Zamówienie potwierdzasz standardowym przyciskiem kasy, bez dodatkowej strony potwierdzenia modułu. Przycisk wysyła podpisany stan produktów, reguł i opłaty. Serwer dodaje natywną pozycję opłaty i sprawdza, czy podpisany stan pozostał niezmieniony. PrestaShop może zgodnie z regułami kuponu obniżyć również opłatę; kwota końcowa nie może przekroczyć podpisanej wartości koszyka po rabatach powiększonej o wyświetloną opłatę nominalną. Podzielone przesyłki i rabaty grupowe na pozycję usługi nie są obsługiwane.",
+            "text_language": "pl"
+          },
+          {
+            "name": "fee",
+            "label": "Kwota opłaty",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:fee",
+            "text": "Dla kwoty stałej wpisz kwotę nieujemną, a dla procentu wartość od 0 do 100. Dozwolonych jest do sześciu miejsc po przecinku.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "minimum",
+            "label": "Oferuj od kwoty",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:minimum",
+            "text": "Minimalna suma produktów dla udostępnienia pobrania, z podatkiem i po natywnych rabatach produktowych oraz kuponach koszyka. Wysyłka, pakowanie prezentowe i produkty usługi pobrania są wykluczone. Wprowadź kwotę w domyślnej walucie wybranego sklepu. Kwota równa minimum jest dozwolona; zero wyłącza dodatnią dolną granicę. Przykład: minimum 15 EUR i produkty po rabatach o wartości 10 EUR nie udostępniają pobrania, nawet gdy wysyłka zwiększa sumę zamówienia.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "maximum",
+            "label": "Oferuj do kwoty (0 = bez limitu)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:maximum",
+            "text": "Maksymalna suma produktów dla udostępnienia pobrania, na tej samej podstawie co minimum: wyłącznie produkty po rabatach z podatkiem. Kwota równa maksimum jest dozwolona; wyższa ukrywa pobranie. Wprowadź kwotę w domyślnej walucie sklepu. Zero oznacza brak ograniczenia; dodatnie maksimum nie może być niższe od minimum. Limity i kupony są sprawdzane ponownie przy potwierdzaniu zamówienia.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "free_from",
+            "label": "Pobranie bez opłat od kwoty (0 = wyłączone)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:free_from",
+            "text": "Przy tej pełnej wartości koszyka po rabatach, z podatkiem, dostawą i pakowaniem na prezent, bez opłaty za pobranie, pasująca reguła nie nalicza opłaty za pobranie. Zero wyłącza próg zwolnienia z opłaty, a nie regułę. Ten próg jest niezależny od minimalnej i maksymalnej wartości produktów. Zamówienie wysyłasz jednym standardowym przyciskiem kasy; moduł nie wyświetla osobnej strony potwierdzenia. Przed utworzeniem zamówienia serwer dodaje ewentualną opłatę, stosuje natywne kupony i ponownie sprawdza podpisany stan oraz dozwoloną kwotę końcową.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "currencies[]",
+            "label": "Dozwolone waluty",
+            "type": "multiselect",
+            "default": [],
+            "meaning": "field:currencies[]",
+            "text": "Wybierz aktywne waluty, w których reguła może być oferowana. Wymagana jest co najmniej jedna waluta; pusty wybór nie pasuje do żadnej waluty. Progi pieniężne nadal używają domyślnej waluty sklepu.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "active",
+            "label": "Aktywne",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:active",
+            "text": "Włączenie uaktywnia regułę. Wyłączenie zachowuje regułę, ale wyklucza ją z dopasowania przy zakupie. Sprawdź kolejność, gdy pasuje kilka reguł.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "tax_included",
+            "label": "Wprowadzona opłata zawiera podatek",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:tax_included",
+            "text": "Włączenie traktuje opłatę jako kwotę z podatkiem. Wyłączenie traktuje ją jako kwotę bez podatku. Wybierz odpowiednią grupę reguł podatkowych i sprawdź końcową cenę przy zakupie.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "tax_group",
+            "label": "Grupa reguł podatkowych opłaty",
+            "type": "select",
+            "default": 0,
+            "meaning": "field:tax_group",
+            "text": "Wybierz istniejącą grupę reguł podatkowych PrestaShop dla opłaty; Brak podatku nie stosuje żadnej grupy. Podatek od opłaty określają reguły podatkowe, a nie ta instrukcja.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "state",
+            "label": "Początkowy status nieopłaconego zamówienia",
+            "type": "select",
+            "default": null,
+            "meaning": "field:state",
+            "text": "Moduł automatycznie stosuje status Zamówienie za pobraniem dla każdego zamówienia za pobraniem, także w istniejących regułach. Potwierdza zamówienie bez oznaczania go jako opłacone, włącza powiadomienia e-mail i przypisuje szablon systemowy order_conf. Nie można tu wybrać innego statusu. Sklepy współdzielą ten status; istniejące zamówienia pozostają bez zmian.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "deleteJooimCod",
+            "label": "Usuń wybraną regułę",
+            "type": "action",
+            "default": null,
+            "meaning": "field:deleteJooimCod",
+            "text": "Ikona usuwania w wybranym wierszu otwiera okno potwierdzenia. Potwierdzenie trwale usuwa tylko tę regułę z wybranego sklepu; Anuluj lub klawisz Escape pozostawia ją bez zmian. Pozostałe reguły zachowują kolejność. Odśwież listę, jeżeli zmieniła się w innej karcie przeglądarki.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "@add_rule",
+            "label": "Dodaj nową regułę",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@add_rule",
+            "text": "Dodaj nową regułę otwiera oddzielny pusty formularz i ukrywa tabelę. Ustaw przewoźnika, strefę, waluty, opłatę, limity dostępności płatności za pobraniem, podatek i początkowy status nieopłaconego zamówienia. Reguła powstaje dopiero po pomyślnym zapisaniu. Nowe reguły są dodawane na końcu, więc wcześniejsze pasujące reguły zachowują pierwszeństwo.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "@edit_rule",
+            "label": "Edytuj",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@edit_rule",
+            "text": "Ikona ołówka w wierszu reguły otwiera wypełniony formularz bez tabeli. Zapisanie aktualizuje tę regułę na dotychczasowej pozycji i nie tworzy kopii. Jeżeli inny administrator zmieni listę, odśwież ją przed zapisaniem.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "@back_rules",
+            "label": "Powrót do reguł",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@back_rules",
+            "text": "Powrót do reguł przywraca tabelę bez zapisywania otwartego formularza. Niezapisane zmiany zostają odrzucone.",
+            "text_language": "pl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operacje",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Zapisz",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Zapisz sprawdza otwartą regułę, zapisuje ją dla wybranego sklepu i przywraca tabelę. Sama zmiana pól lub przełączników niczego nie zapisuje. Powrót do reguł odrzuca niezapisane zmiany.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Sprawdzanie aktualizacji",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Sprawdź metadane najnowszego stabilnego wydania GitHub. Nie pobiera ani nie instaluje kodu. Wersja zainstalowana, najnowsza wersja i czas sprawdzenia UTC to różne wartości; niedostępność nie oznacza aktualności. Instaluj wyłącznie instalacyjny plik ZIP wydania z jego SHA256.",
+            "text_language": "pl",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Znajdź tę samą kartę i nazwę ustawienia co w formularzu konfiguracji. Każdy wpis wyjaśnia działanie, wymaganą wartość i dostępne opcje. Zmień ustawienia jednego sklepu, a następnie użyj przycisku Zapisz w danej sekcji.",
+      "default": "Wartość domyślna",
+      "expected": "Co wpisać / wybrać",
+      "choices": "Dostępne opcje",
+      "on": "Włączone",
+      "off": "Wyłączone",
+      "empty": "Puste",
+      "action": "Działanie; bez zapisywanej wartości",
+      "dynamic": "Zależnie od sklepu / wybranego języka"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

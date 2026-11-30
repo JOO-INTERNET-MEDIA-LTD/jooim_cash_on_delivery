@@ -22,10 +22,10 @@ class JooimCodCheckoutCart extends Cart
         }
         return $products;
     }
-    public function getOrderTotal($tax, $type)
+    public function getOrderTotal($tax, $type, $products = null)
     {
-        return parent::getOrderTotal($tax, $type)
-            + ($this->totalChangesAfterFee && isset($this->items[88]) ? 1 : 0);
+        return parent::getOrderTotal($tax, $type, $products)
+            + ($type===Cart::BOTH && $this->totalChangesAfterFee && isset($this->items[88]) ? 1 : 0);
     }
 }
 
@@ -33,6 +33,7 @@ class JooimCodCheckoutModule extends Jooim_cash_on_delivery
 {
     public $validationCalls = 0;
     public $validatedTotal;
+    public $validatedState;
     public $failValidation = false;
     public $createBeforeFailure = false;
 
@@ -40,6 +41,7 @@ class JooimCodCheckoutModule extends Jooim_cash_on_delivery
     {
         ++$this->validationCalls;
         $this->validatedTotal = $arguments[2];
+        $this->validatedState = $arguments[1];
         if ($this->createBeforeFailure) { Order::$ordered = true; }
         if ($this->failValidation) { throw new RuntimeException('Controlled validation failure.'); }
         Order::$ordered = true;
@@ -49,6 +51,11 @@ class JooimCodCheckoutModule extends Jooim_cash_on_delivery
 
 #[AllowDynamicProperties]
 class JooimCodCheckoutController extends Jooim_cash_on_deliveryPaymentModuleFrontController {}
+
+#[AllowDynamicProperties]
+class JooimCodCheckoutContext {
+    public function getCurrentLocale() { return new class { public function formatPrice($amount,$iso) { return number_format($amount,2,'.','').' '.$iso; } }; }
+}
 
 function checkoutFixture()
 {
@@ -73,13 +80,16 @@ function checkoutFixture()
     JooimCodShopSettings::write('JOOIM_COD_PRODUCTS', array(5 => 88), 1);
     $cart = new JooimCodCheckoutCart();
     $cart->secure_key = hash('sha256', __FILE__.'customer-test-key');
-    $context = (object) array(
+    $context = new JooimCodCheckoutContext();
+    foreach (array(
         'cart' => $cart, 'shop' => new Shop(1), 'currency' => new Currency(1),
         'customer' => (object) array('id' => 1, 'secure_key' => $cart->secure_key),
         'link' => new class {
             public function getPageLink($controller, $ssl = null, $language = null, $params = array()) { return $controller; }
+            public function getModuleLink(...$arguments) { return 'module/payment'; }
         },
-    );
+        'smarty' => new class { public $values=array();public function assign($values) { $this->values=$values; } },
+    ) as $key=>$value) { $context->$key=$value; }
     $module = (new ReflectionClass('JooimCodCheckoutModule'))->newInstanceWithoutConstructor();
     $module->name = 'jooim_cash_on_delivery';
     $module->id = 9;
@@ -90,11 +100,15 @@ function checkoutFixture()
     $controller->context = $context;
     $controller->module = $module;
     $context->controller = $controller;
-    $signature = new ReflectionMethod('Jooim_cash_on_deliveryPaymentModuleFrontController', 'signature');
-    Tools::$input = array('confirm_cod' => 1, 'cod_token' => Tools::getToken(false),
-        'quote_signature' => $signature->invoke($controller, $module->quote($cart)));
+    refreshCheckoutInputs($controller,$context);
     $_SERVER['REQUEST_METHOD'] = 'POST';
     return array($controller, $module, $cart, $context);
+}
+
+function refreshCheckoutInputs($controller,$context) {
+    $options=$controller->module->hookPaymentOptions(array('cart'=>$context->cart));
+    if(!$options){throw new RuntimeException('Expected available COD option');}
+    Tools::$input=array_column($options[0]->getInputs(),'value','name');
 }
 
 function checkoutRedirect($controller)

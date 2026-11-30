@@ -1,0 +1,19 @@
+{
+  "labels": {
+    "Actions": "Aktiounen",
+    "Back to rules": "Zréck bei d’Reegelen",
+    "Delete this rule?": "Dës Reegel läschen?",
+    "This action cannot be undone.": "Dës Aktioun kann net réckgängeg gemaach ginn.",
+    "Cancel": "Ofbriechen",
+    "No rules have been created yet.": "Et goufen nach keng Reegele ugeluecht.",
+    "Rules are being updated. Please try again.": "D’Reegele ginn aktualiséiert. Probéiert et nach eng Kéier.",
+    "Rule settings changed. Reload the list and try again.": "D’Astellunge vun de Reegele hu geännert. Luet d’Lëscht nei a probéiert et nach eng Kéier."
+  },
+  "messages": {
+    "field:@add_rule": "Nei Reegel derbäisetzen mécht e separat, eidelt Formulaire fir eng Reegel op a verstoppt d’Tabell. Leet den Transporteur, d’Zon, d’Währungen, d’Tax, d’Betragsgrenze fir Bezuelung bei der Liwwerung, d’Steier an den éischte Status vun enger onbezueltener Bestellung fest. D’Reegel gëtt eréischt ugeluecht, wann d’Späicheren erfollegräich ass. Nei Reegele ginn hannen derbäigesat, sou datt fréier passend Reegelen hir Prioritéit behalen.",
+    "field:@edit_rule": "Benotzt d’Bläistëftsymbol an enger Reegelzeil, fir hiren ausgefëllte Formulaire ouni d’Tabell opzemaachen. Späicheren aktualiséiert d’Reegel op hirer aktueller Plaz a mécht keng Kopie. Wann en aneren Administrateur d’Lëscht ännert, luet se nei, ier Dir späichert.",
+    "field:@back_rules": "Zréck bei d’Reegelen weist d’Tabell nees, ouni den oppene Formulaire ze späicheren. Net gespäichert Ännerunge gi verworf.",
+    "field:deleteJooimCod": "Benotzt d’Läschsymbol an der gewielter Zeil, fir e Bestätegungsdialog opzemaachen. D’Bestätegung läscht nëmmen dës Reegel permanent aus dem gewielte Buttek. Ofbriechen oder Escape léisst se onverännert. Déi verbleiwend Reegele behalen hir Reiefolleg. Luet d’Lëscht nei, wann se an engem anere Browser-Tab geännert gouf.",
+    "save": "Späicheren iwwerpréift déi oppe Reegel, späichert se fir de gewielte Buttek a weist d’Tabell nees. Eleng d’Felder oder Schalter z’änneren späichert näischt. Zréck bei d’Reegelen verwërft net gespäichert Ännerungen."
+  }
+}

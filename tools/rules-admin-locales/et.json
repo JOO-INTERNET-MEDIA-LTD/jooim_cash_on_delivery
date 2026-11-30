@@ -1,0 +1,19 @@
+{
+  "labels": {
+    "Actions": "Toimingud",
+    "Back to rules": "Tagasi reeglite juurde",
+    "Delete this rule?": "Kas kustutada see reegel?",
+    "This action cannot be undone.": "Seda toimingut ei saa tagasi võtta.",
+    "Cancel": "Tühista",
+    "No rules have been created yet.": "Ühtegi reeglit pole veel loodud.",
+    "Rules are being updated. Please try again.": "Reegleid uuendatakse. Proovige uuesti.",
+    "Rule settings changed. Reload the list and try again.": "Reeglite seaded on muutunud. Laadige loend uuesti ja proovige uuesti."
+  },
+  "messages": {
+    "field:@add_rule": "„Lisa uus reegel” avab eraldi tühja reeglivormi ja peidab tabeli. Määrake vedaja, tsoon, valuutad, tasu, lunamakse pakkumise summapiirid, maks ja tasumata tellimuse esialgne olek. Reegel luuakse alles pärast edukat salvestamist. Uued reeglid lisatakse loendi lõppu, mistõttu varasemad tingimustele vastavad reeglid säilitavad oma prioriteedi.",
+    "field:@edit_rule": "Reegli rea pliiatsiikoon avab selle eeltäidetud vormi ilma tabelita. Salvestamine uuendab reeglit olemasoleval kohal ega loo koopiat. Kui teine administraator muudab loendit, laadige see enne salvestamist uuesti.",
+    "field:@back_rules": "„Tagasi reeglite juurde” naaseb tabelisse avatud vormi salvestamata. Salvestamata muudatused jäetakse kõrvale.",
+    "field:deleteJooimCod": "Valitud rea kustutamisikoon avab kinnitusdialoogi. Kinnitamine eemaldab valitud poest jäädavalt ainult selle reegli; „Tühista” või Escape-klahv jätab selle muutmata. Ülejäänud reeglite järjestus säilib. Laadige loend uuesti, kui seda on teisel brauserivahekaardil muudetud.",
+    "save": "„Salvesta” kontrollib avatud reeglit, salvestab selle valitud poe jaoks ja naaseb tabelisse. Ainult väljade või lülitite muutmine ei salvesta midagi. „Tagasi reeglite juurde” jätab salvestamata muudatused kõrvale."
+  }
+}

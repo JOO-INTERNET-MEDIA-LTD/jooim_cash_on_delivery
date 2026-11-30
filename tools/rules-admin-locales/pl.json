@@ -1,0 +1,19 @@
+{
+  "labels": {
+    "Actions": "Działania",
+    "Back to rules": "Powrót do reguł",
+    "Delete this rule?": "Usunąć tę regułę?",
+    "This action cannot be undone.": "Tej operacji nie można cofnąć.",
+    "Cancel": "Anuluj",
+    "No rules have been created yet.": "Nie utworzono jeszcze żadnych reguł.",
+    "Rules are being updated. Please try again.": "Trwa aktualizacja reguł. Spróbuj ponownie.",
+    "Rule settings changed. Reload the list and try again.": "Ustawienia reguł uległy zmianie. Odśwież listę i spróbuj ponownie."
+  },
+  "messages": {
+    "field:@add_rule": "Dodaj nową regułę otwiera oddzielny pusty formularz i ukrywa tabelę. Ustaw przewoźnika, strefę, waluty, opłatę, limity dostępności płatności za pobraniem, podatek i początkowy status nieopłaconego zamówienia. Reguła powstaje dopiero po pomyślnym zapisaniu. Nowe reguły są dodawane na końcu, więc wcześniejsze pasujące reguły zachowują pierwszeństwo.",
+    "field:@edit_rule": "Ikona ołówka w wierszu reguły otwiera wypełniony formularz bez tabeli. Zapisanie aktualizuje tę regułę na dotychczasowej pozycji i nie tworzy kopii. Jeżeli inny administrator zmieni listę, odśwież ją przed zapisaniem.",
+    "field:@back_rules": "Powrót do reguł przywraca tabelę bez zapisywania otwartego formularza. Niezapisane zmiany zostają odrzucone.",
+    "field:deleteJooimCod": "Ikona usuwania w wybranym wierszu otwiera okno potwierdzenia. Potwierdzenie trwale usuwa tylko tę regułę z wybranego sklepu; Anuluj lub klawisz Escape pozostawia ją bez zmian. Pozostałe reguły zachowują kolejność. Odśwież listę, jeżeli zmieniła się w innej karcie przeglądarki.",
+    "save": "Zapisz sprawdza otwartą regułę, zapisuje ją dla wybranego sklepu i przywraca tabelę. Sama zmiana pól lub przełączników niczego nie zapisuje. Powrót do reguł odrzuca niezapisane zmiany."
+  }
+}

@@ -6,6 +6,9 @@ require_once __DIR__.'/classes/FeeCalculator.php';
 require_once __DIR__.'/classes/JooboxMarketing.php';
 require_once __DIR__.'/classes/ShopSettings.php';
 require_once __DIR__.'/classes/CheckoutSnapshot.php';
+require_once __DIR__.'/classes/OfferCart.php';
+require_once __DIR__.'/classes/FeeStock.php';
+require_once __DIR__.'/classes/CodOrderState.php';
 require_once __DIR__.'/classes/LanguageCatalog.php';
 
 class Jooim_cash_on_delivery extends PaymentModule
@@ -16,12 +19,14 @@ class Jooim_cash_on_delivery extends PaymentModule
     const FEE_REFERENCE = 'JOOIM-COD-SERVICE';
     private $cleaning = false;
     private $addingFee = false;
+    private $quoteFailure = 'none';
+    private $feeFailure = 'none';
 
     public function __construct()
     {
         $this->name = 'jooim_cash_on_delivery';
         $this->tab = 'payments_gateways';
-        $this->version = '1.2.0';
+        $this->version = '1.00.00';
         $this->author = 'JOO INTERNET MEDIA LTD';
         $this->bootstrap = true;
         $this->multistoreCompatibility = self::MULTISTORE_COMPATIBILITY_YES;
@@ -34,7 +39,7 @@ class Jooim_cash_on_delivery extends PaymentModule
 
     public function install()
     {
-        return parent::install() && $this->registerHook(array('paymentOptions', 'displayPaymentReturn', 'displayFooter', 'actionFrontControllerInitAfter', 'actionCartUpdateQuantityBefore'));
+        return parent::install() && JooimCodOrderState::ensure() > 0 && $this->registerHook(array('paymentOptions', 'displayPaymentReturn', 'displayFooter', 'actionFrontControllerInitAfter', 'actionCartUpdateQuantityBefore'));
     }
 
     public function uninstall()
@@ -159,7 +164,7 @@ class Jooim_cash_on_delivery extends PaymentModule
     {
         if (!$this->active || !$cart->id || !$cart->id_customer || !$cart->id_address_delivery
             || !$cart->id_address_invoice || $cart->isVirtualCart() || Order::getIdByCartId((int) $cart->id)
-            || (int) $cart->id_shop !== (int) $this->context->shop->id || $cart->getCartRules()
+            || (int) $cart->id_shop !== (int) $this->context->shop->id
             || !Customer::customerHasAddress((int) $cart->id_customer, (int) $cart->id_address_delivery)
             || !Customer::customerHasAddress((int) $cart->id_customer, (int) $cart->id_address_invoice)) {
             return false;
@@ -178,11 +183,15 @@ class Jooim_cash_on_delivery extends PaymentModule
         return $allowed && $count === 1;
     }
 
+    public function quoteFailureCode() { return $this->quoteFailure; }
+
     public function quote(Cart $cart)
     {
+        $this->quoteFailure = 'eligibility';
         if (!$this->eligible($cart)) {
             return null;
         }
+        $this->quoteFailure = 'carrier_currency';
         $carrier = new Carrier((int) $cart->id_carrier);
         $currency = new Currency((int) $cart->id_currency);
         if (!Validate::isLoadedObject($carrier) || !$carrier->active || $carrier->deleted
@@ -191,25 +200,60 @@ class Jooim_cash_on_delivery extends PaymentModule
             || (float) $currency->conversion_rate <= 0) {
             return null;
         }
+        $this->quoteFailure = 'shop_currency';
         $shopId = (int) $cart->id_shop;
         $shop = new Shop($shopId);
         $baseCurrency = new Currency((int) Configuration::get('PS_CURRENCY_DEFAULT', null, (int) $shop->id_shop_group, $shopId));
         if (!Validate::isLoadedObject($baseCurrency) || (float) $baseCurrency->conversion_rate <= 0) {
             return null;
         }
-        $total = (float) $cart->getOrderTotal(true, Cart::BOTH);
+        $this->quoteFailure = 'coupon_validity';
+        $cartRules = $cart->getCartRules(CartRule::FILTER_ACTION_ALL, false);
+        foreach ($cartRules as $cartRule) {
+            if (!isset($cartRule['obj']) || !Validate::isLoadedObject($cartRule['obj'])
+                || $cartRule['obj']->checkValidity($this->context, true, true)) { return null; }
+        }
+        $this->quoteFailure = 'merchandise';
+        $feeProducts = array_map('intval', $this->productMap($shopId));
+        $products = array_values(array_filter($cart->getProducts(true), function ($product) use ($feeProducts) {
+            return !in_array((int) $product['id_product'], $feeProducts, true)
+                && (!isset($product['reference']) || $product['reference'] !== self::FEE_REFERENCE);
+        }));
+        if (!$products) { return null; }
+        $this->quoteFailure = 'native_totals';
+        $view = new JooimCodOfferCart($cart, $products, $cartRules);
+        $originalCart = $this->context->cart ?? null;
+        $this->context->cart = $view;
+        Cart::resetStaticCache();
+        CartRule::cleanCache();
+        try {
+            // BOTH_WITHOUT_SHIPPING calculates native discounted product rows, without any fees.
+            $offerTotal = Tools::ps_round((float) $view->getOrderTotal(true, Cart::BOTH_WITHOUT_SHIPPING), (int) $currency->precision);
+            $total = (float) $view->getOrderTotal(true, Cart::BOTH);
+        } catch (Throwable $e) {
+            return null;
+        } finally {
+            $this->context->cart = $originalCart;
+            CartRule::cleanCache();
+            Cart::resetStaticCache();
+        }
         $baseTotal = Tools::convertPriceFull($total, $currency, $baseCurrency);
+        $baseOfferTotal = Tools::ps_round(Tools::convertPriceFull($offerTotal, $currency, $baseCurrency), (int) $baseCurrency->precision);
+        if (!is_finite($total) || !is_finite($baseTotal) || !is_finite($baseOfferTotal) || $baseOfferTotal < 0) { return null; }
+        $this->quoteFailure = 'matching_rule';
         $rule = JooimCodFeeCalculator::select($this->rules($shopId), $carrier->id_reference,
-            Address::getZoneById((int) $cart->id_address_delivery), $currency->id, $baseTotal);
+            Address::getZoneById((int) $cart->id_address_delivery), $currency->id, $baseTotal, $baseOfferTotal);
         if (!$rule) {
             return null;
         }
+        $this->quoteFailure = 'fee_product';
         $map = $this->productMap($shopId);
         if ($rule['calculated_fee'] > 0) {
             $productId = isset($map[$rule['tax_group']]) ? (int) $map[$rule['tax_group']] : 0;
             if (!$this->feeProduct($productId, $shopId, $rule['tax_group'])) {
                 return null;
             }
+            $this->quoteFailure = 'fee_group_reduction';
             $groupId = Customer::getDefaultGroupId((int) $cart->id_customer);
             $categoryReduction = GroupReduction::getValueForProduct($productId, $groupId);
             if (($categoryReduction !== false && (float) $categoryReduction > 0)
@@ -217,10 +261,14 @@ class Jooim_cash_on_delivery extends PaymentModule
                 return null;
             }
         }
+        $this->quoteFailure = 'order_state';
+        try { $rule['state'] = JooimCodOrderState::ensure(); }
+        catch (Exception $e) { return null; }
         $state = new OrderState((int) $rule['state']);
         if (!Validate::isLoadedObject($state) || $state->deleted || $state->paid) {
             return null;
         }
+        $this->quoteFailure = 'tax_calculation';
         $addressId = Configuration::get('PS_TAX_ADDRESS_TYPE') === 'id_address_invoice'
             ? $cart->id_address_invoice : $cart->id_address_delivery;
         $address = new Address((int) $addressId);
@@ -236,7 +284,28 @@ class Jooim_cash_on_delivery extends PaymentModule
         $rule['fee_incl'] = $taxEnabled ? $calculator->addTaxes($rule['fee_excl']) : $rule['fee_excl'];
         $rule['total_before'] = $total;
         $rule['id_shop'] = $shopId;
+        $rule['cart_rules'] = JooimCodCheckoutSnapshot::rules($cartRules);
+        $this->quoteFailure = 'payable_total';
+        $hasFee = count($products) !== count($cart->getProducts(true));
+        $rule['payable_total'] = $hasFee || $rule['fee_incl'] <= 0 ? (float) $cart->getOrderTotal(true, Cart::BOTH) : null;
+        if ($rule['payable_total'] !== null && (!is_finite($rule['payable_total']) || $rule['payable_total'] < 0)) { return null; }
+        $this->quoteFailure = 'none';
         return $rule;
+    }
+
+    public function checkoutSignature(Cart $cart, array $quote)
+    {
+        // Authorize the goods, native coupon state and disclosed fee before any fee insertion.
+        // The native payable total is calculated on POST, not supplied by the browser.
+        unset($quote['payable_total']);
+        $ids = array_map('intval', $this->productMap((int) $cart->id_shop));
+        $goods = array_values(array_filter($cart->getProducts(true), function ($row) use ($ids) {
+            return !in_array((int) $row['id_product'], $ids, true)
+                && (!isset($row['reference']) || $row['reference'] !== self::FEE_REFERENCE);
+        }));
+        return hash_hmac('sha256', json_encode(array($cart->id, $cart->id_shop, $cart->id_customer, $cart->id_currency,
+            $cart->id_address_delivery, $cart->id_address_invoice, $cart->id_carrier,
+            JooimCodCheckoutSnapshot::lines($goods), $quote)), _COOKIE_KEY_);
     }
 
     public function hookPaymentOptions($params)
@@ -247,26 +316,41 @@ class Jooim_cash_on_delivery extends PaymentModule
         }
         $fee = $this->context->getCurrentLocale()->formatPrice($quote['fee_incl'], $this->context->currency->iso_code);
         $option = new PrestaShop\PrestaShop\Core\Payment\PaymentOption();
-        $option->setModuleName($this->name)->setCallToActionText($this->l('Cash on delivery').' (+'.$fee.')')
-            ->setAction($this->context->link->getModuleLink($this->name, 'payment', array(), true));
+        $label = $this->l('Cash on delivery').' (+'.$fee.')';
+        $option->setModuleName($this->name)->setCallToActionText($label)
+            ->setAction($this->context->link->getModuleLink($this->name, 'payment', array(), true))
+            ->setInputs(array(
+                array('name' => 'confirm_cod', 'type' => 'hidden', 'value' => '1'),
+                array('name' => 'cod_token', 'type' => 'hidden', 'value' => Tools::getToken(false)),
+                array('name' => 'quote_signature', 'type' => 'hidden', 'value' => $this->checkoutSignature($params['cart'], $quote)),
+            ));
+        $this->context->smarty->assign(array('cod_fee' => $fee, 'cod_has_cart_rules' => (bool) $quote['cart_rules']));
+        $option->setAdditionalInformation($this->display(__FILE__, 'views/templates/front/payment.tpl'));
         return array($option);
     }
 
+    public function feeFailureCode() { return $this->feeFailure; }
+
     public function prepareFee(Cart $cart, array $quote)
     {
+        $this->feeFailure = 'shop';
         if ((int) $cart->id_shop !== (int) $this->context->shop->id
             || !isset($quote['id_shop']) || (int) $quote['id_shop'] !== (int) $cart->id_shop) {
             throw new RuntimeException('Invalid shop for fee.');
         }
         if ($quote['fee_excl'] <= 0) {
+            $this->feeFailure = 'none';
             return;
         }
+        $this->feeFailure = 'fee_product';
         $map = $this->productMap((int) $cart->id_shop);
         $key = (string) $quote['tax_group'];
-        if (empty($map[$key]) || !$this->feeProduct($map[$key], $cart->id_shop, $quote['tax_group'])) {
+        $product = empty($map[$key]) ? null : $this->feeProduct($map[$key], $cart->id_shop, $quote['tax_group']);
+        if (!$product) {
             throw new RuntimeException('Fee product unavailable.');
         }
         $id = (int) $map[$key];
+        $this->feeFailure = 'group_reduction';
         // Core group reductions also apply to service products. Fail rather than charge a different fee.
         $groupId = Customer::getDefaultGroupId((int) $cart->id_customer);
         $categoryReduction = GroupReduction::getValueForProduct($id, $groupId);
@@ -274,6 +358,20 @@ class Jooim_cash_on_delivery extends PaymentModule
             || ($categoryReduction === false && (float) Group::getReductionByIdGroup($groupId) > 0)) {
             throw new RuntimeException('Group discounts on fee products are not supported.');
         }
+        // Replacing files at the same version does not rerun install()/upgrade hooks.
+        // Repair only this module's required hook in the already validated concrete shop.
+        $this->feeFailure = 'quantity_hook';
+        if (!$this->isRegisteredInHook('actionCartUpdateQuantityBefore')) {
+            if (!$this->registerHook('actionCartUpdateQuantityBefore', array((int) $cart->id_shop))) {
+                throw new RuntimeException('Required fee hook unavailable.');
+            }
+            // Hook::registerHook does not invalidate the already loaded execution list.
+            Cache::clean('hook_module_exec_list*');
+            Cache::clean('hook_module_list');
+        }
+        $this->feeFailure = 'fee_stock';
+        JooimCodFeeStock::ensure($product, (int) $cart->id_shop);
+        $this->feeFailure = 'specific_price_save';
         $price = new SpecificPrice();
         $price->id_product = $id;
         $price->id_shop = (int) $cart->id_shop;
@@ -284,7 +382,9 @@ class Jooim_cash_on_delivery extends PaymentModule
         $price->id_group = 0;
         $price->id_customer = (int) $cart->id_customer;
         $price->id_product_attribute = 0;
-        $price->price = $quote['fee_excl'];
+        // Native price validator rejects long float strings; storage uses DECIMAL(20,6).
+        // Fixed decimal text also avoids scientific notation for small fees.
+        $price->price = number_format(Tools::ps_round((float) $quote['fee_excl'], 6), 6, '.', '');
         $price->from_quantity = 1;
         $price->reduction = 0;
         $price->reduction_tax = 0;
@@ -294,7 +394,9 @@ class Jooim_cash_on_delivery extends PaymentModule
         if (!$price->add()) {
             throw new RuntimeException('Fee price could not be saved.');
         }
+        $this->feeFailure = 'specific_price_cache';
         SpecificPrice::flushCache();
+        $this->feeFailure = 'cart_quantity_update';
         $this->addingFee = true;
         try {
             if ($cart->updateQty(1, $id, 0, false, 'up', (int) $cart->id_address_delivery) !== true) {
@@ -304,6 +406,7 @@ class Jooim_cash_on_delivery extends PaymentModule
             $this->addingFee = false;
         }
         Cart::resetStaticCache();
+        $this->feeFailure = 'none';
     }
 
     private function ensureFeeProduct($taxGroup)
@@ -335,9 +438,7 @@ class Jooim_cash_on_delivery extends PaymentModule
         if (!$product->add() || !$product->addToCategories(array($product->id_category_default))) {
             throw new RuntimeException($this->l('Could not create fee product.'));
         }
-        StockAvailable::setProductOutOfStock((int) $product->id, 1, (int) $this->context->shop->id);
-        // A service must not form an out-of-stock package when split-shipping is enabled.
-        StockAvailable::setQuantity((int) $product->id, 0, 1000000000, (int) $this->context->shop->id);
+        JooimCodFeeStock::ensure($product, $shopId);
         $map[$taxGroup] = (int) $product->id;
         if (!JooimCodShopSettings::write(self::PRODUCTS, $map, $shopId)) {
             throw new RuntimeException($this->l('Could not save fee product.'));
@@ -359,6 +460,7 @@ class Jooim_cash_on_delivery extends PaymentModule
         if (!$product->update()) {
             throw new RuntimeException($this->l('Could not update fee product translations.'));
         }
+        JooimCodFeeStock::ensure($product, $shopId);
     }
 
     public function upgradeShopSettings()
@@ -405,6 +507,7 @@ class Jooim_cash_on_delivery extends PaymentModule
     public function getContent()
     {
         require_once __DIR__.'/classes/PortfolioAdmin.php';
+        require_once __DIR__.'/classes/RulesAdmin.php';
         if (Shop::getContext() !== Shop::CONTEXT_SHOP) {
             return JooimPortfolioAdmin::render($this, $this->portfolioContent(), $this->context, isset($this->_path) ? $this->_path : '/modules/'.$this->name.'/');
         }
@@ -422,24 +525,36 @@ class Jooim_cash_on_delivery extends PaymentModule
             return $error.$this->renderJooboxSupportPanel().$this->renderUpdateCheckPanel().'<!--jooim-settings-->'.$this->renderShopOverview();
         }
         $output = '';
+        $failedSave = false;
         if (Tools::isSubmit('saveJooimCod') || Tools::isSubmit('deleteJooimCod')) {
             if (!hash_equals(Tools::getAdminTokenLite('AdminModules'), (string) Tools::getValue('token'))
                 || (int) Tools::getValue('settings_shop_id') !== (int) $this->context->shop->id) {
                 return $this->displayError($this->l('Invalid request.'));
             }
+            $db = Db::getInstance();
+            $lock = substr('jooim_cod_rules_'.hash('sha256', _DB_NAME_._DB_PREFIX_.(int)$this->context->shop->id), 0, 64);
+            $locked = false;
             try {
+                $locked = (int)$db->getValue("SELECT GET_LOCK('".pSQL($lock)."', 0)") === 1;
+                if (!$locked) { throw new RuntimeException($this->l('Rules are being updated. Please try again.')); }
+                Configuration::loadConfiguration();
                 $rules = $this->rules();
+                $revision = Tools::getValue('rules_revision');
+                if (!is_string($revision) || !hash_equals(JooimCodRulesAdmin::revision($rules), $revision)) {
+                    throw new InvalidArgumentException($this->l('Rule settings changed. Reload the list and try again.'));
+                }
                 $index = filter_var(Tools::getValue('rule_id', -1), FILTER_VALIDATE_INT);
                 if ($index === false || $index < -1 || ($index >= 0 && !isset($rules[$index]))) {
                     throw new InvalidArgumentException($this->l('Invalid rule.'));
                 }
                 if (Tools::isSubmit('deleteJooimCod')) {
-                    if ($index < 0) {
+                    if ($index < 0 || Tools::getValue('confirm_delete') !== '1') {
                         throw new InvalidArgumentException($this->l('Select a rule.'));
                     }
                     unset($rules[$index]);
                     $rules = array_values($rules);
                 } else {
+                    $failedSave = true;
                     $rule = $this->readRule();
                     $this->ensureFeeProduct($rule['tax_group']);
                     if ($index < 0) {
@@ -451,12 +566,15 @@ class Jooim_cash_on_delivery extends PaymentModule
                 if (!JooimCodShopSettings::write(self::RULES, $rules, (int) $this->context->shop->id)) {
                     throw new RuntimeException($this->l('Could not save rules.'));
                 }
+                $failedSave = false;
                 $output .= $this->displayConfirmation($this->l('Settings updated.'));
             } catch (Exception $e) {
                 $output .= $this->displayError(htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8'));
+            } finally {
+                if ($locked) { $db->getValue("SELECT RELEASE_LOCK('".pSQL($lock)."')"); }
             }
         }
-        return $output.$this->renderJooboxSupportPanel().$this->renderUpdateCheckPanel().'<!--jooim-settings-->'.$this->renderRules();
+        return $output.$this->renderJooboxSupportPanel().$this->renderUpdateCheckPanel().'<!--jooim-settings-->'.$this->renderRules($failedSave);
     }
 
     private function readRule()
@@ -477,7 +595,7 @@ class Jooim_cash_on_delivery extends PaymentModule
         }
         $carrier = new Carrier((int) Tools::getValue('carrier'));
         $zone = new Zone((int) Tools::getValue('zone'));
-        $state = new OrderState((int) Tools::getValue('state'));
+        $state = new OrderState(JooimCodOrderState::ensure());
         $taxGroup = (int) Tools::getValue('tax_group');
         if (!Validate::isLoadedObject($carrier) || $carrier->deleted
             || !$carrier->isAssociatedToShop((int) $this->context->shop->id) || !Validate::isLoadedObject($zone)
@@ -505,61 +623,10 @@ class Jooim_cash_on_delivery extends PaymentModule
         return $rule;
     }
 
-    private function selectInput($name, $label, array $options, $value, $multiple = false)
+    private function renderRules($failedSave = false)
     {
-        $html = '<div class="form-group"><label for="jooim-rule-'.$name.'">'.$label.'</label><select class="form-control" id="jooim-rule-'.$name.'" name="'.$name.($multiple ? '[]' : '').'"'.($multiple ? ' multiple' : '').'>';
-        foreach ($options as $id => $text) {
-            $selected = $multiple ? in_array((int) $id, (array) $value, true) : (string) $id === (string) $value;
-            $html .= '<option value="'.htmlspecialchars((string) $id, ENT_QUOTES, 'UTF-8').'"'.($selected ? ' selected' : '').'>'.htmlspecialchars($text, ENT_QUOTES, 'UTF-8').'</option>';
-        }
-        return $html.'</select></div>';
-    }
-
-    private function renderRules()
-    {
-        $rules = $this->rules();
-        $index = (int) Tools::getValue('edit_rule', -1);
-        $rule = isset($rules[$index]) ? $rules[$index] : array('carrier' => 0, 'zone' => 0, 'type' => 'fixed', 'fee' => 0,
-            'minimum' => 0, 'maximum' => 0, 'free_from' => 0, 'currencies' => array(), 'active' => 0,
-            'tax_included' => 1, 'tax_group' => 0, 'state' => Configuration::get('PS_OS_COD_VALIDATION'));
-        $url = AdminController::$currentIndex.'&configure='.$this->name.'&token='.Tools::getAdminTokenLite('AdminModules');
-        $html = '<div class="panel"><h3>'.$this->l('Cash on delivery rules').'</h3><p><strong>'.$this->l('Settings for this shop').':</strong> '.htmlspecialchars($this->context->shop->name, ENT_QUOTES, 'UTF-8').'</p><p>'.$this->l('First matching rule wins. Amounts use the shop default currency; the base includes tax and shipping. Cart discounts and split shipments are not supported.').'</p>';
-        $carrierOptions = array();
-        $selectedCarrier = 0;
-        foreach (Carrier::getCarriers((int) $this->context->language->id, false, false, false, null, Carrier::ALL_CARRIERS) as $carrier) {
-            $carrierOptions[$carrier['id_carrier']] = $carrier['name'].' (#'.$carrier['id_carrier'].')';
-            if ((int) $carrier['id_reference'] === (int) $rule['carrier']) {
-                $selectedCarrier = (int) $carrier['id_carrier'];
-            }
-        }
-        $zones = array();
-        foreach (Zone::getZones() as $zone) { $zones[$zone['id_zone']] = $zone['name']; }
-        $currencies = array();
-        foreach (Currency::getCurrencies(false, true) as $currency) { $currencies[$currency['id_currency']] = $currency['iso_code']; }
-        $states = array();
-        foreach (OrderState::getOrderStates((int) $this->context->language->id) as $state) {
-            if (!$state['paid']) { $states[$state['id_order_state']] = $state['name']; }
-        }
-        $taxGroups = array(0 => $this->l('No tax'));
-        foreach (TaxRulesGroup::getTaxRulesGroups() as $group) { $taxGroups[$group['id_tax_rules_group']] = $group['name']; }
-        foreach ($rules as $id => $item) {
-            $html .= '<p>#'.($id + 1).' — '.($item['type'] === 'percent' ? $this->l('Percentage') : $this->l('Fixed amount')).' '.htmlspecialchars((string) $item['fee'], ENT_QUOTES, 'UTF-8').' · '.$this->l('Carrier reference').': '.(int) $item['carrier'].' · '.$this->l('Zone').': '.(int) $item['zone'].' · '.($item['active'] ? $this->l('Active') : $this->l('Inactive')).' <a href="'.htmlspecialchars($url.'&edit_rule='.$id, ENT_QUOTES, 'UTF-8').'">'.$this->l('Edit').'</a></p>';
-        }
-        $html .= '<p><a href="'.htmlspecialchars($url, ENT_QUOTES, 'UTF-8').'">'.$this->l('Add new rule').'</a></p><form method="post" action="'.htmlspecialchars($url, ENT_QUOTES, 'UTF-8').'"><input type="hidden" name="rule_id" value="'.(isset($rules[$index]) ? $index : -1).'">';
-        $html .= '<input type="hidden" name="settings_shop_id" value="'.(int) $this->context->shop->id.'">';
-        $html .= $this->selectInput('carrier', $this->l('Carrier'), $carrierOptions, $selectedCarrier);
-        $html .= $this->selectInput('zone', $this->l('Carrier zone'), $zones, $rule['zone']);
-        $html .= $this->selectInput('type', $this->l('Fee type'), array('fixed' => $this->l('Fixed amount'), 'percent' => $this->l('Percentage')), $rule['type']);
-        foreach (array('fee' => $this->l('Fee'), 'minimum' => $this->l('Offer from'), 'maximum' => $this->l('Offer up to (0 = unlimited)'), 'free_from' => $this->l('Free from (0 = disabled)')) as $name => $label) {
-            $html .= '<div class="form-group"><label for="jooim-rule-'.$name.'">'.$label.'</label><input class="form-control" id="jooim-rule-'.$name.'" name="'.$name.'" type="number" min="0" step="0.000001" required value="'.htmlspecialchars((string) $rule[$name], ENT_QUOTES, 'UTF-8').'"></div>';
-        }
-        $html .= $this->selectInput('currencies', $this->l('Allowed currencies'), $currencies, $rule['currencies'], true);
-        $html .= JooimPortfolioAdmin::toggle('active', $this->l('Active'), $rule['active']);
-        $html .= JooimPortfolioAdmin::toggle('tax_included', $this->l('Entered fee includes tax'), $rule['tax_included']);
-        $html .= $this->selectInput('tax_group', $this->l('Fee tax rules group'), $taxGroups, $rule['tax_group']);
-        $html .= $this->selectInput('state', $this->l('Initial unpaid order state'), $states, $rule['state']);
-        $html .= '<div class="jooim-actions"><button class="btn btn-primary" name="saveJooimCod" value="1">'.$this->l('Save').'</button> <button class="btn btn-danger" name="deleteJooimCod" value="1">'.$this->l('Delete selected rule').'</button></div></form></div>';
-        return $html;
+        $path = isset($this->_path) ? $this->_path : '/modules/'.$this->name.'/';
+        return (new JooimCodRulesAdmin($this, $this->context, $path))->render($failedSave);
     }
 
     public function hookDisplayPaymentReturn($params)

@@ -1,0 +1,239 @@
+{
+  "language": "hu",
+  "title": "Kézikönyv",
+  "settings": "Beállítások",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Beállítások",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "rules",
+        "title": "Utánvételi szabályok",
+        "fields": [
+          {
+            "name": "carrier",
+            "label": "Fuvarozó",
+            "type": "select",
+            "default": null,
+            "meaning": "field:carrier",
+            "text": "Válassza ki a szabályhoz tartozó fuvarozót. A fuvarozó hivatkozása megmarad, amikor a PrestaShop új fuvarozóverziót hoz létre. Különböző fuvarozókhoz hozzon létre külön szabályokat.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "zone",
+            "label": "Fuvarozó zónája",
+            "type": "select",
+            "default": null,
+            "meaning": "field:zone",
+            "text": "Válassza ki a szállítási cím földrajzi zónáját. A szabály csak megfelelő fuvarozó és zóna esetén választható; az első aktív, megfelelő szabály érvényesül.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "type",
+            "label": "Díj típusa",
+            "type": "select",
+            "default": "fixed",
+            "meaning": "field:type",
+            "options": [
+              {
+                "value": "fixed",
+                "label": "Fix összeg",
+                "meaning": "option:type:fixed",
+                "text": "Adja hozzá a megadott pénzösszegű díjat.",
+                "text_language": "hu"
+              },
+              {
+                "value": "percent",
+                "label": "Százalék",
+                "meaning": "option:type:percent",
+                "text": "Számítsa ki a jogosult kosáralap megadott százalékát; a 2 két százalékot jelent.",
+                "text_language": "hu"
+              }
+            ],
+            "text": "Válasszon rögzített díjat vagy százalékot. A számítás alapja a kedvezmények utáni teljes kosárérték adóval, szállítással és ajándékcsomagolással, az utánvét díja nélkül; ez eltér a termékértékre vonatkozó elérhetőségi korlátoktól. A névleges díj a fizetési mód mellett jelenik meg a PrestaShop pénztárában. A fő gomb elküldi a termékek, szabályok és díj aláírt állapotképét; a szerver hozzáadja a díj szolgáltatástermékét, majd ellenőrzi az állapotkép változatlanságát. Nincs külön modulos megerősítő oldal. A kuponok csökkenthetik a díjat; a végösszeg nem haladhatja meg az aláírt, kedvezmények utáni kosárérték és a feltüntetett névleges díj összegét. A megosztott szállítás és a szolgáltatástermékre vonatkozó csoportkedvezmények nem támogatottak.",
+            "text_language": "hu"
+          },
+          {
+            "name": "fee",
+            "label": "Díj",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:fee",
+            "text": "A Rögzített összeghez nem negatív összeget, a Százalékhoz 0 és 100 közötti százalékot adjon meg. Legfeljebb hat tizedesjegy engedélyezett.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "minimum",
+            "label": "Felajánlás ettől az összegtől",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:minimum",
+            "text": "Az utánvét felajánlásához szükséges minimális termékösszeg, adóval, a PrestaShop termékkedvezményei és kosárkuponjai után. A szállítás, ajándékcsomagolás és utánvéti szolgáltatástermékek kimaradnak. Az összeget a kiválasztott áruház alapértelmezett pénznemében adja meg. A pontos minimum megengedett; a nulla kikapcsolja a pozitív alsó határt. Példa: 15 EUR minimum és 10 EUR kedvezményes termékérték esetén az utánvét nem elérhető, akkor sem, ha a szállítás növeli a rendelés végösszegét.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "maximum",
+            "label": "Felajánlás eddig az összegig (0 = korlátlan)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:maximum",
+            "text": "Az utánvét felajánlásának maximális termékösszege, a minimummal azonos, kedvezményes és adót tartalmazó, kizárólag termékeken alapuló számítással. A pontos maximum megengedett; nagyobb összeg elrejti az utánvétet. Az összeget az áruház alapértelmezett pénznemében adja meg. A nulla korlátlant jelent; pozitív maximum nem lehet a minimum alatt. A korlátokat és kuponokat a rendelés megerősítésekor újra ellenőrzi.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "free_from",
+            "label": "Ingyenes ettől az összegtől (0 = kikapcsolva)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:free_from",
+            "text": "Ennél a kedvezmények utáni teljes kosárértéknél, adóval, szállítással és ajándékcsomagolással, az utánvét díja nélkül, az illeszkedő szabály nem számít fel díjat. A nulla a küszöböt kapcsolja ki, nem a szabályt. Ez a küszöb független a termékek minimális és maximális értékétől. A vásárló a PrestaShop fő gombjával erősít meg, külön modulos oldal nélkül. A szerver hozzáadja a díjat, és ellenőrzi a termékek, szabályok és díj aláírt állapotképét; a PrestaShop natív módon alkalmazza a kuponokat. A végösszeg nem haladja meg az aláírt, kedvezmények utáni kosárérték és a feltüntetett névleges díj összegét.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "currencies[]",
+            "label": "Engedélyezett pénznemek",
+            "type": "multiselect",
+            "default": [],
+            "meaning": "field:currencies[]",
+            "text": "Válassza ki az aktív pénznemeket, amelyekben a szabály felajánlható. Legalább egy pénznem kötelező; az üres választás egyetlen pénznemhez sem illeszkedik. A pénzösszegű küszöbök továbbra is az üzlet alapértelmezett pénznemét használják.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "active",
+            "label": "Aktív",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:active",
+            "text": "A bekapcsolás alkalmazhatóvá teszi a szabályt. A kikapcsolás megőrzi, de kizárja a pénztári illesztésből. Több megfelelő szabály esetén ellenőrizze a sorrendet.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "tax_included",
+            "label": "A megadott díj tartalmazza az adót",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:tax_included",
+            "text": "Bekapcsolva a díj adót tartalmazó összeg. Kikapcsolva adó nélküli összeg. Válassza ki a megfelelő adószabálycsoportot, és ellenőrizze a kapott pénztári árat.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "tax_group",
+            "label": "Díj adószabálycsoportja",
+            "type": "select",
+            "default": 0,
+            "meaning": "field:tax_group",
+            "text": "Válassza ki a díj meglévő PrestaShop-adószabálycsoportját; az Adó nélkül nem alkalmaz csoportot. A díj adóját az adószabályok határozzák meg, nem ez az útmutató.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "state",
+            "label": "Kifizetetlen rendelés kezdeti állapota",
+            "type": "select",
+            "default": null,
+            "meaning": "field:state",
+            "text": "A modul automatikusan az Utánvétes rendelés állapotot használja minden utánvétes rendeléshez, a meglévő szabályoknál is. Visszaigazolja a rendelést, de nem jelöli fizetettnek. Bekapcsolja az ügyfél e-mailes értesítését az order_conf rendszersablonnal. Itt más állapot nem választható. Az üzletek közös állapotot használnak; a meglévő rendelések nem változnak.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "deleteJooimCod",
+            "label": "Kijelölt szabály törlése",
+            "type": "action",
+            "default": null,
+            "meaning": "field:deleteJooimCod",
+            "text": "A kijelölt sor törlésikonjával megnyithatja a megerősítő párbeszédablakot. A megerősítés véglegesen csak ezt a szabályt távolítja el a kiválasztott áruházból; a „Mégse” gomb vagy az Escape billentyű változatlanul hagyja. A többi szabály sorrendje megmarad. Töltse újra a listát, ha azt egy másik böngészőlapon módosították.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "@add_rule",
+            "label": "Új szabály hozzáadása",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@add_rule",
+            "text": "Az „Új szabály hozzáadása” külön, üres szabályűrlapot nyit meg, és elrejti a táblázatot. Állítsa be a fuvarozót, a zónát, a pénznemeket, a díjat, az utánvét felajánlásának összeghatárait, az adót és a ki nem fizetett rendelés kezdeti állapotát. A szabály csak sikeres mentéskor jön létre. Az új szabályok a lista végére kerülnek, így a korábbi, feltételeknek megfelelő szabályok megtartják elsőbbségüket.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "@edit_rule",
+            "label": "Szerkesztés",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@edit_rule",
+            "text": "A szabály sorában lévő ceruzaikonnal megnyithatja a kitöltött űrlapot a táblázat nélkül. A mentés a meglévő helyén frissíti a szabályt, nem készít másolatot. Ha egy másik adminisztrátor módosítja a listát, mentés előtt töltse újra.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "@back_rules",
+            "label": "Vissza a szabályokhoz",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@back_rules",
+            "text": "A „Vissza a szabályokhoz” a megnyitott űrlap mentése nélkül visszatér a táblázathoz. A nem mentett módosítások elvesznek.",
+            "text_language": "hu",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Műveletek",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Mentés",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "A „Mentés” ellenőrzi a megnyitott szabályt, menti a kiválasztott áruházhoz, és visszatér a táblázathoz. Önmagában a mezők vagy kapcsolók módosítása semmit nem ment el. A „Vissza a szabályokhoz” elveti a nem mentett módosításokat.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Frissítések ellenőrzése",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Ellenőrizze a legújabb stabil GitHub-kiadás metaadatait. Nem tölt le és nem telepít kódot. A telepített verzió, a legújabb verzió és az ellenőrzés UTC-időpontja külön értékek; az elérhetetlenség nem jelent naprakészséget. Csak a kiadás telepítési ZIP-jét telepítse a hozzá tartozó SHA256-tal.",
+            "text_language": "hu",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Keresse meg a konfigurációs űrlappal azonos lapot és beállításnevet. Minden bejegyzés ismerteti a hatást, a megadandó értéket és a lehetőségeket. Egy üzlet beállításait módosítsa, majd használja az adott rész Mentés gombját.",
+      "default": "Alapértelmezett érték",
+      "expected": "Mit kell megadni / kiválasztani",
+      "choices": "Elérhető lehetőségek",
+      "on": "Bekapcsolva",
+      "off": "Kikapcsolva",
+      "empty": "Üres",
+      "action": "Művelet; nincs mentett érték",
+      "dynamic": "Az áruháztól / a kiválasztott nyelvtől függ"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

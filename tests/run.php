@@ -37,6 +37,15 @@ define('_PS_VERSION_', '8.2.0');
 define('_DB_NAME_', 'contract_database');
 define('_DB_PREFIX_', 'contract_');
 #[AllowDynamicProperties] class PaymentModule {
+    public $quantityHookRegistered = true;
+    public $hookRegistrationAllowed = true;
+    public $hookRegistrationCalls = array();
+    public function isRegisteredInHook($hook) { return $this->quantityHookRegistered; }
+    public function registerHook($hook, $shops = null) {
+        $this->hookRegistrationCalls[]=array($hook,$shops);
+        if (!$this->hookRegistrationAllowed) { return false; }
+        $this->quantityHookRegistered=true;return true;
+    }
     public function l($text, $specific = false, $locale = null) {
         if ($locale === null) { return $text; }
         $GLOBALS['_MODULES'] = array('temporary_locale' => $locale);
@@ -44,13 +53,23 @@ define('_DB_PREFIX_', 'contract_');
         $catalogue = json_decode(file_get_contents(__DIR__.'/../tools/translations.json'), true);
         return $catalogue[$text][substr($locale, 0, 2)] ?? $text;
     }
+    public function display($file,$template) { return '<div class="jooim-cod-payment-information"></div>'; }
     public function displayError($text) { return $text; }
     public function displayConfirmation($text) { return $text; }
 }
 class Module { public static $payments = array(array('name' => 'jooim_cash_on_delivery')); public static function getPaymentModules() { return self::$payments; } }
-class ModuleFrontController {}
+#[AllowDynamicProperties] class ModuleFrontController {
+    public $auth = false;
+    // Native PS8/9 FrontController::init authentication gate (other initialization is synthetic).
+    public function init() {
+        if ($this->auth && !$this->context->customer->isLogged()) { Tools::redirect('authentication'); }
+    }
+    public function initContent() {}
+    public function setTemplate($template) { $this->template=$template; }
+}
 class OrderController {}
 class CartController {}
+class PrestaShopLogger { public static $logs=array();public static $fail=false;public static function addLog($message,$severity=1){if(self::$fail){throw new RuntimeException('Synthetic logger unavailable');}self::$logs[]=array($message,$severity);} }
 class PrestaShopException extends Exception {}
 class Shop {
     const CONTEXT_SHOP = 1;
@@ -68,7 +87,8 @@ class Shop {
     public static function getContextListShopID() { return self::$scope === self::CONTEXT_GROUP ? array(1, 2) : array(1, 2, 3); }
 }
 class Configuration {
-    public static $values = array('PS_CURRENCY_DEFAULT' => 1, 'PS_TAX_ADDRESS_TYPE' => 'id_address_delivery', 'PS_SHOP_DEFAULT' => 1);
+    public static function loadConfiguration() {}
+    public static $values = array('PS_CURRENCY_DEFAULT' => 1, 'PS_TAX_ADDRESS_TYPE' => 'id_address_delivery', 'PS_SHOP_DEFAULT' => 1, 'JOOIM_COD_ORDER_STATE'=>12, 'PS_LANG_DEFAULT'=>1);
     public static $shops = array();
     public static $groups = array();
     public static function get($key, $lang = null, $group = null, $shop = null, $default = false) {
@@ -84,7 +104,11 @@ class Configuration {
     }
     public static function updateGlobalValue($key, $value) { self::$values[$key] = $value; return true; }
 }
-class Validate { public static function isLoadedObject($object) { return !empty($object->id); } }
+class Validate {
+    public static function isLoadedObject($object) { return !empty($object->id); }
+    // Exact native PS8.2/9.0 Validate::isNegativePrice rule; rejects excessive float decimals.
+    public static function isNegativePrice($price) { return preg_match('/^[-]?[0-9]{1,10}(\.[0-9]{1,9})?$/', $price); }
+}
 class Order {
     public static $ordered = false;
     public static function getIdByCartId($id) { return self::$ordered ? 42 : 0; }
@@ -96,16 +120,19 @@ class Customer {
     public static function getDefaultGroupId($id) { return 1; }
 }
 class Carrier {
+    const ALL_CARRIERS=5;
+    public static function getCarriers(...$args){return array(array('id_carrier'=>11,'id_reference'=>7,'name'=>'DPD &amp; Parcel'));}
     public $id; public $id_reference = 7; public $active = true; public $deleted = false;
     public function __construct($id) { $this->id = $id; }
     public static $shops = array(1, 2, 3);
     public function isAssociatedToShop($shop) { return in_array($shop, self::$shops, true); }
 }
 class Currency {
-    public $id; public $conversion_rate; public $precision = 2; public $active = true; public $deleted = false;
+    public static function getCurrencies(...$args){return array(array('id_currency'=>1,'iso_code'=>'EUR'),array('id_currency'=>3,'iso_code'=>'CZK'));}
+    public $id; public $iso_code; public $conversion_rate; public $precision = 2; public $active = true; public $deleted = false;
     public static $shops = array(1, 2, 3);
     public function isAssociatedToShop($shop) { return in_array($shop, self::$shops, true); }
-    public function __construct($id) { $this->id = $id; $this->conversion_rate = $id === 3 ? 25 : 1; }
+    public function __construct($id) { $this->id = $id; $this->iso_code=$id===3?'CZK':'EUR'; $this->conversion_rate = $id === 3 ? 25 : 1; }
 }
 class Address {
     public $id; public $vat_number; public $id_country;
@@ -113,9 +140,20 @@ class Address {
     public function __construct($id) { $this->id = $id; $this->vat_number = self::$vat; $this->id_country = self::$country; }
     public static function getZoneById($id) { return 2; }
 }
-class OrderState {
-    public $id; public $paid; public $deleted = false; public static $forcePaid = false;
-    public function __construct($id) { $this->id = $id; $this->paid = self::$forcePaid; }
+#[AllowDynamicProperties] class OrderState {
+    public static $rows=array(), $saves=0, $failSave=false, $forcePaid=false, $legacy=true;
+    public $id=0, $paid=false, $deleted=false, $module_name='', $logable=false, $send_email=false, $name=array(), $template=array();
+    public function __construct($id=0) {
+        if(isset(self::$rows[$id])){foreach(self::$rows[$id] as $key=>$value){$this->$key=$value;}}
+        elseif($id===12 && self::$legacy){$this->id=12;$this->module_name='jooim_cash_on_delivery';$this->logable=true;$this->send_email=true;foreach(Language::getLanguages(false) as $l){$this->name[$l['id_lang']]='Cash on delivery order';$this->template[$l['id_lang']]='order_conf';}}
+        elseif($id){$this->id=$id;}
+        if(self::$forcePaid){$this->paid=true;}
+    }
+    public function save(){++self::$saves;if(self::$failSave){return false;}if(!$this->id){$this->id=100+count(self::$rows);}self::$rows[$this->id]=get_object_vars($this);return true;}
+    public static function getOrderStates($lang){
+        $result=self::$legacy?array(array('id_order_state'=>12,'name'=>'Awaiting COD','paid'=>false,'module_name'=>'jooim_cash_on_delivery'),array('id_order_state'=>13,'name'=>'Paid','paid'=>true)):array();
+        foreach(self::$rows as $id=>$row){$row['id_order_state']=$id;$row['name']=$row['name'][$lang]??'Cash on delivery order';$result[]=$row;}return $result;
+    }
 }
 #[AllowDynamicProperties] class Product {
     public $id; public $available_for_order = true; public $active = true; public $is_virtual = true; public $id_tax_rules_group = 5;
@@ -137,6 +175,13 @@ class Language {
             array('id_lang' => 5, 'iso_code' => 'fr', 'locale' => 'fr-FR'), array('id_lang' => 6, 'iso_code' => 'pl', 'locale' => 'pl-PL'),
             array('id_lang' => 7, 'iso_code' => 'ar', 'locale' => 'ar-SA'));
     }
+}
+class StockAvailable {
+    public static $quantities=array(),$ordering=array(),$writes=array(),$fail=false;
+    public static function getQuantityAvailableByProduct($id,$attribute=null,$shop=null){return self::$quantities[$shop][$id]??1000000000;}
+    public static function outOfStock($id,$shop=null){return self::$ordering[$shop][$id]??1;}
+    public static function setQuantity($id,$attribute,$quantity,$shop=null,$movement=true){self::$writes[]=array('quantity',$id,$shop,$quantity,$movement);if(!self::$fail){self::$quantities[$shop][$id]=$quantity;}}
+    public static function setProductOutOfStock($id,$value,$shop=null){self::$writes[]=array('ordering',$id,$shop,$value);if(!self::$fail){self::$ordering[$shop][$id]=$value;}}
 }
 class GroupReduction { public static function getValueForProduct($id, $group) { return false; } }
 class Group { public static $reduction = 0; public static function getReductionByIdGroup($id) { return self::$reduction; } }
@@ -173,15 +218,28 @@ class Db {
 function pSQL($value) { return $value; }
 #[AllowDynamicProperties] class SpecificPrice {
     public static $prices = array();
-    public function add() { self::$prices[$this->id_cart][$this->id_product] = $this->price; return true; }
+    public static $failAdd = false;
+    public function add() { if (!Validate::isNegativePrice($this->price)) { throw new PrestaShopException('Synthetic SpecificPrice price validation failure'); } if (self::$failAdd) { return false; } self::$prices[$this->id_cart][$this->id_product] = $this->price; return true; }
     public static function deleteByIdCart($cart, $product, $attribute) { unset(self::$prices[$cart][$product]); }
     public static function flushCache() {}
 }
+class Context { public static function getContext() { return (object) array('language'=>(object) array('iso_code'=>'en')); } }
+class CartRule {
+    const FILTER_ACTION_ALL=1;
+    public $id=1,$valid=true,$reduction_percent=0,$reduction_amount=0,$reduction_product=0,$free_shipping=0;
+    public function checkValidity($context,$already=false,$display=true) { return $this->valid ? false : 'Invalid test coupon'; }
+    public static function cleanCache() {}
+}
+class Cache { public static $cleaned=array();public static function clean($pattern) { self::$cleaned[]=$pattern; } }
 class Cart {
+    public function __construct() {}
     const BOTH = 3;
+    const ONLY_PRODUCTS = 1;
+    const BOTH_WITHOUT_SHIPPING = 4;
     public $id = 10; public $id_customer = 1; public $id_address_delivery = 2; public $id_address_invoice = 3;
     public $id_shop = 1; public $id_currency = 1; public $id_carrier = 11;
     public $discounts = array(); public $packages = 1; public $virtual = false; public $items = array(99 => 30);
+    public $shipping = 0; public $wrapping = 0; public $productDiscount = 0;
     public function getProducts($refresh = false) {
         $result = array();
         foreach ($this->items as $id => $value) { $result[] = array('id_product' => $id, 'reference' => isset(Product::$owners[$id]) ? 'JOOIM-COD-SERVICE' : 'ORDINARY'); }
@@ -190,13 +248,38 @@ class Cart {
     public function getCartRules() { return $this->discounts; }
     public function isVirtualCart() { return $this->virtual; }
     public function getPackageList() { return array(array_fill(0, $this->packages, array())); }
-    public function getOrderTotal($tax, $type) { return array_sum($this->items); }
+    public function getOrderTotal($tax, $type, $products = null) {
+        $items=$this->items;
+        if ($products !== null) { $items=array_intersect_key($items,array_flip(array_column($products,'id_product'))); }
+        if ($tax && !Tax::$excluded) {
+            foreach ($items as $id=>$price) { if (isset(Product::$owners[$id])) { $items[$id]=$price*1.23; } }
+        }
+        $total=max(0,array_sum($items)-$this->productDiscount);$shipping=$this->shipping;
+        if ($type!==self::ONLY_PRODUCTS) {
+            foreach($this->discounts as $row) {
+                if (!isset($row['obj'])) { continue; }
+                $rule=$row['obj'];
+                $total=max(0,$total*(1-$rule->reduction_percent/100)-$rule->reduction_amount);
+                if ($rule->free_shipping) { $shipping=0; }
+            }
+        }
+        return in_array($type,array(self::ONLY_PRODUCTS,self::BOTH_WITHOUT_SHIPPING),true)?$total:$total+$shipping+$this->wrapping;
+    }
     public function deleteProduct($product, $attribute) { unset($this->items[$product]); }
     public function updateQty($qty, $product, $attribute, $custom, $operator, $address) {
         $this->items[$product] = SpecificPrice::$prices[$this->id][$product]; return true;
     }
     public static function resetStaticCache() {}
 }
+eval('namespace PrestaShop\\PrestaShop\\Core\\Payment; class PaymentOption {
+    public $inputs=array(),$action,$label,$additional;
+    public function setModuleName($name){return $this;}
+    public function setAction($action){$this->action=$action;return $this;}
+    public function setCallToActionText($label){$this->label=$label;return $this;}
+    public function setInputs($inputs){$this->inputs=$inputs;return $this;}
+    public function getInputs(){return $this->inputs;}
+    public function setAdditionalInformation($information){$this->additional=$information;return $this;}
+}');
 require_once __DIR__.'/../jooim_cash_on_delivery.php';
 $module = (new ReflectionClass('Jooim_cash_on_delivery'))->newInstanceWithoutConstructor();
 $module->name = 'jooim_cash_on_delivery';
@@ -359,7 +442,7 @@ class JooimCodAdminContractModule extends Jooim_cash_on_delivery {
 $admin = (new ReflectionClass('JooimCodAdminContractModule'))->newInstanceWithoutConstructor();
 $admin->name = $module->name;
 $admin->displayName = 'Cash on Delivery – COD Payment';
-$admin->version = '1.2.0';
+$admin->version = '1.00.00';
 $admin->context = (object) array('shop' => new Shop(2), 'employee' => new class {
     public function hasAuthOnShop($id) { return $id === 1; }
 });
@@ -429,7 +512,7 @@ class JooimCodUpdateContractModule extends Jooim_cash_on_delivery {
     public function updatePanel() { return $this->renderUpdateCheckPanel(); }
 }
 $updates = (new ReflectionClass('JooimCodUpdateContractModule'))->newInstanceWithoutConstructor();
-$updates->name = $module->name; $updates->version = '1.2.0';
+$updates->name = $module->name; $updates->version = '1.00.00';
 $updates->response = array('success' => false, 'http_code' => 404, 'body' => '', 'error' => 'HTTP 404');
 $result = $updates->checkUpdate(true);
 check($result['status'] === 'unavailable' && $result['version'] === '', 'No public release or private repository represented explicitly');
@@ -449,7 +532,7 @@ $updates->response['body'] = json_encode(array('tag_name' => 'v1.3.0'));
 $result = $updates->checkUpdate(true);
 check($result['version'] === '1.3.0' && $result['status'] === 'ok', 'Valid release version parsed');
 check(strpos($updates->updatePanel(), 'A new module version is available.') !== false, 'Newer published version has correct update status');
-$updates->response['body'] = json_encode(array('tag_name' => '1.2.0'));
+$updates->response['body'] = json_encode(array('tag_name' => '1.00.00'));
 $updates->checkUpdate(true);
 check(strpos($updates->updatePanel(), 'Module is up to date.') !== false, 'Matching published version is up to date');
 Configuration::$values['JOOIM_COD_GITHUB_CHECKED_AT'] = date('Y-m-d H:i:s', time() - 21601);
@@ -459,7 +542,7 @@ check($updates->calls === $before + 1, 'Expired update cache refreshes');
 
 // Catalogue keys and template/PHP sources must match for all six languages.
 $contexts = array();
-foreach (array('jooim_cash_on_delivery.php', 'classes/JooboxMarketing.php') as $file) {
+foreach (array('jooim_cash_on_delivery.php', 'classes/JooboxMarketing.php', 'classes/RulesAdmin.php') as $file) {
     preg_match_all("/(?:\\\$this->l|JooimCodLanguageCatalog::message)\\('([^']*)'/", file_get_contents(__DIR__.'/../'.$file), $matches);
     foreach ($matches[1] as $text) { $contexts[$text]['jooim_cash_on_delivery'] = true; }
 }

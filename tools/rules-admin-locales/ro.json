@@ -1,0 +1,19 @@
+{
+  "labels": {
+    "Actions": "Acțiuni",
+    "Back to rules": "Înapoi la reguli",
+    "Delete this rule?": "Ștergeți această regulă?",
+    "This action cannot be undone.": "Această acțiune nu poate fi anulată.",
+    "Cancel": "Anulează",
+    "No rules have been created yet.": "Nu a fost creată încă nicio regulă.",
+    "Rules are being updated. Please try again.": "Regulile sunt în curs de actualizare. Încercați din nou.",
+    "Rule settings changed. Reload the list and try again.": "Setările regulilor s-au modificat. Reîncărcați lista și încercați din nou."
+  },
+  "messages": {
+    "field:@add_rule": "„Adaugă regulă nouă” deschide un formular separat, gol, pentru regulă și ascunde tabelul. Configurați transportatorul, zona, monedele, taxa, limitele pentru oferirea plății ramburs, impozitul și starea inițială a comenzii neplătite. Regula este creată numai după salvarea cu succes. Regulile noi sunt adăugate la sfârșit, astfel încât regulile anterioare care corespund condițiilor își păstrează prioritatea.",
+    "field:@edit_rule": "Folosiți pictograma creion din rândul unei reguli pentru a deschide formularul completat al acesteia fără tabel. Salvarea actualizează regula în poziția existentă; nu creează o copie. Dacă un alt administrator modifică lista, reîncărcați-o înainte de salvare.",
+    "field:@back_rules": "„Înapoi la reguli” revine la tabel fără a salva formularul deschis. Modificările nesalvate sunt abandonate.",
+    "field:deleteJooimCod": "Folosiți pictograma de ștergere din rândul selectat pentru a deschide dialogul de confirmare. Confirmarea elimină definitiv doar acea regulă din magazinul selectat; „Anulează” sau tasta Escape o lasă neschimbată. Regulile rămase își păstrează ordinea. Reîncărcați lista dacă a fost modificată într-o altă filă a browserului.",
+    "save": "„Salvează” validează regula deschisă, o salvează pentru magazinul selectat și revine la tabel. Simpla editare a câmpurilor sau comutatoarelor nu salvează nimic. „Înapoi la reguli” abandonează modificările nesalvate."
+  }
+}

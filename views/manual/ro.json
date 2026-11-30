@@ -1,0 +1,239 @@
+{
+  "language": "ro",
+  "title": "Manual",
+  "settings": "Setări",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Setări",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "rules",
+        "title": "Reguli pentru plata ramburs",
+        "fields": [
+          {
+            "name": "carrier",
+            "label": "Transportator",
+            "type": "select",
+            "default": null,
+            "meaning": "field:carrier",
+            "text": "Alegeți transportatorul căruia i se aplică regula. Referința transportatorului se păstrează când PrestaShop creează o nouă versiune a acestuia. Creați reguli separate pentru transportatori diferiți.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "zone",
+            "label": "Zona transportatorului",
+            "type": "select",
+            "default": null,
+            "meaning": "field:zone",
+            "text": "Alegeți zona geografică a adresei de livrare. Trebuie să corespundă atât transportatorul, cât și zona; se aplică prima regulă activă corespunzătoare.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "type",
+            "label": "Tipul taxei",
+            "type": "select",
+            "default": "fixed",
+            "meaning": "field:type",
+            "options": [
+              {
+                "value": "fixed",
+                "label": "Sumă fixă",
+                "meaning": "option:type:fixed",
+                "text": "Adăugați comisionul monetar introdus.",
+                "text_language": "ro"
+              },
+              {
+                "value": "percent",
+                "label": "Procent",
+                "meaning": "option:type:percent",
+                "text": "Calculați procentul introdus din baza eligibilă a coșului; 2 înseamnă două procente.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Alegeți o taxă fixă sau un procent. Baza de calcul este totalul coșului după reduceri, inclusiv taxele, transportul și ambalarea cadou, fără taxa de ramburs; aceasta diferă de limitele de disponibilitate bazate pe valoarea produselor. Taxa nominală este afișată lângă metoda de plată în finalizarea comenzii PrestaShop. Butonul principal trimite o captură semnată a produselor, regulilor și taxei; serverul adaugă produsul de serviciu pentru taxă și verifică dacă starea a rămas neschimbată. Modulul nu are o pagină separată de confirmare. Cupoanele pot reduce taxa; suma finală nu poate depăși totalul semnat al coșului după reduceri plus taxa nominală afișată. Expedierile separate și reducerile de grup pentru produsul de serviciu nu sunt acceptate.",
+            "text_language": "ro"
+          },
+          {
+            "name": "fee",
+            "label": "Taxă",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:fee",
+            "text": "Introduceți o sumă nenegativă pentru Sumă fixă sau un procent de la 0 la 100 pentru Procent. Sunt acceptate până la șase zecimale.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "minimum",
+            "label": "Oferă de la suma",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:minimum",
+            "text": "Totalul minim al produselor pentru oferirea rambursului, cu taxe incluse și după reducerile native de produs și cupoanele coșului. Livrarea, ambalajul cadou și produsele de serviciu pentru ramburs sunt excluse. Introduceți suma în moneda implicită a magazinului selectat. Minimul exact este permis; zero dezactivează limita inferioară pozitivă. Exemplu: minimum 15 EUR și produse reduse de 10 EUR nu oferă ramburs chiar dacă livrarea mărește totalul comenzii.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "maximum",
+            "label": "Oferă până la suma (0 = nelimitat)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:maximum",
+            "text": "Totalul maxim al produselor pentru oferirea rambursului, pe aceeași bază exclusiv de produse după reduceri, cu taxe incluse, ca minimul. Maximul exact este permis; o sumă mai mare ascunde rambursul. Introduceți suma în moneda implicită a magazinului. Zero înseamnă nelimitat; un maxim pozitiv nu poate fi sub minim. Limitele și cupoanele se verifică din nou la confirmarea comenzii.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "free_from",
+            "label": "Gratuit de la (0 = dezactivat)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:free_from",
+            "text": "La acest total al coșului după reduceri, inclusiv taxele, transportul și ambalarea cadou, fără taxa de ramburs, regula corespunzătoare nu percepe taxa. Zero dezactivează pragul, nu regula. Acest prag este separat de valoarea minimă și maximă a produselor. Cumpărătorul confirmă prin butonul principal PrestaShop, fără o pagină separată a modulului. Serverul adaugă taxa și verifică captura semnată a produselor, regulilor și taxei; PrestaShop aplică nativ cupoanele. Suma finală nu depășește totalul semnat al coșului după reduceri plus taxa nominală afișată.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "currencies[]",
+            "label": "Monede permise",
+            "type": "multiselect",
+            "default": [],
+            "meaning": "field:currencies[]",
+            "text": "Selectați monedele active în care poate fi oferită această regulă. Trebuie selectată cel puțin una; o selecție goală nu corespunde niciunei monede. Pragurile monetare folosesc în continuare moneda implicită a magazinului.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "active",
+            "label": "Activă",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:active",
+            "text": "Activat face regula eligibilă. Dezactivat o păstrează, dar o exclude din selecția la finalizarea comenzii. Verificați ordinea regulilor dacă mai multe corespund.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "tax_included",
+            "label": "Taxa introdusă include impozitul",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:tax_included",
+            "text": "Activat consideră comisionul introdus ca incluzând taxe. Dezactivat îl consideră fără taxe. Alegeți grupul corespunzător de reguli fiscale și verificați prețul rezultat la finalizarea comenzii.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "tax_group",
+            "label": "Grup de reguli fiscale pentru taxă",
+            "type": "select",
+            "default": 0,
+            "meaning": "field:tax_group",
+            "text": "Selectați grupul existent de reguli fiscale PrestaShop pentru comision; Fără taxe nu aplică niciun grup. Regulile fiscale determină taxa rezultată a comisionului, nu acest manual.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "state",
+            "label": "Starea inițială a comenzii neachitate",
+            "type": "select",
+            "default": null,
+            "meaning": "field:state",
+            "text": "Modulul utilizează automat starea Comandă cu plata ramburs pentru toate aceste comenzi, inclusiv regulile existente. Confirmă comanda fără a o marca drept plătită. Activează notificările clientului cu șablonul de sistem order_conf. Aici nu se poate alege altă stare. Magazinele folosesc aceeași stare; comenzile existente nu se modifică.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "deleteJooimCod",
+            "label": "Șterge regula selectată",
+            "type": "action",
+            "default": null,
+            "meaning": "field:deleteJooimCod",
+            "text": "Folosiți pictograma de ștergere din rândul selectat pentru a deschide dialogul de confirmare. Confirmarea elimină definitiv doar acea regulă din magazinul selectat; „Anulează” sau tasta Escape o lasă neschimbată. Regulile rămase își păstrează ordinea. Reîncărcați lista dacă a fost modificată într-o altă filă a browserului.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "@add_rule",
+            "label": "Adaugă o regulă nouă",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@add_rule",
+            "text": "„Adaugă regulă nouă” deschide un formular separat, gol, pentru regulă și ascunde tabelul. Configurați transportatorul, zona, monedele, taxa, limitele pentru oferirea plății ramburs, impozitul și starea inițială a comenzii neplătite. Regula este creată numai după salvarea cu succes. Regulile noi sunt adăugate la sfârșit, astfel încât regulile anterioare care corespund condițiilor își păstrează prioritatea.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "@edit_rule",
+            "label": "Editează",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@edit_rule",
+            "text": "Folosiți pictograma creion din rândul unei reguli pentru a deschide formularul completat al acesteia fără tabel. Salvarea actualizează regula în poziția existentă; nu creează o copie. Dacă un alt administrator modifică lista, reîncărcați-o înainte de salvare.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "@back_rules",
+            "label": "Înapoi la reguli",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@back_rules",
+            "text": "„Înapoi la reguli” revine la tabel fără a salva formularul deschis. Modificările nesalvate sunt abandonate.",
+            "text_language": "ro",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operații",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Salvează",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "„Salvează” validează regula deschisă, o salvează pentru magazinul selectat și revine la tabel. Simpla editare a câmpurilor sau comutatoarelor nu salvează nimic. „Înapoi la reguli” abandonează modificările nesalvate.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Verificare actualizări",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Verificați metadatele ultimei versiuni stabile de pe GitHub. Nu descarcă și nu instalează cod. Versiunea instalată, ultima versiune și ora verificării UTC sunt valori diferite; indisponibil nu înseamnă actualizat. Instalați numai arhiva ZIP de instalare a versiunii, cu SHA256 aferent.",
+            "text_language": "ro",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Găsiți aceeași filă și denumire a setării ca în formularul de configurare. Fiecare intrare explică efectul, ce trebuie introdus și opțiunile disponibile. Modificați setările unui magazin, apoi folosiți butonul Salvare din secțiunea respectivă.",
+      "default": "Valoare implicită",
+      "expected": "Ce să introduceți / alegeți",
+      "choices": "Opțiuni disponibile",
+      "on": "Activat",
+      "off": "Dezactivat",
+      "empty": "Gol",
+      "action": "Acțiune; fără valoare salvată",
+      "dynamic": "Depinde de magazin / limba selectată"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "labels": {
+    "Actions": "Dejanja",
+    "Back to rules": "Nazaj na pravila",
+    "Delete this rule?": "Ali želite izbrisati to pravilo?",
+    "This action cannot be undone.": "Tega dejanja ni mogoče razveljaviti.",
+    "Cancel": "Prekliči",
+    "No rules have been created yet.": "Ustvarjeno ni še nobeno pravilo.",
+    "Rules are being updated. Please try again.": "Pravila se posodabljajo. Poskusite znova.",
+    "Rule settings changed. Reload the list and try again.": "Nastavitve pravil so se spremenile. Znova naložite seznam in poskusite znova."
+  },
+  "messages": {
+    "field:@add_rule": "»Dodaj novo pravilo« odpre ločen prazen obrazec pravila in skrije tabelo. Nastavite prevoznika, območje, valute, pristojbino, meje za ponudbo plačila po povzetju, davek in začetni status neplačanega naročila. Pravilo se ustvari šele po uspešnem shranjevanju. Nova pravila se dodajo na konec, zato predhodna pravila, ki ustrezajo pogojem, ohranijo prednost.",
+    "field:@edit_rule": "Z ikono svinčnika v vrstici pravila odprite njegov izpolnjeni obrazec brez tabele. Shranjevanje posodobi pravilo na obstoječem mestu in ne ustvari kopije. Če drug skrbnik spremeni seznam, ga pred shranjevanjem znova naložite.",
+    "field:@back_rules": "»Nazaj na pravila« vas vrne v tabelo brez shranjevanja odprtega obrazca. Neshranjene spremembe se zavržejo.",
+    "field:deleteJooimCod": "Z ikono za brisanje v izbrani vrstici odprite potrditveno pogovorno okno. Potrditev trajno odstrani samo to pravilo iz izbrane trgovine; »Prekliči« ali tipka Escape ga pusti nespremenjenega. Preostala pravila ohranijo svoj vrstni red. Seznam znova naložite, če je bil spremenjen v drugem zavihku brskalnika.",
+    "save": "»Shrani« preveri odprto pravilo, ga shrani za izbrano trgovino in vas vrne v tabelo. Samo urejanje polj ali stikal ne shrani ničesar. »Nazaj na pravila« zavrže neshranjene spremembe."
+  }
+}

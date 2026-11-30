@@ -1,0 +1,24 @@
+{
+  "8.0.0": {
+    "classes/Cart.php": "5b6920630094aa5ada16980722d884fe7e56d764a44916a89730cb40204aa412",
+    "src/Core/Cart/Calculator.php": "8d12c3ecacb99b631c1c06eb05d16bc57d2c13154080bebb122cf8417e0dc476",
+    "src/Core/Cart/CartRow.php": "d93825487522685a7c36cab3cf3dfc07d50acbbdc4fc14a15d1d5a63822ebbb3",
+    "src/Core/Cart/CartRuleCalculator.php": "a7bbed2a6c19e9583d3b0e700ad355a3fe8005ad7e393ddfe0ecf397162f83e2",
+    "src/Core/Cart/CartRuleData.php": "2f4563e830ad9252a74bab95492567b98e4f6d439b396cfd359317797bbbd610",
+    "src/Core/Cart/CartRowCollection.php": "69c45c0c47089da2e1c37c3eddb9629d65a46b3034015a4d0621e2df1626308d",
+    "src/Core/Cart/CartRuleCollection.php": "35aa6cd0327140e38312c58c7e65f14a937cae1c3d9c0ee9512eb26a03191b2f",
+    "src/Core/Cart/Fees.php": "9b988c2bd41927b06c5128ebdf142127d3338a1e57b64bfe33dda2262321b646",
+    "src/Core/Cart/AmountImmutable.php": "90b8689b9a4cbc2913d70e34fbd97197a04ceac8eac88fbe1d9f24e930d69369"
+  },
+  "9.0.0": {
+    "classes/Cart.php": "803dd0faea55304304da170d68ac1331e02ded92c6f3d20aa19570457b2e6518",
+    "src/Core/Cart/Calculator.php": "943fb2914f06fea4e0c77c06f7e717ce81235bd66edfa5d9211bbdaaafae7b23",
+    "src/Core/Cart/CartRow.php": "55b5e54dc1c50a48cef1c221ff13839f660ded13da1cd1e62a212be306c9adba",
+    "src/Core/Cart/CartRuleCalculator.php": "3720b0a984faf5740e4b8ac7fcf7bfa717ec08a428b73fdc77490a571ef3ffad",
+    "src/Core/Cart/CartRuleData.php": "e21a4ac8b77203ff410d9a2b357cd810331486ef82901e20398345dea7e7a03f",
+    "src/Core/Cart/CartRowCollection.php": "0b42aa1686d2a4093d592db2384c3cd532a056dd692e0b31dce23f10c1e51e03",
+    "src/Core/Cart/CartRuleCollection.php": "267ab46bde44786716bba7515be315106e0bd505f9b06799f1b4833bbe5fc490",
+    "src/Core/Cart/Fees.php": "9b988c2bd41927b06c5128ebdf142127d3338a1e57b64bfe33dda2262321b646",
+    "src/Core/Cart/AmountImmutable.php": "16a3c00541b916f2c55a15cf84c8096956627b4720392db66e442e008ca4d6e0"
+  }
+}

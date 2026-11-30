@@ -1,0 +1,19 @@
+{
+  "labels": {
+    "Actions": "Handlinger",
+    "Back to rules": "Tilbage til regler",
+    "Delete this rule?": "Slet denne regel?",
+    "This action cannot be undone.": "Denne handling kan ikke fortrydes.",
+    "Cancel": "Annuller",
+    "No rules have been created yet.": "Der er endnu ikke oprettet nogen regler.",
+    "Rules are being updated. Please try again.": "Reglerne opdateres. Prøv igen.",
+    "Rule settings changed. Reload the list and try again.": "Regelindstillingerne er ændret. Genindlæs listen, og prøv igen."
+  },
+  "messages": {
+    "field:@add_rule": "Tilføj ny regel åbner en separat, tom regelformular og skjuler tabellen. Angiv transportør, zone, valutaer, gebyr, beløbsgrænser for at tilbyde efterkrav, moms og den første ordrestatus for en ubetalt ordre. Reglen oprettes først, når Gem gennemføres. Nye regler tilføjes nederst, så tidligere matchende regler bevarer deres prioritet.",
+    "field:@edit_rule": "Brug blyantsikonet i en regelrække til at åbne den udfyldte formular uden tabellen. Gem opdaterer reglen på dens nuværende plads og opretter ikke en kopi. Hvis en anden administrator ændrer listen, skal du genindlæse den, før du gemmer.",
+    "field:@back_rules": "Tilbage til regler viser tabellen igen uden at gemme den åbne formular. Ikke-gemte ændringer kasseres.",
+    "field:deleteJooimCod": "Brug sletteikonet i den valgte række til at åbne en bekræftelsesdialog. En bekræftelse sletter kun denne regel permanent fra den valgte butik. Annuller eller Escape lader den være uændret. De øvrige regler bevarer deres rækkefølge. Genindlæs listen, hvis den er ændret i en anden browserfane.",
+    "save": "Gem validerer den åbne regel, gemmer den for den valgte butik og viser tabellen igen. Ændringer af felter eller kontakter bliver ikke gemt automatisk. Tilbage til regler kasserer ikke-gemte ændringer."
+  }
+}

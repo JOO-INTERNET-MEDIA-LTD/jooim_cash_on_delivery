@@ -1,0 +1,19 @@
+{
+  "labels": {
+    "Actions": "Veiksmai",
+    "Back to rules": "Grįžti į taisykles",
+    "Delete this rule?": "Ištrinti šią taisyklę?",
+    "This action cannot be undone.": "Šio veiksmo atšaukti negalima.",
+    "Cancel": "Atšaukti",
+    "No rules have been created yet.": "Dar nesukurta jokių taisyklių.",
+    "Rules are being updated. Please try again.": "Taisyklės atnaujinamos. Bandykite dar kartą.",
+    "Rule settings changed. Reload the list and try again.": "Taisyklių nustatymai pasikeitė. Įkelkite sąrašą iš naujo ir bandykite dar kartą."
+  },
+  "messages": {
+    "field:@add_rule": "„Pridėti naują taisyklę“ atveria atskirą tuščią taisyklės formą ir paslepia lentelę. Nustatykite vežėją, zoną, valiutas, mokestį, mokėjimo pristatant siūlymo sumų ribas, apmokestinimą ir pradinę neapmokėto užsakymo būseną. Taisyklė sukuriama tik sėkmingai išsaugojus. Naujos taisyklės pridedamos sąrašo pabaigoje, todėl ankstesnės sąlygas atitinkančios taisyklės išlaiko savo prioritetą.",
+    "field:@edit_rule": "Taisyklės eilutėje esančia pieštuko piktograma atverkite užpildytą jos formą be lentelės. Išsaugojus atnaujinama taisyklė esamoje vietoje, o ne sukuriama kopija. Jei kitas administratorius pakeičia sąrašą, prieš išsaugodami įkelkite jį iš naujo.",
+    "field:@back_rules": "„Grįžti į taisykles“ grąžina į lentelę neišsaugant atvertos formos. Neišsaugoti pakeitimai atmetami.",
+    "field:deleteJooimCod": "Pasirinktos eilutės trynimo piktograma atveria patvirtinimo dialogo langą. Patvirtinus visam laikui pašalinama tik ši taisyklė iš pasirinktos parduotuvės; „Atšaukti“ arba klavišas Escape palieka ją nepakeistą. Likusių taisyklių eilės tvarka išlieka. Įkelkite sąrašą iš naujo, jei jis pakeistas kitame naršyklės skirtuke.",
+    "save": "„Išsaugoti“ patikrina atvertą taisyklę, išsaugo ją pasirinktai parduotuvei ir grąžina į lentelę. Vien laukų ar jungiklių redagavimas nieko neišsaugo. „Grįžti į taisykles“ atmeta neišsaugotus pakeitimus."
+  }
+}

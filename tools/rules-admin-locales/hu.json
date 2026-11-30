@@ -1,0 +1,19 @@
+{
+  "labels": {
+    "Actions": "Műveletek",
+    "Back to rules": "Vissza a szabályokhoz",
+    "Delete this rule?": "Törli ezt a szabályt?",
+    "This action cannot be undone.": "Ez a művelet nem vonható vissza.",
+    "Cancel": "Mégse",
+    "No rules have been created yet.": "Még nincsenek létrehozott szabályok.",
+    "Rules are being updated. Please try again.": "A szabályok frissítése folyamatban van. Próbálja újra.",
+    "Rule settings changed. Reload the list and try again.": "A szabályok beállításai megváltoztak. Töltse újra a listát, majd próbálja újra."
+  },
+  "messages": {
+    "field:@add_rule": "Az „Új szabály hozzáadása” külön, üres szabályűrlapot nyit meg, és elrejti a táblázatot. Állítsa be a fuvarozót, a zónát, a pénznemeket, a díjat, az utánvét felajánlásának összeghatárait, az adót és a ki nem fizetett rendelés kezdeti állapotát. A szabály csak sikeres mentéskor jön létre. Az új szabályok a lista végére kerülnek, így a korábbi, feltételeknek megfelelő szabályok megtartják elsőbbségüket.",
+    "field:@edit_rule": "A szabály sorában lévő ceruzaikonnal megnyithatja a kitöltött űrlapot a táblázat nélkül. A mentés a meglévő helyén frissíti a szabályt, nem készít másolatot. Ha egy másik adminisztrátor módosítja a listát, mentés előtt töltse újra.",
+    "field:@back_rules": "A „Vissza a szabályokhoz” a megnyitott űrlap mentése nélkül visszatér a táblázathoz. A nem mentett módosítások elvesznek.",
+    "field:deleteJooimCod": "A kijelölt sor törlésikonjával megnyithatja a megerősítő párbeszédablakot. A megerősítés véglegesen csak ezt a szabályt távolítja el a kiválasztott áruházból; a „Mégse” gomb vagy az Escape billentyű változatlanul hagyja. A többi szabály sorrendje megmarad. Töltse újra a listát, ha azt egy másik böngészőlapon módosították.",
+    "save": "A „Mentés” ellenőrzi a megnyitott szabályt, menti a kiválasztott áruházhoz, és visszatér a táblázathoz. Önmagában a mezők vagy kapcsolók módosítása semmit nem ment el. A „Vissza a szabályokhoz” elveti a nem mentett módosításokat."
+  }
+}

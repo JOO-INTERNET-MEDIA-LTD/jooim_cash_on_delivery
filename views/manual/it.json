@@ -1,0 +1,239 @@
+{
+  "language": "it",
+  "title": "Manuale",
+  "settings": "Impostazioni",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Impostazioni",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "rules",
+        "title": "Regole del contrassegno",
+        "fields": [
+          {
+            "name": "carrier",
+            "label": "Corriere",
+            "type": "select",
+            "default": null,
+            "meaning": "field:carrier",
+            "text": "Scegliere il corriere a cui si applica questa regola. Il riferimento del corriere viene mantenuto quando PrestaShop crea una nuova versione del corriere. Creare regole separate per corrieri diversi.",
+            "text_language": "it",
+            "options": []
+          },
+          {
+            "name": "zone",
+            "label": "Zona del corriere",
+            "type": "select",
+            "default": null,
+            "meaning": "field:zone",
+            "text": "Scegliere la zona geografica dell'indirizzo di consegna. Solo un corriere e una zona corrispondenti possono selezionare questa regola; prevale la prima regola attiva corrispondente.",
+            "text_language": "it",
+            "options": []
+          },
+          {
+            "name": "type",
+            "label": "Tipo di commissione",
+            "type": "select",
+            "default": "fixed",
+            "meaning": "field:type",
+            "options": [
+              {
+                "value": "fixed",
+                "label": "Importo fisso",
+                "meaning": "option:type:fixed",
+                "text": "Aggiungere la commissione monetaria inserita.",
+                "text_language": "it"
+              },
+              {
+                "value": "percent",
+                "label": "Percentuale",
+                "meaning": "option:type:percent",
+                "text": "Calcolare la percentuale inserita della base del carrello ammissibile; 2 significa due percento.",
+                "text_language": "it"
+              }
+            ],
+            "text": "Scegliere un supplemento fisso o una percentuale. La base è il totale del carrello dopo gli sconti, comprensivo di imposte, spedizione e confezione regalo, escluso il supplemento per contrassegno; i limiti di disponibilità riguardano separatamente solo i prodotti. Il supplemento nominale viene mostrato accanto al metodo di pagamento in contrassegno nel checkout. L’ordine si conferma con il normale pulsante del negozio, senza un’ulteriore pagina di conferma del modulo. Il pulsante invia lo stato firmato di prodotti, regole e supplemento. Il server inserisce la voce nativa del supplemento e verifica che lo stato firmato non sia cambiato. PrestaShop può scontare anche il supplemento secondo le regole del buono; il totale finale non può superare il totale firmato del carrello dopo gli sconti più il supplemento nominale mostrato. Le spedizioni suddivise e gli sconti di gruppo sulla voce di servizio non sono supportati.",
+            "text_language": "it"
+          },
+          {
+            "name": "fee",
+            "label": "Commissione",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:fee",
+            "text": "Inserire un importo non negativo per Importo fisso o una percentuale da 0 a 100 per Percentuale. Sono accettate fino a sei cifre decimali.",
+            "text_language": "it",
+            "options": []
+          },
+          {
+            "name": "minimum",
+            "label": "Offri a partire da",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:minimum",
+            "text": "Totale minimo dei prodotti per offrire il contrassegno, incluse imposte e dopo sconti prodotto nativi e buoni carrello. Spedizione, confezione regalo e prodotti del servizio contrassegno sono esclusi. Inserisci l’importo nella valuta predefinita del negozio selezionato. Il minimo esatto è consentito; zero disattiva un limite inferiore positivo. Esempio: un minimo di 15 EUR e prodotti scontati da 10 EUR non rendono disponibile il contrassegno anche se la spedizione aumenta il totale dell’ordine.",
+            "text_language": "it",
+            "options": []
+          },
+          {
+            "name": "maximum",
+            "label": "Offri fino a (0 = illimitato)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:maximum",
+            "text": "Totale massimo dei prodotti per offrire il contrassegno, sulla stessa base del minimo: solo prodotti scontati incluse imposte. Il massimo esatto è consentito; un importo superiore nasconde il contrassegno. Inserisci l’importo nella valuta predefinita del negozio. Zero significa illimitato; un massimo positivo non deve essere inferiore al minimo. Limiti e buoni vengono ricontrollati alla conferma dell’ordine.",
+            "text_language": "it",
+            "options": []
+          },
+          {
+            "name": "free_from",
+            "label": "Gratuito a partire da (0 = disattivato)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:free_from",
+            "text": "Al raggiungimento di questo totale del carrello dopo gli sconti, comprensivo di imposte, spedizione e confezione regalo, escluso il supplemento per contrassegno, la regola corrispondente non addebita tale supplemento. Zero disattiva la soglia di esenzione, non la regola. Questa soglia è distinta dagli importi minimo e massimo dei prodotti. L’ordine viene inviato con un solo normale pulsante del checkout; non viene mostrata una pagina di conferma separata del modulo. Prima di creare l’ordine, il server inserisce l’eventuale supplemento, applica i buoni nativi e ricontrolla lo stato firmato e il totale finale autorizzato.",
+            "text_language": "it",
+            "options": []
+          },
+          {
+            "name": "currencies[]",
+            "label": "Valute consentite",
+            "type": "multiselect",
+            "default": [],
+            "meaning": "field:currencies[]",
+            "text": "Selezionare le valute attive nelle quali questa regola può essere proposta. Occorre selezionare almeno una valuta; una selezione vuota non corrisponde ad alcuna valuta. Le soglie monetarie usano comunque la valuta predefinita del negozio.",
+            "text_language": "it",
+            "options": []
+          },
+          {
+            "name": "active",
+            "label": "Attivo",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:active",
+            "text": "Attivo rende applicabile questa regola. Disattivo conserva la regola ma la esclude dalla selezione al checkout. Controllare l'ordine delle regole quando ne corrispondono diverse.",
+            "text_language": "it",
+            "options": []
+          },
+          {
+            "name": "tax_included",
+            "label": "La commissione inserita include le imposte",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:tax_included",
+            "text": "Attivo considera la commissione inserita comprensiva di imposte. Disattivo la considera al netto delle imposte. Scegliere il gruppo di regole fiscali corrispondente e verificare il prezzo risultante al checkout.",
+            "text_language": "it",
+            "options": []
+          },
+          {
+            "name": "tax_group",
+            "label": "Gruppo di regole fiscali della commissione",
+            "type": "select",
+            "default": 0,
+            "meaning": "field:tax_group",
+            "text": "Selezionare il gruppo di regole fiscali PrestaShop esistente per la commissione; Nessuna imposta non applica alcun gruppo fiscale. Le regole fiscali determinano l'imposta risultante sulla commissione, non questo manuale.",
+            "text_language": "it",
+            "options": []
+          },
+          {
+            "name": "state",
+            "label": "Stato iniziale dell’ordine non pagato",
+            "type": "select",
+            "default": null,
+            "meaning": "field:state",
+            "text": "Il modulo usa automaticamente lo stato Ordine in contrassegno per ogni ordine in contrassegno, anche con regole esistenti. Conferma l’ordine senza segnarlo come pagato, attiva le notifiche al cliente e assegna il modello di sistema order_conf. Qui non è possibile scegliere un altro stato. I negozi condividono lo stesso stato; gli ordini esistenti non cambiano.",
+            "text_language": "it",
+            "options": []
+          },
+          {
+            "name": "deleteJooimCod",
+            "label": "Elimina la regola selezionata",
+            "type": "action",
+            "default": null,
+            "meaning": "field:deleteJooimCod",
+            "text": "L’icona di eliminazione nella riga selezionata apre una finestra di conferma. La conferma elimina definitivamente solo quella regola dal negozio selezionato; Annulla o il tasto Esc la lascia invariata. Le altre regole mantengono il loro ordine. Ricarica l’elenco se è cambiato in un’altra scheda del browser.",
+            "text_language": "it",
+            "options": []
+          },
+          {
+            "name": "@add_rule",
+            "label": "Aggiungi nuova regola",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@add_rule",
+            "text": "Aggiungi nuova regola apre un modulo vuoto separato e nasconde la tabella. Configura il corriere, la zona, le valute, il supplemento, i limiti di disponibilità del contrassegno, l’imposta e lo stato iniziale dell’ordine non pagato. La regola viene creata solo dopo un salvataggio riuscito. Le nuove regole vengono aggiunte in fondo, quindi quelle precedenti corrispondenti mantengono la priorità.",
+            "text_language": "it",
+            "options": []
+          },
+          {
+            "name": "@edit_rule",
+            "label": "Modifica",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@edit_rule",
+            "text": "L’icona della matita nella riga di una regola apre il relativo modulo precompilato senza la tabella. Salva aggiorna la regola nella posizione esistente e non crea una copia. Se un altro amministratore modifica l’elenco, ricaricalo prima di salvare.",
+            "text_language": "it",
+            "options": []
+          },
+          {
+            "name": "@back_rules",
+            "label": "Torna alle regole",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@back_rules",
+            "text": "Torna alle regole mostra nuovamente la tabella senza salvare il modulo aperto. Le modifiche non salvate vengono scartate.",
+            "text_language": "it",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operazioni",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Salva",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Salva verifica la regola aperta, la memorizza per il negozio selezionato e mostra nuovamente la tabella. La sola modifica di campi o interruttori non salva nulla. Torna alle regole scarta le modifiche non salvate.",
+            "text_language": "it",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Controllo aggiornamenti",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Controllare i metadati dell'ultima versione stabile su GitHub. Non viene scaricato né installato codice. Versione installata, ultima versione e ora di controllo UTC sono valori diversi; non disponibile non significa aggiornato. Installare solo lo ZIP di installazione della release con il relativo SHA256.",
+            "text_language": "it",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Individuare la stessa scheda e lo stesso nome dell'impostazione presenti nel modulo di configurazione. Ogni voce spiega l'effetto, cosa inserire e le opzioni disponibili. Modificare le impostazioni per un negozio, quindi usare il pulsante Salva della sezione.",
+      "default": "Valore predefinito",
+      "expected": "Cosa inserire / scegliere",
+      "choices": "Opzioni disponibili",
+      "on": "Attivato",
+      "off": "Disattivato",
+      "empty": "Vuoto",
+      "action": "Azione; nessun valore salvato",
+      "dynamic": "Dipende dal negozio / dalla lingua selezionata"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}

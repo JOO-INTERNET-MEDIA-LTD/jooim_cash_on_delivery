@@ -1,0 +1,36 @@
+<?php
+require __DIR__.'/checkout.php';
+$initial=$count;
+OrderState::$legacy=false;OrderState::$rows=array();OrderState::$saves=0;
+Configuration::$values[JooimCodOrderState::KEY]=0;
+$id=JooimCodOrderState::ensure();$state=new OrderState($id);
+check($id>0 && $state->module_name===JooimCodOrderState::MODULE,'Creates owned COD state');
+check($state->logable && $state->send_email && !$state->paid,'Confirmed and email enabled, never paid');
+check(!$state->invoice && !$state->shipped && !$state->delivery,'No unsolicited invoice or fulfilment');
+check($state->name[2]==='Objednávka s dobierkou' && $state->name[1]==='Cash on delivery order','Localized native names');
+check(count($state->template)===count(Language::getLanguages(false)) && count(array_unique($state->template))===1 && $state->template[1]==='order_conf','Native template in all installed languages');
+check(JooimCodOrderState::ensure()===$id && OrderState::$saves===1,'Repeated calls do not duplicate or rewrite state');
+Configuration::$values[JooimCodOrderState::KEY]=0;
+check(JooimCodOrderState::ensure()===$id && OrderState::$saves===1,'Recover orphan after configuration failure without duplicate');
+OrderState::$rows[$id]['logable']=false;OrderState::$rows[$id]['send_email']=false;OrderState::$rows[$id]['paid']=true;
+OrderState::$rows[$id]['template'][2]='other';
+check(JooimCodOrderState::ensure()===$id,'Repairs owned state flags in place');
+$state=new OrderState($id);check($state->logable && $state->send_email && !$state->paid && $state->template[2]==='order_conf','Repair restores requested contract');
+$foreign=OrderState::$rows[$id];$foreign['id']=999;$foreign['module_name']='other_payment';OrderState::$rows[999]=$foreign;
+Configuration::$values[JooimCodOrderState::KEY]=999;
+check(JooimCodOrderState::ensure()===$id && OrderState::$rows[999]===$foreign,'Never hijacks another module state');
+list($controller,$module,$cart,$context)=checkoutFixture();$quote=$module->quote($cart);
+check($quote!==null && $quote['state']===$id,'Existing rule uses dedicated state without resaving rule');
+check(checkoutRedirect($controller)==='order-confirmation' && $module->validatedState===$id,'Actual checkout passes managed state to native validateOrder');
+Order::$ordered=false;
+Shop::$feature=true;$context->shop=new Shop(2);$context->cart->id_shop=2;
+check(JooimCodOrderState::ensure()===$id,'Native state shared safely by shops');
+OrderState::$rows[$id]['template'][2]='broken';OrderState::$failSave=true;
+$failed=false;try{JooimCodOrderState::ensure();}catch(PrestaShopException $e){$failed=true;}
+check($failed,'State save failure fails closed');
+check($module->quote($cart)===null,'Checkout unavailable when managed state repair fails');
+OrderState::$failSave=false;JooimCodOrderState::ensure();
+$src=file_get_contents(__DIR__.'/../jooim_cash_on_delivery.php');
+check(strpos($src,'parent::install() && JooimCodOrderState::ensure() > 0')!==false,'Install initializes native state');
+check(strpos(file_get_contents(__DIR__.'/../controllers/front/payment.php'),"(int) \$quote['state']")!==false,'Native validation receives quoted COD state');
+echo 'PASS: '.($count-$initial)." COD state creation/localization/idempotence/recovery/shop/checkout checks (synthetic platform).\n";

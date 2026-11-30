@@ -5,15 +5,12 @@ if (!defined('_PS_VERSION_')) { exit; }
 class Jooim_cash_on_deliveryPaymentModuleFrontController extends ModuleFrontController
 {
     public $ssl = true;
-    public $auth = true;
-    public $guestAllowed = true;
+    // Core auth=true rejects guest checkout before our cart-owner checks run.
+    public $auth = false;
 
     private function signature(array $quote)
     {
-        $cart = $this->context->cart;
-        return hash_hmac('sha256', json_encode(array($cart->id, $cart->id_shop, $cart->id_customer, $cart->id_currency,
-            $cart->id_address_delivery, $cart->id_address_invoice, $cart->id_carrier,
-            JooimCodCheckoutSnapshot::lines($cart->getProducts(true)), $quote)), _COOKIE_KEY_);
+        return $this->module->checkoutSignature($this->context->cart, $quote);
     }
 
     public function postProcess()
@@ -36,6 +33,7 @@ class Jooim_cash_on_deliveryPaymentModuleFrontController extends ModuleFrontCont
                 $this->fail();
             }
             $success = false;
+            $stage = 'payment_initial_quote';
             try {
                 if (Order::getIdByCartId((int) $cart->id)) {
                     throw new RuntimeException('Order already exists.');
@@ -46,14 +44,30 @@ class Jooim_cash_on_deliveryPaymentModuleFrontController extends ModuleFrontCont
                 if (!$quote || !is_string($signature) || !hash_equals($this->signature($quote), $signature)) {
                     throw new RuntimeException('Cart changed.');
                 }
+                // Pending service was removed before signing checks; validate ordinary goods only.
+                $stage = 'payment_stock';
                 if (!$cart->checkQuantities()) {
                     throw new RuntimeException('Products unavailable.');
                 }
-                $this->module->prepareFee($cart, $quote);
+                $cleanQuote = $this->module->quote($cart);
+                if (!$cleanQuote) { throw new RuntimeException('Cart changed.'); }
+                $stage = 'confirmation_prepare_fee';
+                $this->module->prepareFee($cart, $cleanQuote);
+                $stage = 'payment_final_quote';
+                $confirmedQuote = $this->module->quote($cart);
+                if (!$confirmedQuote || $confirmedQuote['payable_total'] === null
+                    || !hash_equals($this->signature($confirmedQuote), $signature)) {
+                    throw new RuntimeException('Cart changed.');
+                }
                 $total = (float) $cart->getOrderTotal(true, Cart::BOTH);
                 $precision = (int) $this->context->currency->precision;
+                // Customer authorizes the signed goods total plus the disclosed nominal fee.
+                // Native coupons may reduce the fee; never charge more than that authorization.
                 $expected = Tools::ps_round($quote['total_before'] + $quote['fee_incl'], $precision);
-                if (!$this->module->eligible($cart) || abs(Tools::ps_round($total, $precision) - $expected) > pow(10, -$precision) / 2) {
+                $actual = Tools::ps_round($total, $precision);
+                $tolerance = pow(10, -$precision) / 2;
+                if (!$this->module->eligible($cart) || $actual > $expected + $tolerance
+                    || (!$quote['cart_rules'] && abs($actual - $expected) > $tolerance)) {
                     throw new RuntimeException('Cart total changed.');
                 }
                 // Fee is already native cart data: core creates detail/taxes/invoice consistently.
@@ -61,6 +75,7 @@ class Jooim_cash_on_deliveryPaymentModuleFrontController extends ModuleFrontCont
                     $this->module->displayName, null, array(), (int) $cart->id_currency, false, $customer->secure_key);
                 $success = (bool) Order::getIdByCartId((int) $cart->id);
             } catch (Throwable $e) {
+                $this->recordFailure($stage, $e);
                 // Do not log request data, tokens or customer secrets.
                 $this->module->removePendingFee($cart, true);
             } finally {
@@ -73,6 +88,19 @@ class Jooim_cash_on_deliveryPaymentModuleFrontController extends ModuleFrontCont
         }
     }
 
+    private function recordFailure($stage, ?Throwable $error = null)
+    {
+        // Fixed technical codes only: never log exceptions, cart/customer data or tokens.
+        try {
+            $message = 'jooim_cash_on_delivery: '.$stage.'; quote='.$this->module->quoteFailureCode();
+            if ($stage === 'confirmation_prepare_fee') {
+                $message .= '; fee='.$this->module->feeFailureCode();
+                if ($error !== null) { $message .= '; error='.get_class($error); }
+            }
+            PrestaShopLogger::addLog($message, 3);
+        } catch (Throwable $ignored) { /* Diagnostics must not interrupt safe checkout cleanup. */ }
+    }
+
     private function fail()
     {
         Tools::redirect($this->context->link->getPageLink('order', true, null, array('step' => 3)));
@@ -81,21 +109,7 @@ class Jooim_cash_on_deliveryPaymentModuleFrontController extends ModuleFrontCont
 
     public function initContent()
     {
-        parent::initContent();
-        $cart = $this->context->cart;
-        if (!$this->module->removePendingFee($cart)) { $this->fail(); }
-        $quote = $this->module->quote($cart);
-        if (!$quote) { $this->fail(); }
-        $locale = $this->context->getCurrentLocale();
-        $iso = $this->context->currency->iso_code;
-        $this->context->smarty->assign(array(
-            'cod_fee' => $locale->formatPrice($quote['fee_incl'], $iso),
-            'cod_total' => $locale->formatPrice($quote['total_before'] + $quote['fee_incl'], $iso),
-            'cod_action' => $this->context->link->getModuleLink($this->module->name, 'payment', array(), true),
-            'cod_back' => $this->context->link->getPageLink('order', true),
-            'cod_token' => Tools::getToken(false),
-            'quote_signature' => $this->signature($quote),
-        ));
-        $this->setTemplate('module:jooim_cash_on_delivery/views/templates/front/payment.tpl');
+        // This is a POST-only payment action, never a second confirmation page.
+        $this->fail();
     }
 }

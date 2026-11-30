@@ -1,0 +1,19 @@
+{
+  "labels": {
+    "Actions": "Acties",
+    "Back to rules": "Terug naar regels",
+    "Delete this rule?": "Deze regel verwijderen?",
+    "This action cannot be undone.": "Deze actie kan niet ongedaan worden gemaakt.",
+    "Cancel": "Annuleren",
+    "No rules have been created yet.": "Er zijn nog geen regels aangemaakt.",
+    "Rules are being updated. Please try again.": "De regels worden bijgewerkt. Probeer het opnieuw.",
+    "Rule settings changed. Reload the list and try again.": "De regelinstellingen zijn gewijzigd. Vernieuw de lijst en probeer het opnieuw."
+  },
+  "messages": {
+    "field:@add_rule": "Nieuwe regel toevoegen opent een apart leeg formulier en verbergt de tabel. Stel de vervoerder, zone, valuta, toeslag, bedraggrenzen voor rembours, belasting en beginstatus van de onbetaalde bestelling in. De regel wordt pas aangemaakt nadat het opslaan is gelukt. Nieuwe regels worden achteraan toegevoegd, zodat eerdere overeenkomende regels voorrang houden.",
+    "field:@edit_rule": "Het potloodpictogram in een regelrij opent het ingevulde formulier zonder de tabel. Opslaan werkt deze regel op de bestaande positie bij en maakt geen kopie. Als een andere beheerder de lijst wijzigt, vernieuw deze dan voordat u opslaat.",
+    "field:@back_rules": "Terug naar regels toont de tabel weer zonder het geopende formulier op te slaan. Niet-opgeslagen wijzigingen worden verworpen.",
+    "field:deleteJooimCod": "Het verwijderpictogram in de geselecteerde rij opent een bevestigingsvenster. Bevestigen verwijdert alleen deze regel definitief uit de geselecteerde winkel; Annuleren of de Escape-toets laat deze ongewijzigd. De overige regels behouden hun volgorde. Vernieuw de lijst als deze in een ander browsertabblad is gewijzigd.",
+    "save": "Opslaan controleert de geopende regel, slaat deze op voor de geselecteerde winkel en toont de tabel weer. Alleen velden of schakelaars wijzigen slaat niets op. Terug naar regels verwerpt niet-opgeslagen wijzigingen."
+  }
+}

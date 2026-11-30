@@ -1,0 +1,19 @@
+{
+  "labels": {
+    "Actions": "Darbības",
+    "Back to rules": "Atpakaļ uz noteikumiem",
+    "Delete this rule?": "Vai dzēst šo noteikumu?",
+    "This action cannot be undone.": "Šo darbību nevar atsaukt.",
+    "Cancel": "Atcelt",
+    "No rules have been created yet.": "Vēl nav izveidots neviens noteikums.",
+    "Rules are being updated. Please try again.": "Noteikumi tiek atjaunināti. Mēģiniet vēlreiz.",
+    "Rule settings changed. Reload the list and try again.": "Noteikumu iestatījumi ir mainījušies. Pārlādējiet sarakstu un mēģiniet vēlreiz."
+  },
+  "messages": {
+    "field:@add_rule": "„Pievienot jaunu noteikumu” atver atsevišķu tukšu noteikuma veidlapu un paslēpj tabulu. Iestatiet pārvadātāju, zonu, valūtas, maksu, pēcapmaksas piedāvāšanas summas ierobežojumus, nodokli un neapmaksāta pasūtījuma sākotnējo statusu. Noteikums tiek izveidots tikai pēc sekmīgas saglabāšanas. Jaunie noteikumi tiek pievienoti saraksta beigās, tāpēc iepriekšējie noteikumi, kas atbilst nosacījumiem, saglabā savu prioritāti.",
+    "field:@edit_rule": "Izmantojiet zīmuļa ikonu noteikuma rindā, lai atvērtu tā aizpildīto veidlapu bez tabulas. Saglabāšana atjaunina noteikumu tā esošajā pozīcijā, nevis izveido kopiju. Ja cits administrators maina sarakstu, pārlādējiet to pirms saglabāšanas.",
+    "field:@back_rules": "„Atpakaļ uz noteikumiem” atgriežas tabulā, nesaglabājot atvērto veidlapu. Nesaglabātās izmaiņas tiek atmestas.",
+    "field:deleteJooimCod": "Izmantojiet dzēšanas ikonu izvēlētajā rindā, lai atvērtu apstiprinājuma dialogu. Apstiprināšana neatgriezeniski noņem tikai šo noteikumu no izvēlētā veikala; „Atcelt” vai taustiņš Escape atstāj to nemainītu. Pārējo noteikumu secība tiek saglabāta. Pārlādējiet sarakstu, ja tas ir mainīts citā pārlūka cilnē.",
+    "save": "„Saglabāt” pārbauda atvērto noteikumu, saglabā to izvēlētajam veikalam un atgriežas tabulā. Tikai lauku vai slēdžu rediģēšana neko nesaglabā. „Atpakaļ uz noteikumiem” atmet nesaglabātās izmaiņas."
+  }
+}

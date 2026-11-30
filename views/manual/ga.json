@@ -1,0 +1,239 @@
+{
+  "language": "ga",
+  "title": "Lámhleabhar",
+  "settings": "Socruithe",
+  "scope": "",
+  "examples": "",
+  "sections": [
+    {
+      "id": "configuration",
+      "title": "Socruithe",
+      "text": ""
+    }
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "rules",
+        "title": "Rialacha íocaíochta ar sheachadadh",
+        "fields": [
+          {
+            "name": "carrier",
+            "label": "Iompróir",
+            "type": "select",
+            "default": null,
+            "meaning": "field:carrier",
+            "text": "Roghnaigh an t-iompróir seachadta lena mbaineann an riail seo. Coinnítear tagairt an iompróra nuair a chruthaíonn PrestaShop leagan nua de. Cruthaigh rialacha ar leith d'iompróirí éagsúla.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "zone",
+            "label": "Crios an iompróra",
+            "type": "select",
+            "default": null,
+            "meaning": "field:zone",
+            "text": "Roghnaigh crios geografach an tseolta seachadta. Ní roghnaítear an riail seo ach nuair a mheaitseálann an t-iompróir agus an crios araon; bíonn tosaíocht ag an gcéad riail ghníomhach a mheaitseálann.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "type",
+            "label": "Cineál táille",
+            "type": "select",
+            "default": "fixed",
+            "meaning": "field:type",
+            "options": [
+              {
+                "value": "fixed",
+                "label": "Méid seasta",
+                "meaning": "option:type:fixed",
+                "text": "Cuir an táille airgid iontráilte leis.",
+                "text_language": "ga"
+              },
+              {
+                "value": "percent",
+                "label": "Céatadán",
+                "meaning": "option:type:percent",
+                "text": "Ríomh an céatadán iontráilte de bhonn incháilithe an chairt; ciallaíonn 2 dhá faoin gcéad.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Roghnaigh táille sheasta nó céatadán. Úsáidtear iomlán lascainithe an tralaí, lena n-áirítear cáin, seoladh agus timfhilleadh bronntanais, roimh an táille íocaíochta ar sheachadadh; ríomhtar teorainneacha na dtáirgí ar leithligh. Taispeántar an táille ainmniúil in aice leis an modh íocaíochta ag gnáthsheiceáil amach an tsiopa. Seolann cliceáil amháin ar an gcnaipe ordaithe léargas sínithe ar na táirgí, na rialacha agus an táille. Cuireann an freastalaí an táirge táille leis agus seiceálann sé an léargas arís. Níl leathanach deimhnithe breise ann. Féadfaidh cúpóin PrestaShop an táille a laghdú freisin; ní fhéadfaidh an t-iomlán deiridh dul thar iomlán lascainithe sínithe an tralaí móide an táille ainmniúil a taispeánadh. Ní thacaítear fós le lastais roinnte ná le lascainí grúpa ar an táirge seirbhíse.",
+            "text_language": "ga"
+          },
+          {
+            "name": "fee",
+            "label": "Táille",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:fee",
+            "text": "Iontráil suim nach bhfuil diúltach le haghaidh Suim sheasta nó céatadán idir 0 agus 100 le haghaidh Céatadán. Glactar le suas le sé ionad dheachúlacha.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "minimum",
+            "label": "Tairg ó",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:minimum",
+            "text": "Íosiomlán táirgí chun íocaíocht ar sheachadadh a thairiscint, cáin san áireamh agus tar éis lascainí dúchasacha táirge agus cúpóin cairte. Eisiaitear seachadadh, fillteán bronntanais agus táirgí seirbhíse íocaíochta ar sheachadadh. Cuir isteach an méid in airgeadra réamhshocraithe an tsiopa roghnaithe. Ceadaítear an t-íosmhéid beacht; díchumasaíonn náid teorainn íochtair dhearfach. Sampla: ní thairgtear íocaíocht ar sheachadadh le híosmhéid 15 EUR agus táirgí lascainithe ar fiú 10 EUR iad, fiú má mhéadaíonn seachadadh iomlán an ordaithe.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "maximum",
+            "label": "Tairg suas go (0 = gan teorainn)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:maximum",
+            "text": "Uasiomlán táirgí chun íocaíocht ar sheachadadh a thairiscint, ar an mbonn céanna táirgí lascainithe amháin lena n-áirítear cáin leis an íosmhéid. Ceadaítear an t-uasmhéid beacht; folaíonn méid níos airde íocaíocht ar sheachadadh. Cuir isteach an méid in airgeadra réamhshocraithe an tsiopa. Ciallaíonn náid neamhtheoranta; ní féidir uasmhéid dearfach a bheith faoi bhun an íosmhéid. Athsheiceáiltear teorainneacha agus cúpóin nuair a dheimhnítear an t-ordú.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "free_from",
+            "label": "Saor in aisce ó (0 = díchumasaithe)",
+            "type": "number",
+            "default": 0,
+            "meaning": "field:free_from",
+            "text": "Nuair a shroichtear an t-iomlán lascainithe seo don tralaí, lena n-áirítear cáin, seoladh agus timfhilleadh bronntanais ach gan an táille íocaíochta ar sheachadadh, ní ghearrann an riail mheaitseála aon táille íocaíochta ar sheachadadh. Díchumasaíonn nialas an tairseach saor ó tháille, ní an riail. Tá an tairseach seo ar leithligh ó íosmhéid agus uasmhéid na dtáirgí. Deimhnítear an t-ordú le cliceáil amháin ag gnáthsheiceáil amach an tsiopa gan leathanach breise ón modúl. Cuireann an freastalaí cúpóin PrestaShop i bhfeidhm agus seiceálann sé an léargas sínithe ar na táirgí, na rialacha agus an táille tar éis an táirge táille a chur leis. Féadfaidh cúpóin an táille a laghdú; ní fhéadfaidh an t-iomlán deiridh dul thar iomlán lascainithe sínithe an tralaí móide an táille ainmniúil a taispeánadh.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "currencies[]",
+            "label": "Airgeadraí ceadaithe",
+            "type": "multiselect",
+            "default": [],
+            "meaning": "field:currencies[]",
+            "text": "Roghnaigh na hairgeadraí gníomhacha inar féidir an riail seo a thairiscint. Caithfear airgeadra amháin ar a laghad a roghnú; ní mheaitseálann roghnú folamh aon airgeadra. Úsáideann na tairseacha airgid airgeadra réamhshocraithe an tsiopa fós.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "active",
+            "label": "Gníomhach",
+            "type": "switch",
+            "default": false,
+            "meaning": "field:active",
+            "text": "Le Ar siúl tá an riail seo incháilithe. Coinníonn As an riail ach eisiann sé í ó mheaitseáil ag an gcuntar íocaíochta. Seiceáil ord na rialacha má mheaitseálann roinnt acu.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "tax_included",
+            "label": "Tá cáin san áireamh sa táille a cuireadh isteach",
+            "type": "switch",
+            "default": true,
+            "meaning": "field:tax_included",
+            "text": "Le Ar siúl meastar go bhfuil cáin san áireamh sa táille iontráilte. Le As meastar nach bhfuil cáin san áireamh. Roghnaigh an grúpa rialacha cánach cuí agus fíoraigh an praghas deiridh ag an gcuntar íocaíochta.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "tax_group",
+            "label": "Grúpa rialacha cánach na táille",
+            "type": "select",
+            "default": 0,
+            "meaning": "field:tax_group",
+            "text": "Roghnaigh grúpa rialacha cánach PrestaShop atá ann cheana don táille; ní chuireann Gan cháin aon ghrúpa cánach i bhfeidhm. Is iad na rialacha cánach a chinneann cáin na táille, ní an lámhleabhar seo.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "state",
+            "label": "Stádas tosaigh an ordaithe neamhíoctha",
+            "type": "select",
+            "default": null,
+            "meaning": "field:state",
+            "text": "Úsáideann an modúl an stádas Ordú le híocaíocht ar sheachadadh go huathoibríoch do gach ordú den chineál seo, lena n-áirítear rialacha atá ann cheana. Deimhnítear an t-ordú gan é a mharcáil mar íoctha. Cumasaítear ríomhphoist don chustaiméir leis an teimpléad córais order_conf. Ní féidir stádas eile a roghnú anseo. Roinneann na siopaí an stádas; ní athraítear orduithe atá ann cheana.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "deleteJooimCod",
+            "label": "Scrios an riail roghnaithe",
+            "type": "action",
+            "default": null,
+            "meaning": "field:deleteJooimCod",
+            "text": "Úsáid an deilbhín scriosta sa ró roghnaithe chun dialóg deimhnithe a oscailt. Má dheimhníonn tú, scriostar an riail sin amháin go buan ón siopa roghnaithe. Fágann Cealaigh nó Escape í gan athrú. Coinníonn na rialacha eile a n-ord. Athlódáil an liosta má athraíodh é i gcluaisín brabhsálaí eile.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "@add_rule",
+            "label": "Cuir riail nua leis",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@add_rule",
+            "text": "Osclaíonn Cuir riail nua leis foirm rialach ar leith atá folamh agus folaíonn sé an tábla. Socraigh an t-iompróir, an crios, na hairgeadraí, an táille, na teorainneacha suime chun íocaíocht ar sheachadadh a thairiscint, an cháin agus stádas tosaigh an ordaithe neamhíoctha. Ní chruthaítear riail go dtí go n-éiríonn le Sábháil. Cuirtear rialacha nua ag deireadh an liosta, mar sin coinníonn rialacha comhoiriúnacha níos luaithe a dtosaíocht.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "@edit_rule",
+            "label": "Cuir in eagar",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@edit_rule",
+            "text": "Úsáid an deilbhín pinn luaidhe i ró rialach chun a foirm líonta a oscailt gan an tábla. Nuashonraíonn Sábháil an riail ina suíomh reatha; ní chruthaíonn sé cóip. Má athraíonn riarthóir eile an liosta, athlódáil é sula sábhálann tú.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "@back_rules",
+            "label": "Ar ais chuig na rialacha",
+            "type": "action",
+            "default": null,
+            "meaning": "field:@back_rules",
+            "text": "Tugann Ar ais chuig na rialacha ar ais chuig an tábla tú gan an fhoirm oscailte a shábháil. Caitear athruithe nár sábháladh i leataobh.",
+            "text_language": "ga",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Oibríochtaí",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Sábháil",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Déanann Sábháil an riail oscailte a bhailíochtú, sábhálann sé í don siopa roghnaithe agus tugann sé ar ais chuig an tábla tú. Ní shábhálann eagarthóireacht réimsí nó lasca amháin rud ar bith. Caitheann Ar ais chuig na rialacha athruithe nár sábháladh i leataobh.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Seiceáil le haghaidh nuashonruithe",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Seiceáil meiteashonraí an eisiúna chobhsaí is déanaí ar GitHub. Ní íoslódálann ná ní shuiteálann sé cód. Is luachanna éagsúla iad an leagan suiteáilte, an leagan is déanaí agus am seiceála UTC; ní chiallaíonn faisnéis nach bhfuil ar fáil go bhfuil tú cothrom le dáta. Suiteáil ZIP suiteála an eisiúna lena SHA256 amháin.",
+            "text_language": "ga",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Aimsigh an cluaisín agus ainm an tsocraithe céanna atá san fhoirm chumraíochta. Míníonn gach iontráil a héifeacht, cad atá le hiontráil agus na roghanna atá ar fáil. Athraigh socruithe do shiopa amháin agus ansin úsáid cnaipe Sábháil na rannóige sin.",
+      "default": "Réamhshocrú",
+      "expected": "Cad ba cheart a iontráil / a roghnú",
+      "choices": "Roghanna atá ar fáil",
+      "on": "Ar siúl",
+      "off": "Múchta",
+      "empty": "Folamh",
+      "action": "Gníomh; ní stóráiltear luach",
+      "dynamic": "Ag brath ar an siopa / ar an teanga roghnaithe"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
+}
