@@ -1,78 +1,119 @@
-# Cash on Delivery – COD Payment
+# Cash on Delivery for PrestaShop
 
-Adds a cash-on-delivery payment option with carrier, zone and currency rules. A hidden virtual fee product enters the cart before native order validation, so order details and invoices retain the fee.
+[English](README.md) · [Slovenčina](README.sk.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Polski](README.pl.md) · [Español](README.es.md)
 
-| | |
-| --- | --- |
-| Module | `jooim_cash_on_delivery` |
-| Source version | `1.00.00` |
-| Target platforms | PrestaShop 8.x and 9.x; staging validation required |
-| Author | JOO INTERNET MEDIA LTD |
+[Italiano](README.it.md) · [Português](README.pt.md) · [Nederlands](README.nl.md) · [Dansk](README.da.md) · [Svenska](README.sv.md) · [Norsk bokmål](README.nb.md) · [Suomi](README.fi.md)
 
-## Features and scope
+[Українська](README.uk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Slovenščina](README.sl.md) · [Magyar](README.hu.md) · [Română](README.ro.md) · [Ελληνικά](README.el.md)
 
-Carrier reference, delivery zone, cart currency and base-currency total select the first active matching rule. FeeCalculator computes a fixed amount or percentage and the free-fee threshold. Cart-specific prices and checkout snapshots feed native validateOrder. MySQL cart locks serialize updates; pending fee lines are removed when leaving this payment flow.
+[Eesti](README.et.md) · [Latviešu](README.lv.md) · [Lietuvių](README.lt.md) · [Íslenska](README.is.md) · [Lëtzebuergesch](README.lb.md) · [Gaeilge](README.ga.md) · [Malti](README.mt.md)
 
-Guest checkout is supported without forcing account login; cart ownership and signed payment confirmation are still validated.
+`en-us`, `en-ca`, `en-ie` → [English](README.md) · `fr-fr`, `fr-be`, `fr-ca`, `fr-lu` → [Français](README.fr.md) · `de-de`, `de-be`, `de-lu` → [Deutsch](README.de.md)
 
-## Requirements and compatibility
+`nl-nl`, `nl-be` → [Nederlands](README.nl.md) · `lb-lu` → [Lëtzebuergesch](README.lb.md) · `nb-no`, `no`, `nn`, `nn-no` → [Norsk bokmål](README.nb.md)
 
-Use a PHP version supported by your selected PrestaShop release. The full PHP/core version matrix has not been certified. No third-party credentials. Configure the native order state, carrier, zone, currencies and tax rule group.
+`is-is` → [Íslenska](README.is.md)
+
+`jooim_cash_on_delivery` · `v1.00.00`
+
+## Overview
+
+Offer cash on delivery with a fixed or percentage fee, configurable order limits and separate rules for each shop. The fee is saved as a line in the order and invoice.
+
+## Main features
+
+First matching rule wins. Amounts use the shop default currency. Offer limits use products after product and cart discounts, including tax, without shipping, gift wrapping or the COD fee. Fee calculation and Free from use the full cart total before the COD fee. PrestaShop applies coupons natively; split shipments remain unsupported.
+
+## Supported versions
+
+PrestaShop 8.x · PrestaShop 9.x
 
 ## Installation
 
-1. Back up shop files/database and use staging first.
-2. Download an approved installation ZIP and its SHA256 from the release assets.
-3. Verify the checksum and upload the ZIP through Module Manager.
-4. Install and select the intended shop before configuration.
-5. Test the module’s actual workflow and theme hooks before production.
+Back up and test on staging. Download the installation ZIP and SHA256 from GitHub release assets, verify the checksum and upload through Module Manager. Do not install the automatic Source code ZIP.
 
-Do not install GitHub’s automatic **Source code ZIP**. The archive must contain one `jooim_cash_on_delivery/` root with its module entry point.
+[GitHub Releases · ZIP / SHA-256](https://github.com/JOO-INTERNET-MEDIA-LTD/jooim_cash_on_delivery/releases/latest)
 
-## Configuration and usage
+## Configuration
 
-JOOIM_COD_RULES_SHOP_<id> and JOOIM_COD_PRODUCTS_SHOP_<id> are JSON stored globally under explicitly shop-specific names. Rule fields: carrier reference, zone, currencies, active, fixed/percent type, fee, minimum, maximum, free_from, tax_group, tax_included and state. Amounts must be finite, nonnegative and at most 100000000; percent fees cannot exceed 100; maximum cannot be below minimum. Zero maximum/free_from disables that bound. Carrier, zone, state and tax group must exist. Empty rules mean no offered COD method.
+Each shop has independent rules and fee products. Select a shop to configure cash on delivery.
 
-### Minimum and maximum order amounts
+**Settings → Cash on delivery rules → Add new rule**
 
-In **Settings → Cash on delivery rules**, use **Offer from** and **Offer up to (0 = unlimited)**. Both bounds use merchandise after product reductions and native cart coupons, including tax, excluding shipping, gift wrapping and COD service products. Enter amounts in the selected shop default currency; other allowed cart currencies are converted using PrestaShop rates. Both exact bounds are allowed. Zero maximum means unlimited.
+- **Add new rule**. Add new rule opens a separate empty rule form and hides the table.
+- **Carrier**. Choose the delivery carrier to which this rule applies. The carrier reference is retained when PrestaShop creates a new carrier version. Create separate rules for different carriers.
+- **Carrier zone**. Choose the geographic zone of the delivery address. Only a matching carrier and zone can select this rule; the first active matching rule wins.
+- **Allowed currencies**. Select the active currencies in which this rule may be offered. At least one currency must be selected; an empty selection matches no currency. Monetary thresholds still use the shop default currency.
+- **Active**. On makes this rule eligible. Off preserves the rule but excludes it from checkout matching. Check rule order when several rules match.
 
-For example, a 15 EUR minimum hides COD for 10 EUR of discounted products even if shipping brings the order above 15 EUR. With a 100 EUR maximum, 100 EUR is allowed and 100.01 EUR is hidden. Rules remain isolated by shop.
+- **Fee type**. Select a fixed fee or a percentage. Fee calculation uses the full discounted cart total including tax, shipping and gift wrapping before the COD fee; this is separate from products-only offer limits. The nominal fee is shown next to COD in checkout. The standard checkout button submits the order directly; there is no extra confirmation page.
+  - **Fixed amount**. Add the entered monetary fee.
+  - **Percentage**. Calculate the entered percentage of the eligible cart base; 2 means two percent.
+- **Fee**. Enter a non-negative amount for Fixed amount or a percentage from 0 to 100 for Percentage. Up to six decimal places are accepted.
+- **Fee tax rules group**. Select the existing PrestaShop tax rules group for the fee; No tax applies no tax group. Tax rules determine the resulting fee tax, not this manual.
+- **Entered fee includes tax**. On treats the entered fee as including tax. Off treats it as excluding tax. Choose the matching tax rules group and verify the resulting checkout price.
 
-Percentage and amount coupons now use native PrestaShop calculations. Eligible coupons can also discount the COD service product. COD is submitted directly by the standard checkout order button, with no separate module confirmation page. The nominal fee is disclosed next to the payment method. The module signs the merchandise, rule, coupon and fee authorization, inserts the native service on POST and rechecks the signed state. The final native total cannot exceed the signed discounted cart total plus the disclosed fee; eligible coupons may reduce the fee. A changed or expired coupon requires refreshing checkout before ordering. The percentage fee and **Free from** retain their full discounted cart basis, including shipping and wrapping before COD; they are separate from the offer limits. Split shipments and group reductions on the service product remain unsupported.
+- **Offer from**. Minimum products total for offering COD, including tax and after native product discounts and cart coupons. Shipping, gift wrapping and COD service products are excluded. Enter the amount in the selected shop default currency. The exact minimum is allowed; zero disables a positive lower limit. Example: minimum 15 EUR and discounted products worth 10 EUR do not offer COD even when shipping increases the order total.
+- **Offer up to (0 = unlimited)**. Maximum products total for offering COD, using the same discounted tax-inclusive products-only basis as the minimum. The exact maximum is allowed; a higher amount hides COD. Enter the amount in the shop default currency. Zero means unlimited; a positive maximum must not be below the minimum. Limits and coupons are checked again when the order is confirmed.
+- **Free from (0 = disabled)**. At this full discounted cart total including tax, shipping and gift wrapping, the matching rule charges no COD fee. Zero disables the free-fee threshold, not the rule.
 
-## Languages
+- **Save**. Save validates the open rule, stores it for the selected shop and returns to the table. Editing fields or switches alone does not save anything. Back to rules discards unsaved changes.
+- **Edit**. Use the pencil icon in a rule row to open its populated form without the table. Save updates that rule in its existing position; it does not create a copy. If another administrator changes the list, reload it before saving.
+- **Delete selected rule**. Use the delete icon in the selected row to open a confirmation dialog. Confirming permanently removes only that rule from the selected shop; Cancel or Escape keeps it unchanged. The remaining rules retain their order. Reload the list if it changed in another browser tab.
+- **Back to rules**. Back to rules returns to the table without saving the open form. Unsaved changes are discarded.
 
-English source uses the module’s existing PrestaShop translation mechanism. Bundled language coverage varies by module and installed shop languages. Belgian locales use French/Dutch/German variants; Canadian locales use English/French variants. New wording may use English fallback where a locale is incomplete. Native-speaker review is not claimed.
+**Manual**. Find the same tab and setting name as in the configuration form. Each entry explains its effect, what to enter and the available choices. Change settings for one shop, then use the Save button of that section.
 
-## Troubleshooting and known limitations
+## Usage
 
-Real checkout concurrency, native order edits, rounding, shared customers and reorder behavior require PrestaShop/MySQL staging. COD is a native order payment integration; no online gateway transaction is performed.
+Pay the order total to the carrier on delivery.
 
-Check the selected shop, configured credentials/options, assigned hooks, PHP extensions and PrestaShop cache first. Redact access URLs, secrets and customer data before sharing diagnostic output.
+**Initial unpaid order state**. The module automatically uses its Cash on delivery order status for every COD order, including existing rules. It confirms the order without marking it paid, enables customer email notifications and assigns the system order_conf template. No other status can be selected here. The same native status is shared by shops; existing orders are unchanged.
 
-## Updates, uninstall and recovery
+## Testing and verification
 
-Apply reviewed installation packages on staging, retain a backup and recheck hooks/translations afterward. Source versions and existing releases are independent for each module. No automatic release or remote installation is performed.
+In a test shop, place one COD order as a guest and one as a signed-in customer. Test the exact offer limits, a coupon, a cart below the minimum, and an eligible cart with a waived fee. Confirm the final amount, fee line, unpaid COD status, invoice and customer emails.
 
-Keeps fee products/cart prices referenced by historical orders; do not delete fee products or native order lines as part of rollback.
+## Troubleshooting
 
-For rollback, restore matching module files and the corresponding configuration/database backup when necessary.
+If COD is missing, check the selected shop, rule status and priority, carrier, delivery zone, currency and discounted product total. If checkout returns without creating an order, reload it and retry with the updated cart. Check the latest module entry under Advanced Parameters → Logs.
 
-## License and support
+## Updates
 
-See [LICENSE](LICENSE) for the actual terms.
+Back up, install a reviewed release ZIP on staging and repeat acceptance checks. The update panel checks metadata; it does not install updates automatically.
 
-This free GitHub module is provided without individual technical support. Installation, configuration, production testing, updates and troubleshooting are available to customers of Joobox PrestaShop Cloud or another paid service expressly agreed with JOO INTERNET MEDIA LTD.
+## License
 
-[Get Joobox support](https://support.joobox.eu) · [GitHub repository](https://github.com/JOO-INTERNET-MEDIA-LTD/jooim_cash_on_delivery)
+[MIT License](LICENSE)
 
-### COD rules and service stock
+PrestaShop module by [joobox.eu](https://joobox.eu/)
 
-Rules appear in a compact table with carrier, zone, fee, amount limits, currencies and status. Add and Edit open a separate form; Back returns without saving. Delete opens a confirmation dialog; Cancel or Escape leaves the rule unchanged. Rule ordering and current-shop isolation are preserved. Concurrent changes require reloading the list before saving. The Manual explains these actions in all 28 supported languages.
+## Author and support
 
-The hidden virtual COD service product is checked before fee preparation. Zero or negative stock is restored to an internal reserve of 1,000,000,000 using native stock APIs in the current shop context; positive stock is retained. The product remains unavailable for public purchase. Version remains **1.00.00**.
+This free GitHub module has no individual technical support. Installation, configuration, production testing, updates and troubleshooting are paid Joobox PrestaShop Cloud services or services expressly agreed with JOO INTERNET MEDIA LTD.
 
-### Confirmed COD orders
+[Joobox PrestaShop Cloud](https://support.joobox.eu) · [GitHub](https://github.com/JOO-INTERNET-MEDIA-LTD/jooim_cash_on_delivery)
 
-Installation creates the native Cash on delivery order status (Slovak: Objednávka s dobierkou). All new COD orders use this status, including orders matching existing rules. The status confirms the order (`logable=1`) without marking it paid (`paid=0`), enables customer emails (`send_email=1`) and assigns the system `order_conf` template in every installed language. Same-version file updates recover the status on the next settings/checkout use. Historical orders and other payment states are preserved.
+## Technical reference
+
+### Rule and fee calculation
+
+Rules and fee-product mappings are stored under shop-specific configuration keys `JOOIM_COD_RULES_SHOP_<id>` and `JOOIM_COD_PRODUCTS_SHOP_<id>`. The rule uses the carrier reference and delivery zone. Supported cart currencies are converted to the selected shop's default currency for monetary thresholds. Amount inputs must be finite and between 0 and 100,000,000. Percentage fees accept up to 100. A positive maximum must be at least the minimum. The carrier, zone, currency and tax group are checked against the shop's configuration.
+
+The offer limits use discounted merchandise including tax, excluding delivery, gift wrapping and the COD service. Percentage fees and fee waivers use the total discounted cart including delivery and wrapping before the COD fee. PrestaShop applies product reductions and cart coupons. Eligible coupons can also reduce the COD fee. The tax group and tax-inclusive setting determine how the fee is priced.
+
+### Checkout and service product
+
+The standard checkout order button submits COD directly for registered customers and guests. The module checks cart ownership and a signed snapshot of the goods, discounts, rule and disclosed fee. A MySQL per-cart lock serializes checkout updates. The module adds a hidden virtual service product before native order validation so the fee is recorded in order details and invoices. Pending fee lines are removed when leaving the COD flow. The final amount uses the native cart calculation and is capped at the signed discounted cart total plus the disclosed fee. Split shipments and group reductions on the service product remain outside the supported flow.
+
+The module restores a nonpositive service-product quantity to an internal reserve of 1,000,000,000 through PrestaShop stock APIs in the shop context. Positive stock is retained. The service remains reserved for checkout. Preserve fee products and historical order lines during recovery. If rollback is needed, restore the matching module files and configuration or database backup.
+
+### Order status and emails
+
+New COD orders use the managed **Cash on delivery** order status. It confirms the order and leaves it unpaid. The status has customer email enabled and selects the system `order_conf` template for installed languages. The native status is shared across shops. A same-version file replacement can recover missing status configuration when opening Settings or using checkout. Existing orders keep their status.
+
+PrestaShop can send an initial status notification and a separate native order confirmation. Verify rendered templates and received messages on your staging installation.
+
+### Platform verification
+
+The declared target is PrestaShop 8.0.0 through 9.x. Select the PHP version supported by the exact PrestaShop release. Test native checkout, currency rounding, repeat orders, stock, order edits and concurrent payments with the intended theme and database. [PrestaShop 8 requirements](https://devdocs.prestashop-project.org/8/basics/installation/system-requirements/) · [PrestaShop 9 requirements](https://devdocs.prestashop-project.org/9/basics/installation/system-requirements/)
