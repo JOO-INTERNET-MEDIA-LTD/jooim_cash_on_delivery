@@ -28,6 +28,7 @@ suffixes = {'.php', '.tpl', '.js', '.css', '.svg', '.png', '.jpg', '.jpeg', '.gi
             '.ico', '.json', '.xml', '.xlf', '.sql', '.html', '.txt', '.md', '.woff', '.woff2',
             '.ttf', '.eot', '.wsdl', '.xsd'}
 files = [root / n for n in roots if (root / n).is_file()]
+files.extend(sorted(root.glob('README.[a-z][a-z].md')))
 for folder in folders:
     for p in (root / folder).rglob('*'):
         if p.is_symlink():
