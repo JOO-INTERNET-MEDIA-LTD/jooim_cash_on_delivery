@@ -57,7 +57,13 @@ define('_DB_PREFIX_', 'contract_');
     public function displayError($text) { return $text; }
     public function displayConfirmation($text) { return $text; }
 }
-class Module { public static $payments = array(array('name' => 'jooim_cash_on_delivery')); public static function getPaymentModules() { return self::$payments; } }
+class Module {
+    public static $vatFixture;
+    public static $payments = array(array('name' => 'jooim_cash_on_delivery'));
+    public static function getPaymentModules() { return self::$payments; }
+    public static function isEnabled($name) { return $name === 'jooim_vat_manager' && self::$vatFixture !== null; }
+    public static function getInstanceByName($name) { return self::isEnabled($name) ? self::$vatFixture : null; }
+}
 #[AllowDynamicProperties] class ModuleFrontController {
     public $auth = false;
     // Native PS8/9 FrontController::init authentication gate (other initialization is synthetic).

@@ -39,6 +39,19 @@ class Jooim_cash_on_deliveryPaymentModuleFrontController extends ModuleFrontCont
                     throw new RuntimeException('Order already exists.');
                 }
                 $this->module->removePendingFee($cart, true);
+                $vat = null;
+                $approvedSubtotal = null;
+                if (array_key_exists('jooim_vat_quote', $_POST)) {
+                    $stage = 'payment_vat_quote';
+                    $vat = Module::isEnabled('jooim_vat_manager') ? Module::getInstanceByName('jooim_vat_manager') : null;
+                    if (!$vat || !is_callable([$vat, 'jooimVatApprovedAmount']) || !is_callable([$vat, 'jooimVatFinalizeCod'])) {
+                        throw new RuntimeException('VAT quote handler unavailable.');
+                    }
+                    $approvedSubtotal = $vat->jooimVatApprovedAmount($cart, $this->module->name);
+                    if ($approvedSubtotal === null) {
+                        throw new RuntimeException('VAT quote was not approved.');
+                    }
+                }
                 $quote = $this->module->quote($cart);
                 $signature = Tools::getValue('quote_signature');
                 if (!$quote || !is_string($signature) || !hash_equals($this->signature($quote), $signature)) {
@@ -69,6 +82,12 @@ class Jooim_cash_on_deliveryPaymentModuleFrontController extends ModuleFrontCont
                 if (!$this->module->eligible($cart) || $actual > $expected + $tolerance
                     || (!$quote['cart_rules'] && abs($actual - $expected) > $tolerance)) {
                     throw new RuntimeException('Cart total changed.');
+                }
+                if ($vat) {
+                    $stage = 'payment_vat_final_amount';
+                    if (!$vat->jooimVatFinalizeCod($cart, $approvedSubtotal, $total, (float) $quote['fee_incl'])) {
+                        throw new RuntimeException('VAT order total was not approved.');
+                    }
                 }
                 // Fee is already native cart data: core creates detail/taxes/invoice consistently.
                 $this->module->validateOrder((int) $cart->id, (int) $quote['state'], $total,

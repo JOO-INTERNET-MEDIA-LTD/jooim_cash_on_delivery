@@ -183,6 +183,21 @@ class Jooim_cash_on_delivery extends PaymentModule
         return $allowed && $count === 1;
     }
 
+    public function jooimVatCheckoutController(int $contractVersion): ?string
+    {
+        return $contractVersion === 2 ? 'payment' : null;
+    }
+
+    public function supportsJooimVatCheckout(Cart $cart): bool
+    {
+        return $this->eligible($cart);
+    }
+
+    public function jooimVatCodQuoteAvailable(Cart $cart): bool
+    {
+        return $this->quote($cart) !== null;
+    }
+
     public function quoteFailureCode() { return $this->quoteFailure; }
 
     public function quote(Cart $cart)
