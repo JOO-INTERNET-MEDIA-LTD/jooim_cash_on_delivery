@@ -12,12 +12,11 @@ $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_ea4788705e6
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_914419aa32f04011357d3b604a86d7eb'] = 'Vervoerder';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_148e73e5d98196c3f5ef609399ba54fe'] = 'Referentie van de vervoerder';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_82c3285dd3e86b6ce1e16ee002bead26'] = 'Vervoerderszone';
-$_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_f5cbb754124b1c162202b79f02f9a62e'] = 'Betalen onder rembours';
+$_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_469ded86e4fce0e962b4d91cc7d426ce'] = 'Betaling onder rembours';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_22d2c7f90dc862df71ac7aff95183fb2'] = 'Betalen onder rembours';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_b6f0f1fc3358d7ab19a49021689bf2b8'] = 'Rembourskosten';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>payment_9e9eef491653de8ab6d605f3743f1765'] = 'Rembourskosten (inclusief toepasselijke belasting):';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_4881278fb70c15831f9f48d0aca2f7bc'] = 'Remboursregels';
-$_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_b75476d00fca5924ffa78ed22b4662e6'] = 'Betalen onder rembours met kosten die bij het bewerken van bestellingen behouden blijven.';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_5ebe6aa0c7ca010a63dfb4b7fae458cb'] = 'Het afrekenproces wordt bijgewerkt. Probeer het opnieuw.';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_8eec796a52596e24963acc91066bef04'] = 'Het kostenproduct kon niet worden aangemaakt.';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_2c6dedd6d3901708dacd8468ceeb6ddd'] = 'Het kostenproduct kon niet worden opgeslagen.';
@@ -55,6 +54,7 @@ $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_65009177afa
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_c53f592c850199507894b80e0e8ce009'] = 'Er zijn nog geen regels aangemaakt.';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_6f3455d187a23443796efdcbe044096b'] = 'Geen belasting';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_2d25c72c1b18e562f6654fff8e11711e'] = 'Niet beschikbaar';
+$_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_8622eba61dc8413b60635a767f13787f'] = 'Bied rembours aan met configureerbare kosten en bestellimieten per vervoerder, bezorgzone en valuta.';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_6407f6a32600073b294385f47319bd57'] = 'Aanbieden vanaf';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_fec6911238308dcb26dbb4aa2b396601'] = 'Aanbieden tot (0 = onbeperkt)';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_8c912169e1c01fceba3bc0758f956fe5'] = 'GitHub-releases openen';

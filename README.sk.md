@@ -1,4 +1,6 @@
-# Dobierka pre PrestaShop
+# Platba na dobierku
+
+Ponúknite platbu na dobierku s nastaviteľnými poplatkami a limitmi objednávky podľa dopravcu, zóny doručenia a meny.
 
 [English](README.md) · [Slovenčina](README.sk.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Polski](README.pl.md) · [Español](README.es.md)
 
@@ -8,7 +10,7 @@
 
 [Eesti](README.et.md) · [Latviešu](README.lv.md) · [Lietuvių](README.lt.md) · [Íslenska](README.is.md) · [Lëtzebuergesch](README.lb.md) · [Gaeilge](README.ga.md) · [Malti](README.mt.md)
 
-`jooim_cash_on_delivery` · `v1.00.00`
+`jooim_cash_on_delivery` · `v1.00.01`
 
 ## Prehľad
 
