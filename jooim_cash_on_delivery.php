@@ -26,15 +26,15 @@ class Jooim_cash_on_delivery extends PaymentModule
     {
         $this->name = 'jooim_cash_on_delivery';
         $this->tab = 'payments_gateways';
-        $this->version = '1.00.00';
+        $this->version = '1.00.01';
         $this->author = 'JOO INTERNET MEDIA LTD';
         $this->bootstrap = true;
         $this->multistoreCompatibility = self::MULTISTORE_COMPATIBILITY_YES;
         $this->controllers = array('payment');
         $this->ps_versions_compliancy = array('min' => '8.0.0', 'max' => '9.99.99');
         parent::__construct();
-        $this->displayName = $this->l('Cash on Delivery – COD Payment');
-        $this->description = $this->l('Cash on delivery with a fee preserved during order edits.');
+        $this->displayName = $this->l('Cash on Delivery');
+        $this->description = $this->l('Offer cash on delivery with configurable fees and order limits by carrier, delivery zone and currency.');
     }
 
     public function install()

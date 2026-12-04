@@ -12,12 +12,11 @@ $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_ea4788705e6
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_914419aa32f04011357d3b604a86d7eb'] = 'Iompróir';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_148e73e5d98196c3f5ef609399ba54fe'] = 'Tagairt an iompróra';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_82c3285dd3e86b6ce1e16ee002bead26'] = 'Crios an iompróra';
-$_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_f5cbb754124b1c162202b79f02f9a62e'] = 'Íocaíocht ar sheachadadh';
+$_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_469ded86e4fce0e962b4d91cc7d426ce'] = 'Íocaíocht ar sheachadadh';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_22d2c7f90dc862df71ac7aff95183fb2'] = 'Íocaíocht ar sheachadadh';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_b6f0f1fc3358d7ab19a49021689bf2b8'] = 'Táille íocaíochta ar sheachadadh';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>payment_9e9eef491653de8ab6d605f3743f1765'] = 'Táille íocaíochta ar sheachadadh (cáin infheidhme san áireamh):';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_4881278fb70c15831f9f48d0aca2f7bc'] = 'Rialacha íocaíochta ar sheachadadh';
-$_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_b75476d00fca5924ffa78ed22b4662e6'] = 'Íocaíocht ar sheachadadh le táille a choinnítear nuair a chuirtear an t-ordú in eagar.';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_5ebe6aa0c7ca010a63dfb4b7fae458cb'] = 'Tá an tseiceáil amach á nuashonrú. Bain triail eile as.';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_8eec796a52596e24963acc91066bef04'] = 'Níorbh fhéidir táirge na táille a chruthú.';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_2c6dedd6d3901708dacd8468ceeb6ddd'] = 'Níorbh fhéidir táirge na táille a shábháil.';
@@ -55,6 +54,7 @@ $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_65009177afa
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_c53f592c850199507894b80e0e8ce009'] = 'Níor cruthaíodh aon rialacha fós.';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_6f3455d187a23443796efdcbe044096b'] = 'Gan cháin';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_2d25c72c1b18e562f6654fff8e11711e'] = 'Níl ar fáil';
+$_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_8622eba61dc8413b60635a767f13787f'] = 'Airgead tirim a thairiscint ar sheachadadh le táillí inchumraithe agus teorainneacha ordaithe de réir iompróra, crios seachadta agus airgeadra.';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_6407f6a32600073b294385f47319bd57'] = 'Tairg ó';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_fec6911238308dcb26dbb4aa2b396601'] = 'Tairg suas go (0 = gan teorainn)';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_8c912169e1c01fceba3bc0758f956fe5'] = 'Oscail eisiúintí GitHub';

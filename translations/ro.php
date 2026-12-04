@@ -12,12 +12,11 @@ $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_ea4788705e6
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_914419aa32f04011357d3b604a86d7eb'] = 'Transportator';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_148e73e5d98196c3f5ef609399ba54fe'] = 'Identificator de referință al transportatorului';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_82c3285dd3e86b6ce1e16ee002bead26'] = 'Zona transportatorului';
-$_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_f5cbb754124b1c162202b79f02f9a62e'] = 'Plată ramburs';
+$_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_469ded86e4fce0e962b4d91cc7d426ce'] = 'Plată ramburs';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_22d2c7f90dc862df71ac7aff95183fb2'] = 'Plată ramburs';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_b6f0f1fc3358d7ab19a49021689bf2b8'] = 'Taxă pentru plata ramburs';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>payment_9e9eef491653de8ab6d605f3743f1765'] = 'Taxă pentru plata ramburs (cu taxa fiscală aplicabilă inclusă):';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_4881278fb70c15831f9f48d0aca2f7bc'] = 'Reguli pentru plata ramburs';
-$_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_b75476d00fca5924ffa78ed22b4662e6'] = 'Plată ramburs cu o taxă păstrată la modificarea comenzii.';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_5ebe6aa0c7ca010a63dfb4b7fae458cb'] = 'Finalizarea comenzii se actualizează. Încercați din nou.';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_8eec796a52596e24963acc91066bef04'] = 'Nu s-a putut crea produsul aferent taxei.';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_2c6dedd6d3901708dacd8468ceeb6ddd'] = 'Nu s-a putut salva produsul aferent taxei.';
@@ -55,6 +54,7 @@ $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_65009177afa
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_c53f592c850199507894b80e0e8ce009'] = 'Nu a fost creată încă nicio regulă.';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_6f3455d187a23443796efdcbe044096b'] = 'Fără impozit';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_2d25c72c1b18e562f6654fff8e11711e'] = 'Indisponibilă';
+$_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_8622eba61dc8413b60635a767f13787f'] = 'Oferiți ramburs la livrare cu taxe configurabile și limite de comandă în funcție de operator, zonă de livrare și monedă.';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_6407f6a32600073b294385f47319bd57'] = 'Oferă de la suma';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_fec6911238308dcb26dbb4aa2b396601'] = 'Oferă până la suma (0 = nelimitat)';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_8c912169e1c01fceba3bc0758f956fe5'] = 'Deschide versiunile publicate pe GitHub';

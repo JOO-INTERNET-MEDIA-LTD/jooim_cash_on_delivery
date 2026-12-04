@@ -1,4 +1,6 @@
-# Ħlas mal-kunsinna — PrestaShop
+# Ħlas mal-kunsinna
+
+Offri flus kontanti mal-kunsinna bi tariffi konfigurabbli u limiti tal-ordnijiet skont it-trasportatur, iż-żona tal-kunsinna u l-munita.
 
 [English](README.md) · [Slovenčina](README.sk.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Polski](README.pl.md) · [Español](README.es.md)
 
@@ -8,7 +10,7 @@
 
 [Eesti](README.et.md) · [Latviešu](README.lv.md) · [Lietuvių](README.lt.md) · [Íslenska](README.is.md) · [Lëtzebuergesch](README.lb.md) · [Gaeilge](README.ga.md) · [Malti](README.mt.md)
 
-`jooim_cash_on_delivery` · `v1.00.00`
+`jooim_cash_on_delivery` · `v1.00.01`
 
 ## Ħarsa ġenerali
 

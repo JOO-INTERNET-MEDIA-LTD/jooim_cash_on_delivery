@@ -12,12 +12,11 @@ $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_ea4788705e6
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_914419aa32f04011357d3b604a86d7eb'] = 'Trasportatur';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_148e73e5d98196c3f5ef609399ba54fe'] = 'Referenza tat-trasportatur';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_82c3285dd3e86b6ce1e16ee002bead26'] = 'Żona tat-trasportatur';
-$_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_f5cbb754124b1c162202b79f02f9a62e'] = 'Ħlas mal-kunsinna';
+$_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_469ded86e4fce0e962b4d91cc7d426ce'] = 'Ħlas mal-kunsinna';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_22d2c7f90dc862df71ac7aff95183fb2'] = 'Ħlas mal-kunsinna';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_b6f0f1fc3358d7ab19a49021689bf2b8'] = 'Tariffa għall-ħlas mal-kunsinna';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>payment_9e9eef491653de8ab6d605f3743f1765'] = 'Tariffa għall-ħlas mal-kunsinna (inkluża t-taxxa applikabbli):';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_4881278fb70c15831f9f48d0aca2f7bc'] = 'Regoli tal-ħlas mal-kunsinna';
-$_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_b75476d00fca5924ffa78ed22b4662e6'] = 'Ħlas mal-kunsinna b’tariffa li tinżamm meta tiġi editjata l-ordni.';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_5ebe6aa0c7ca010a63dfb4b7fae458cb'] = 'Il-proċess tal-ħlas qed jiġi aġġornat. Erġa’ pprova.';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_8eec796a52596e24963acc91066bef04'] = 'Ma setax jinħoloq il-prodott tat-tariffa.';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_2c6dedd6d3901708dacd8468ceeb6ddd'] = 'Ma setax jiġi ssejvjat il-prodott tat-tariffa.';
@@ -55,6 +54,7 @@ $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_65009177afa
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_c53f592c850199507894b80e0e8ce009'] = 'Għadhom ma nħolqu ebda regoli.';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_6f3455d187a23443796efdcbe044096b'] = 'Bla taxxa';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_2d25c72c1b18e562f6654fff8e11711e'] = 'Mhux disponibbli';
+$_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_8622eba61dc8413b60635a767f13787f'] = 'Offri flus kontanti mal-kunsinna bi tariffi konfigurabbli u limiti tal-ordnijiet skont it-trasportatur, iż-żona tal-kunsinna u l-munita.';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_6407f6a32600073b294385f47319bd57'] = 'Offri minn';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_fec6911238308dcb26dbb4aa2b396601'] = 'Offri sa (0 = bla limitu)';
 $_MODULE['<{jooim_cash_on_delivery}prestashop>jooim_cash_on_delivery_8c912169e1c01fceba3bc0758f956fe5'] = 'Iftaħ ir-rilaxxi ta’ GitHub';
